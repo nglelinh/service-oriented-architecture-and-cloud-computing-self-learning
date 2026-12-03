@@ -2,7 +2,7 @@
 
 ## Project
 
-Jekyll 4.3 multilingual course site for **Service-Oriented Architecture and Cloud Computing** at the Industrial University of Ho Chi Minh City (IUH). Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching, URL redirects, and full-text search.
+Jekyll 4.3 multilingual course site for **Service-Oriented Architecture and Cloud Computing**. Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching, URL redirects, and full-text search.
 
 **Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/
 
@@ -257,7 +257,6 @@ Agents should treat the following as known technical debt, not current truth:
 
 - `home/_posts/21-01-20-contents.md` — still describes a convex optimization course
 - `contribution/_posts/21-01-27-initial_settings.md` — still references `convex-optimization-for-all` GitHub URLs
-- `DEPLOYMENT.md` — local URL example references `optimization-for-data-science-iuh-2025`
 - `reference/index.html` — owner still listed as "Kyeongmin Woo"
 - Chapter `index.html` titles vs. `_posts/` content mismatches (see table above)
 - `img/chapter_img/` — contains optimization-course images unrelated to cloud topics

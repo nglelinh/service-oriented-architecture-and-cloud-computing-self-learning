@@ -51,8 +51,8 @@ class OptimizationSearch {
    * Tải dữ liệu search từ JSON file
    */
   async loadSearchData() {
-    const baseUrl = window.location.origin + (window.location.pathname.includes('/optimization-for-data-science-iuh-2025') 
-      ? '/optimization-for-data-science-iuh-2025' : '');
+    const baseUrl = window.location.origin + (window.location.pathname.includes('/service-oriented-architecture-and-cloud-computing-iuh') 
+      ? '/service-oriented-architecture-and-cloud-computing-iuh' : '');
     
     const filename = this.currentLang === 'en' ? 'search-index.json' : `search-index-${this.currentLang}.json`;
     const url = `${baseUrl}/${filename}`;
@@ -420,8 +420,8 @@ class OptimizationSearch {
     let baseUrl = '';
     
     // Nếu current URL có baseurl pattern
-    if (currentPath.includes('/optimization-for-data-science-iuh-2025')) {
-      baseUrl = '/optimization-for-data-science-iuh-2025';
+    if (currentPath.includes('/service-oriented-architecture-and-cloud-computing-iuh')) {
+      baseUrl = '/service-oriented-architecture-and-cloud-computing-iuh';
     }
     
     // Kiểm tra xem URL đã có baseurl chưa

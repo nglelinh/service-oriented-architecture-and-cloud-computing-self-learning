@@ -61,7 +61,7 @@ source (reviewed) → isolated CI → signed provenance + SBOM → verify on dep
 ```yaml
 # Conceptual deploy gate (not a specific vendor)
 steps:
-  - verify_cosign: image: ghcr.io/iuh/checkout@sha256:...
+  - verify_cosign: image: ghcr.io/course-team/checkout@sha256:...
   - require_slsa: level: 2
   - require_sbom: format: cyclonedx
   - canary:

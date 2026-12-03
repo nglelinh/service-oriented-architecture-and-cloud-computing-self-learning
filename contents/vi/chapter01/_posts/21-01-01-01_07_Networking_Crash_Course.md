@@ -42,7 +42,7 @@ Bạn nên đọc bài này sau khi hoàn thành các bài bắt buộc của Ch
 
 Trên máy tính cá nhân, `localhost` che giấu hầu hết chi tiết về đánh địa chỉ, định tuyến và phân giải tên miền. Trên đám mây công cộng, mọi tài nguyên đều nằm trong một **VPC (Virtual Private Cloud)**: mạng ảo định nghĩa bằng phần mềm với dải địa chỉ CIDR do bạn chọn (ví dụ $$10.0.0.0/16$$). Khách hàng khác không thể nhìn thấy dải IP riêng của bạn; dù vẫn chia sẻ hạ tầng mạng vật lý của nhà cung cấp (*resource pooling*), toàn bộ chính sách định tuyến và tường lửa trong VPC thuộc quyền kiểm soát của bạn.
 
-Xét ví dụ ứng dụng **Bảng tin học phần** tại IUH: tầng API cần nhận yêu cầu HTTPS từ sinh viên ngoài Internet, giao tiếp với cơ sở dữ liệu *không* kết nối trực tiếp Internet, và chặn toàn bộ các luồng truy cập trái phép khác. Yêu cầu đó bản chất là một thiết kế VPC, không chỉ là một tham số cấu hình Docker.
+Xét ví dụ ứng dụng **Bảng tin học phần**: tầng API cần nhận yêu cầu HTTPS từ sinh viên ngoài Internet, giao tiếp với cơ sở dữ liệu *không* kết nối trực tiếp Internet, và chặn toàn bộ các luồng truy cập trái phép khác. Yêu cầu đó bản chất là một thiết kế VPC, không chỉ là một tham số cấu hình Docker.
 
 ```text
 Internet
@@ -160,7 +160,7 @@ print(peer_name("example.com"))
 
 ## 7. Ví dụ thiết kế quy mô trường học
 
-Kiến trúc mạng gợi ý cho ứng dụng **Bảng tin học phần IUH**:
+Kiến trúc mạng gợi ý cho ứng dụng **Bảng tin học phần**:
 
 1. Tạo một VPC với dải $$10.20.0.0/16$$ trong một vùng (region); chỉ mở rộng sang hai vùng sẵn sàng (AZ) khi yêu cầu bài toán đặt nặng tính dự phòng cao (hai AZ sẽ làm tăng chi phí — xem thêm bài FinOps).
 2. Subnet công khai chỉ đặt bộ cân bằng tải.
@@ -184,13 +184,13 @@ Bây giờ ta tách ra các subnet `/24` (ví dụ `10.20.1.0/24` cho tầng cô
 - Mỗi subnet `/24` có $$2^{32-24} = 2^8 = \mathbf{256\text{ địa chỉ}}$$.
 - Trên AWS VPC, nhà cung cấp luôn giữ lại **5 địa chỉ** mỗi subnet (địa chỉ mạng `.0`, router VPC `.1`, DNS `.2`, dự phòng `.3`, và broadcast `.255`), nên mỗi subnet `/24` cấp thực tế được $$256 - 5 = \mathbf{251\text{ máy/Pod}}$$ — quá dư dả cho dự án sinh viên nhưng lại vừa vặn để dễ nhớ theo từng nhóm số `10.20.1.x`, `10.20.2.x`, `10.20.3.x`.
 
-#### Bước 2: Lần dấu gói tin khi sinh viên mở `https://courseboard.iuh.edu.vn/courses`
+#### Bước 2: Lần dấu gói tin khi sinh viên mở `https://courseboard.example.edu/courses`
 
 | Chặng | Cửa kiểm soát đi qua | Điều gì xảy ra nếu cấu hình sai? |
 | :--- | :--- | :--- |
 | 1. Phân giải tên | DNS công khai trả về IP của Load Balancer (ví dụ `203.0.113.10`) | Báo lỗi `NXDOMAIN` — gói tin chưa kịp rời khỏi trình duyệt |
 | 2. Vào biên VPC | Bảng định tuyến subnet công khai có tuyến `0.0.0.0/0 → IGW`; `sg-edge` mở inbound `443` | Treo kết nối (`Connection timed out`) vì gói tin bị drop lặng lẽ |
-| 3. Bắt tay TLS | Load Balancer trình chứng chỉ SAN khớp `courseboard.iuh.edu.vn` | Trình duyệt chặn với cảnh báo `NET::ERR_CERT_COMMON_NAME_INVALID` |
+| 3. Bắt tay TLS | Load Balancer trình chứng chỉ SAN khớp `courseboard.example.edu` | Trình duyệt chặn với cảnh báo `NET::ERR_CERT_COMMON_NAME_INVALID` |
 | 4. Gọi tầng API | Load Balancer chuyển tiếp tới `10.20.2.15:8080`; `sg-api` chỉ nhận cổng `8080` từ `sg-edge` | Trả về `502 Bad Gateway` hoặc `504 Gateway Timeout` |
 | 5. Truy vấn CSDL | API gọi `10.20.3.20:5432`; `sg-db` chỉ nhận cổng `5432` từ `sg-api` | API ghi log `psycopg2.OperationalError: timeout`, trong khi kẻ tấn công từ Internet hoàn toàn không chạm được tới `10.20.3.20` |
 
@@ -228,4 +228,4 @@ Nhìn vào bảng 5 chặng trên, mỗi lần gặp lỗi mạng trên đám m�
 1. NIST SP 800-145.
 2. Tài liệu chính thức về VPC/VNet của AWS, Azure và GCP.
 3. RFC 5280 và RFC 8446 — tập trung vào nguyên lý *ràng buộc tên miền với chứng chỉ*.
-4. [infracourse.cloud](https://infracourse.cloud/) (Stanford CS 40) — tham khảo cách tiếp cận giới thiệu mạng đám mây trước khi khởi chạy máy ảo; phần trình bày cho IUH được biên soạn độc lập.
+4. [infracourse.cloud](https://infracourse.cloud/) (Stanford CS 40) — tham khảo cách tiếp cận giới thiệu mạng đám mây trước khi khởi chạy máy ảo; phần trình bày được biên soạn độc lập.

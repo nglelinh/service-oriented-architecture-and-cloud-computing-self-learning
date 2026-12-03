@@ -14,7 +14,7 @@ lesson_type: optional
 **Thời lượng dự kiến:** Khoảng 2 giờ.  
 **Chạy `apply` lên đám mây:** Tắt theo mặc định. Mục tiêu của bài là nắm vững quy trình **khai báo cấu hình → chạy `plan` → đọc đồ thị thay đổi**, không phải cấp phát VPC trên thẻ tín dụng cá nhân.
 
-Tài liệu được biên soạn độc lập cho IUH, không sử dụng tài liệu bài tập của CS 40.
+Tài liệu được biên soạn độc lập, không sử dụng tài liệu bài tập của CS 40.
 
 Bạn không cần thẻ tín dụng hay tài khoản AWS/GCP để học bản chất của Infrastructure as Code. Nhờ kiến trúc **Provider dạng plugin** của OpenTofu, bạn có thể luyện tập trọn vẹn vòng đời `init → fmt → validate → plan → apply → destroy` hoàn toàn ngoại tuyến ngay trên máy cá nhân bằng các provider cục bộ (`local`, `random`), hiểu tận gốc tệp State và đồ thị phụ thuộc mà rủi ro phát sinh hóa đơn bằng **đúng 0 đồng**.
 
@@ -49,7 +49,7 @@ Sử dụng **Docker provider** để có thể chạy `init` và `plan` thực 
 - [ ] Cài đặt OpenTofu **hoặc** Terraform và ghi rõ phiên bản vào `NOTES.md`.
 - [ ] Chạy `tofu init` (hoặc `terraform init`) thành công trong thư mục `lab-b/` mới.
 - [ ] Khai báo tối thiểu: một mạng Docker, một volume có tên và một container (dùng ảnh từ Lab A hoặc `nginx:1.27-alpine`).
-- [ ] Gắn nhãn `project=iuh-courseboard` và `pair=...`.
+- [ ] Gắn nhãn `project=courseboard` và `pair=...`.
 - [ ] Chạy và lưu tệp kế hoạch `tofu plan -out=lab.tfplan`; giải thích rõ tài nguyên nào sẽ được tạo mới, thay đổi hoặc xóa.
 - [ ] Kiểm tra kỹ bản `plan` để chắc chắn không có thao tác `destroy` ngoài ý muốn.
 - [ ] **Nếu** chạy `apply` cục bộ, bắt buộc chạy `destroy` trước khi kết thúc buổi thực hành và lưu lại bản tóm tắt kết quả `destroy`.

@@ -10,7 +10,7 @@ categories:
 lesson_type: optional
 ---
 
-The required Chapter 13 lesson introduces automated pipelines and names GitHub Actions. This optional lesson is the **IUH working model**: what a two-person team actually puts in the pipeline, how a build artifact reaches a *named environment*, and how you avoid storing cloud passwords in the repo. It is not a copy of any external assignment. The running example is still the **IUH Course Board**.
+The required Chapter 13 lesson introduces automated pipelines and names GitHub Actions. This optional lesson is the **course working model**: what a two-person team actually puts in the pipeline, how a build artifact reaches a *named environment*, and how you avoid storing cloud passwords in the repo. It is not a copy of any external assignment. The running example is still the **Course Board**.
 
 Picture a team that deploys only once a month on Friday night by SSH-ing into production servers and manually running `git pull && npm restart`. Every release is a nail-biting marathon where 40 merged features collide at once and rolling back takes an hour of panic. Modern cloud teams invert that risk completely through **CI/CD (Continuous Integration & Continuous Delivery)**: every small pull request triggers automated build, test, security scanning, immutable container packaging, and progressive rollout (Blue–Green or Canary) with automatic rollback in seconds!
 
@@ -57,21 +57,21 @@ push / pull request
    observe (health + RED + a trace)
 ```
 
-**Delivery** means prod is one approval away. **Deployment** means prod updates itself after green checks. For IUH coursework, **delivery** is the safer default: a human in the pair approves prod.
+**Delivery** means prod is one approval away. **Deployment** means prod updates itself after green checks. For coursework, **delivery** is the safer default: a human in the pair approves prod.
 
 ## 2. Build once, promote the digest
 
 A common failure: CI builds image tag `latest` on the main branch, staging runs `latest` from Monday, prod rebuilds `latest` on Friday. Those are **different bits**.
 
-The IUH rule:
+The course rule:
 
-1. CI produces an immutable artifact: `ghcr.io/iuh-courseboard/api@sha256:…` (or a tagged SemVer *plus* the digest in the report).
+1. CI produces an immutable artifact: `ghcr.io/courseboard/api@sha256:…` (or a tagged SemVer *plus* the digest in the report).
 2. Staging and prod pull **that digest**.
 3. Rollback means pointing the environment at the **previous digest**, not “rebuild an older commit and hope.”
 
 {% raw %}
 ```yaml
-# Conceptual GitHub Actions job — IUH Course Board
+# Conceptual GitHub Actions job — Course Board
 # (illustrative; pin action versions in a real repo)
 jobs:
   verify:
@@ -115,7 +115,7 @@ Long-lived `AWS_ACCESS_KEY_ID` in GitHub Secrets still works and still leaks. Th
 
 Azure **federated credentials** and GCP **Workload Identity Federation** are the same story. Chapter 13-02 already called this “short-lived OIDC.” This lesson adds the pipeline shape.
 
-If your IUH lab never leaves the laptop, still write the paragraph: *what you would have used instead of a 90-day access key*.
+If your lab never leaves the laptop, still write the paragraph: *what you would have used instead of a 90-day access key*.
 
 ## 5. Deploy steps that match Chapter 09 and 13
 
@@ -146,7 +146,7 @@ If the smoke test cannot see a version, your observability lesson is unfinished.
 
 ## 6. A pipeline a pair can finish in a week
 
-Minimum IUH-complete workflow (local or GitHub-hosted):
+Minimum course-complete workflow (local or GitHub-hosted):
 
 1. **On pull request:** lint + unit tests. No deploy.
 2. **On main:** tests + image build + (optional) push to a registry the team owns.
@@ -222,4 +222,4 @@ And if the Canary controller checks error rate every 60 seconds and auto-aborts 
 
 1. GitHub Actions documentation: workflows, environments, OIDC (`id-token: write`).
 2. SLSA / artifact attestations — see [13-02]({{ site.baseurl }}{% multilang_post_url contents/chapter13/21-01-01-13_02_Supply_Chain_Security_and_Observability %}) for the signing layer.
-3. [infracourse.cloud](https://infracourse.cloud/) (CS 40) includes CI/CD as a deploy-track topic. IUH pipelines and Course Board examples are original.
+3. [infracourse.cloud](https://infracourse.cloud/) (CS 40) includes CI/CD as a deploy-track topic. Pipelines and Course Board examples here are original.

@@ -98,7 +98,7 @@ Flexera 2025 notes **~72%** of respondents using generative AI and rising AI pre
 
 ## 3. Sovereignty and “which region” as architecture
 
-For IUH-style systems, questions that were optional in 2018 are now design inputs:
+For university-scale systems, questions that were optional in 2018 are now design inputs:
 
 - May student prompts leave the country?
 - Is a EU sovereign offering required for a partner?

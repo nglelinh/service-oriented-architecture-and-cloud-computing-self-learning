@@ -431,7 +431,7 @@ Step 2:  [v2] [v2] [v2]  (create new)
 
 RollingUpdate is *unconditional*: every replica becomes the new template. A **canary** keeps most traffic on the stable ReplicaSet and sends a *slice* (5–10%) to a new Deployment or Pod set so you can compare error rate and latency before you continue.
 
-Two IUH-sized ways to draw it:
+Two course-sized ways to draw it:
 
 1. **Two Deployments, one Service (or Gateway).** Labels `track=stable` and `track=canary`. Shift replicas or HTTP weights, then delete the old track. Kubernetes Gateway API and a mesh (see [09-04]({{ site.baseurl }}{% multilang_post_url contents/chapter09/21-01-01-09_04_Service_Mesh_and_Gateway_API %})) make weighted routes explicit; a Service with two replica counts is the poor-person’s cartoon.
 2. **Pipeline-gated rollout.** Chapter 13-04 runs smoke tests and reads an SLI (Chapter 13-03) after the first canary pods are Ready. Abort means `rollout undo` or scaling the canary to zero—not “SSH and hope.”

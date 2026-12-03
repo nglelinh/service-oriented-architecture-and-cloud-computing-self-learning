@@ -71,14 +71,14 @@ Mọi số liệu trong bài chỉ mang tính **minh họa**; khi ước tính t
 
 ## 2. Quy trình FinOps ở quy mô thực hành sinh viên
 
-Theo FinOps Foundation, vòng đời FinOps gồm ba giai đoạn: **Inform → Optimize → Operate**. Áp dụng vào thực hành tại IUH:
+Theo FinOps Foundation, vòng đời FinOps gồm ba giai đoạn: **Inform → Optimize → Operate**. Áp dụng vào bài thực hành:
 
 1. **Inform (Minh bạch):** Gắn thẻ tài nguyên đầy đủ, thiết lập ngưỡng ngân sách và chụp báo cáo chi phí theo thẻ hằng tuần.
 2. **Optimize (Tối ưu):** Tắt tài nguyên không sử dụng; ưu tiên chạy Docker cục bộ khi việc triển khai lên đám mây không phục vụ thêm chuẩn đầu ra nào.
 3. **Operate (Vận hành):** Lên lịch dọn dẹp (`destroy`) cố định và phân công rõ một thành viên theo dõi email cảnh báo ngân sách.
 
 ```text
-project=iuh-courseboard
+project=courseboard
 pair=<mssv-hoac-ten-nhom>
 env=lab|staging|prod
 owner=<github-handle>
@@ -174,4 +174,4 @@ Con số biết nói: hai kiến trúc phục vụ **cùng một lượng ngư�
 1. FinOps Foundation, *FinOps Framework*.
 2. Trang bảng giá và chính sách free-tier của AWS, Azure, GCP (kiểm tra tại đúng ngày ước tính).
 3. Flexera *State of the Cloud* (xem bài 01-06).
-4. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo cách tiếp cận; các quy tắc và ví dụ cho IUH được biên soạn độc lập.
+4. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo cách tiếp cận; các quy tắc và ví dụ được biên soạn độc lập.

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 15-03 Lab C — Ghi chú free-tier và vệ sinh đám mây IUH
+title: 15-03 Lab C — Ghi chú free-tier và vệ sinh đám mây
 chapter: '15'
 order: 4
 owner: Nguyen Le Linh
@@ -14,7 +14,7 @@ lesson_type: optional
 **Thời lượng dự kiến:** 60–90 phút nếu thực hành trên giấy; lâu hơn nếu lớp được cấp tài khoản đám mây thật.  
 **Mặc định:** Bạn vẫn có thể hoàn thành trọn vẹn Lộ trình triển khai mà **không** cần tạo tài khoản đám mây công cộng.
 
-Chính sách free-tier của các nhà cung cấp thay đổi thường xuyên, vì vậy mọi danh mục dịch vụ cần được **kiểm tra trực tiếp trên trang chính thức tại thời điểm thực hành**. Bài này tập trung vào nguyên tắc vận hành an toàn tại IUH, không phải hướng dẫn săn mã ưu đãi và không sao chép từ CS 40.
+Chính sách free-tier của các nhà cung cấp thay đổi thường xuyên, vì vậy mọi danh mục dịch vụ cần được **kiểm tra trực tiếp trên trang chính thức tại thời điểm thực hành**. Bài này tập trung vào nguyên tắc vận hành an toàn trong khóa học, không phải hướng dẫn săn mã ưu đãi và không sao chép từ CS 40.
 
 Chữ **"Free Tier" (Gói miễn phí)** trên trang chủ các nhà cung cấp đám mây là một trong những nguồn hiểu lầm tốn tiền nhất đối với sinh viên mới học Cloud. Miễn phí trên đám mây **không** có nghĩa là "cài gì cũng không tốn tiền"—nó là một hệ thống hạn mức đo lường chính xác theo giờ, theo GB lưu trữ, theo lưu lượng băng thông ra ngoài và theo thời hạn 12 tháng hoặc tín dụng giới hạn.
 
@@ -53,7 +53,7 @@ Hiểu rõ phạm vi thực sự của các gói "miễn phí", nhận diện nh
 
 Hãy đọc trước bài [12-03 FinOps và đọc hóa đơn đám mây]({{ site.baseurl }}{% multilang_post_url contents/chapter12/21-01-01-12_03_FinOps_Billing_Literacy %}) trước khi thao tác trên bảng điều khiển web.
 
-## Trình tự thao tác an toàn tại IUH
+## Trình tự thao tác an toàn
 
 Ghi lại vào `NOTES.md` và đánh dấu kiểm tra nếu bạn có sử dụng đám mây:
 
@@ -124,4 +124,4 @@ Bạn có thể giải thích mạch lạc (không cần nhìn slide) sự khác
 
 1. Trang chính sách miễn phí chính thức của AWS, Azure và GCP (kiểm tra tại ngày làm bài lab).
 2. GitHub Student Developer Pack (nếu đủ điều kiện) — lưu ý vẫn bắt buộc thiết lập cảnh báo ngân sách.
-3. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo tư duy coi trọng DNS/TLS và kiểm soát chi phí; quy trình trên được biên soạn độc lập cho IUH.
+3. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo tư duy coi trọng DNS/TLS và kiểm soát chi phí; quy trình trên được biên soạn độc lập.

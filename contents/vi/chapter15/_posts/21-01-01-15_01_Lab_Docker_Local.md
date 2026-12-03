@@ -14,7 +14,7 @@ lesson_type: optional
 **Thời lượng dự kiến:** Khoảng 2–3 giờ tập trung cho một nhóm hai sinh viên.  
 **Yêu cầu đám mây:** Không. Nếu máy chưa cài Docker, hãy cài Docker Engine *hoặc* Docker Desktop; không thay thế bằng máy ảo đám mây công cộng.
 
-Bài thực hành này được biên soạn riêng cho IUH, **không** sử dụng đề bài của Stanford CS 40.
+Bài thực hành này được biên soạn độc lập, **không** sử dụng đề bài của Stanford CS 40.
 
 Trước khi đụng tới Kubernetes hay một tài khoản đám mây có tính phí, mọi kỹ sư hệ thống đều cần làm chủ hoàn toàn "phòng thí nghiệm thu nhỏ" ngay trên laptop cá nhân: đóng gói ứng dụng thành ảnh container tinh gọn, nối nhiều dịch vụ qua mạng riêng Docker Compose, kiểm tra sức khỏe bằng `healthcheck`, và bảo toàn dữ liệu bền vững qua Volume.
 
@@ -45,7 +45,7 @@ Xây dựng ứng dụng **Bảng tin học phần gồm ba tầng** chạy cụ
 
 ## Ứng dụng gợi ý (tự lập trình)
 
-**Bảng tin học phần IUH (bản cục bộ):** Cho phép xem danh sách và đăng *bài nhờ hỗ trợ học phần* (gồm mã học phần, tiêu đề và nội dung). Tuyệt đối không dùng thông tin sinh viên thật; chỉ dùng dữ liệu giả lập (như `sv0001`).
+**Bảng tin học phần (bản cục bộ):** Cho phép xem danh sách và đăng *bài nhờ hỗ trợ học phần* (gồm mã học phần, tiêu đề và nội dung). Tuyệt đối không dùng thông tin sinh viên thật; chỉ dùng dữ liệu giả lập (như `sv0001`).
 
 | Phương thức | Đường dẫn | Hành vi mong đợi |
 | --- | --- | --- |

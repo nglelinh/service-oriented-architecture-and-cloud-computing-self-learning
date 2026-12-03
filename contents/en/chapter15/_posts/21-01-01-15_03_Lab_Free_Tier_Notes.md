@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 15-03 Lab C — Free-tier notes and IUH cloud hygiene
+title: 15-03 Lab C — Free-tier notes and cloud hygiene
 chapter: '15'
 order: 4
 owner: Nguyen Le Linh
@@ -14,11 +14,11 @@ lesson_type: optional
 **Timebox:** 60–90 minutes if you stay on paper; longer if the instructor opens a real account.  
 **Default:** you can finish the Deploy Track **without** a public-cloud account.
 
-Free-tier product lists change. Treat every SKU below as **“verify on the provider page today.”** This page is IUH hygiene, not a coupon guide and not a CS 40 lab.
+Free-tier product lists change. Treat every SKU below as **“verify on the provider page today.”** This page is cloud hygiene, not a coupon guide and not a CS 40 lab.
 
 Every semester, at least one student learns a painful $45 lesson about cloud free tiers: they shut down their EC2 virtual machine, thinking billing stopped, only to receive a surprise invoice at the end of the month for an idle **NAT Gateway** ($0.045/hour = **$32.40/month**!) or an unattached **Elastic IP** ($3.60/month) they forgot was still allocated!
 
-Lab C is your practical **IUH Cloud Hygiene & FinOps Survival Guide**: how to set hard **$1–$5 billing alarms** *before* launching a single resource, which sneaky "always-billing" cloud components sit outside free tiers, and how to lock down root accounts with MFA.
+Lab C is your practical **Cloud Hygiene & FinOps Survival Guide**: how to set hard **$1–$5 billing alarms** *before* launching a single resource, which sneaky "always-billing" cloud components sit outside free tiers, and how to lock down root accounts with MFA.
 
 ---
 
@@ -50,7 +50,7 @@ Providers mix several offers. Names differ; the *shapes* repeat:
 
 Read [12-03 FinOps]({{ site.baseurl }}{% multilang_post_url contents/chapter12/21-01-01-12_03_FinOps_Billing_Literacy %}) before you click a console.
 
-## IUH order of operations
+## Safe order of operations
 
 Print this in `NOTES.md` and tick it if you use any cloud:
 
@@ -130,4 +130,4 @@ That single table is why **zero-spend IaC teardown (`tofu destroy`) + a $1 billi
 
 1. Current AWS Free Tier, Azure free services, and GCP free program pages (open on the lab date).
 2. GitHub Student Developer Pack (if eligible)—still not a license to skip budgets.
-3. [infracourse.cloud](https://infracourse.cloud/) as inspiration for taking DNS/TLS and cost seriously. Procedures above are IUH-original.
+3. [infracourse.cloud](https://infracourse.cloud/) as inspiration for taking DNS/TLS and cost seriously. Procedures above are original courseware.

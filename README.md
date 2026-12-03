@@ -1,6 +1,6 @@
 # Service-Oriented Architecture and Cloud Computing
 
-Open course materials for **Service-Oriented Architecture and Cloud Computing** at the Industrial University of Ho Chi Minh City (IUH). Lecture notes are published as a multilingual Jekyll site with full-text search, chapter navigation, and English/Vietnamese support.
+Open course materials for **Service-Oriented Architecture and Cloud Computing**. Lecture notes are published as a multilingual Jekyll site with full-text search, chapter navigation, and English/Vietnamese support.
 
 **Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/
 
@@ -42,7 +42,7 @@ The site contains 14 required chapters plus an optional Deploy Track (Chapter 15
 
 Vietnamese translations (`contents/vi/`) have started: Chapter 01 required theory is bilingual. New Deploy Track lessons (`01-07`, `12-03`, `13-03`, `13-04`, Chapter 15) have Vietnamese companions. Required theory for Chapters 02–14 remains English-first.
 
-Optional Deploy Track theory also lives in existing chapters: `01-07` networking, `12-03` FinOps, `13-03` observability depth, `13-04` CI/CD. Capstone brief: [`PROJECT.md`](PROJECT.md). Topic map vs Stanford CS 40: [`docs/cs40-iuh-topic-map.md`](docs/cs40-iuh-topic-map.md).
+Optional Deploy Track theory also lives in existing chapters: `01-07` networking, `12-03` FinOps, `13-03` observability depth, `13-04` CI/CD. Capstone brief: [`PROJECT.md`](PROJECT.md). Topic map vs Stanford CS 40: [`docs/cs40-topic-map.md`](docs/cs40-topic-map.md).
 
 ## Local Development
 
@@ -89,7 +89,7 @@ Output is written to `_site/`.
 ├── img/chapter_img/         # Lecture images
 ├── extracted_slides/        # Source slide decks (reference)
 ├── PROJECT.md               # Pair capstone brief (Deploy Track)
-└── docs/cs40-iuh-topic-map.md
+└── docs/cs40-topic-map.md
 ```
 
 ## Features
@@ -121,11 +121,11 @@ Released under the [MIT License](LICENSE.md).
 
 ## Inspiration: Stanford CS 40 / infracourse.cloud
 
-The optional **Deploy Track** (Chapter 15 plus the lessons below) is *inspired by* the deployment-first arc of [Stanford CS 40: Cloud Application Deployment](https://infracourse.cloud/) (Winter 2024). IUH materials—lessons, lab checklists, and the pair capstone—are **original**. Do not copy CS 40 assignment text, rubrics, or wording.
+The optional **Deploy Track** (Chapter 15 plus the lessons below) is *inspired by* the deployment-first arc of [Stanford CS 40: Cloud Application Deployment](https://infracourse.cloud/) (Winter 2024). Course materials—lessons, lab checklists, and the pair capstone—are **original**. Do not copy CS 40 assignment text, rubrics, or wording.
 
-IUH stays platform- and data-first (Hadoop, Spark, NoSQL). CS 40 is a deploy-at-scale course. We reuse a **topic sequence**, not their handouts.
+This course stays platform- and data-first (Hadoop, Spark, NoSQL). CS 40 is a deploy-at-scale course. We reuse a **topic sequence**, not their handouts.
 
-| CS 40-style block | IUH home |
+| CS 40-style block | Course home |
 | --- | --- |
 | Foundations / building blocks | Chapter 01 |
 | Networking, DNS, TLS | Optional `01-07`; Labs A and C |
@@ -139,8 +139,8 @@ IUH stays platform- and data-first (Hadoop, Spark, NoSQL). CS 40 is a deploy-at-
 | Cost / ethics | `01-06`, `12-03`, Lab C |
 | Final deploy project | Chapter 15 + [`PROJECT.md`](PROJECT.md) (groups of 2) |
 
-Hub on the site: [Deploy Track](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/en/chapter15/) · [Lộ trình triển khai](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/vi/chapter15/). Longer map: [`docs/cs40-iuh-topic-map.md`](docs/cs40-iuh-topic-map.md).
+Hub on the site: [Deploy Track](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/en/chapter15/) · [Lộ trình triển khai](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/vi/chapter15/). Longer map: [`docs/cs40-topic-map.md`](docs/cs40-topic-map.md).
 
 ## Acknowledgments
 
-Course site built on the [Lanyon](https://github.com/poole/lanyon) Jekyll theme. Originally adapted from open optimization-course templates; substantially reworked for cloud computing topics at IUH. Deploy-track topic sequencing draws inspiration from [infracourse.cloud](https://infracourse.cloud/) as credited above.
+Course site built on the [Lanyon](https://github.com/poole/lanyon) Jekyll theme. Originally adapted from open optimization-course templates; substantially reworked for cloud computing topics. Deploy-track topic sequencing draws inspiration from [infracourse.cloud](https://infracourse.cloud/) as credited above.

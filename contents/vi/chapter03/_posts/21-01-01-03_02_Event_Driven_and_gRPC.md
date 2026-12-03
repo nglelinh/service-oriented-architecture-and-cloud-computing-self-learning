@@ -59,8 +59,8 @@ Trong định nghĩa trên, `Allocate` là lời gọi client–server truyền 
 event = {
     "specversion": "1.0",
     "id": "8a3c-2026-lab",
-    "source": "urn:iuh:orders",
-    "type": "com.iuh.order.created.v1",
+    "source": "urn:course:orders",
+    "type": "com.course.order.created.v1",
     "datacontenttype": "application/json",
     "data": {"order_id": "A-19", "items": 3},
 }

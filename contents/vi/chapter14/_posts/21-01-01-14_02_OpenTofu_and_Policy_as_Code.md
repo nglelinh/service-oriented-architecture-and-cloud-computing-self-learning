@@ -42,7 +42,7 @@ Ngày 10/8/2023, HashiCorp chuyển Terraform từ phiên bản 1.6 trở đi sa
 
 ```hcl
 resource "aws_s3_bucket" "raw" {
-  bucket = "iuh-lab-raw-${var.env}"
+  bucket = "lab-raw-${var.env}"
 }
 ```
 

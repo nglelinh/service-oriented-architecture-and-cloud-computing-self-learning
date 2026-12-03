@@ -10,7 +10,7 @@ categories:
 lesson_type: optional
 ---
 
-NIST *on-demand network access* is easy to treat as a slogan until a packet has to reach a container and *only* that container. This optional lesson is a short, IUH-oriented map of the five objects you will keep meeting from Chapter 08 onward: **VPC, subnet, security group, DNS, and TLS**. It does not replace provider console tutorials. It gives you language so later Docker, Kubernetes, and Terraform notes are not a pile of unexplained acronyms.
+NIST *on-demand network access* is easy to treat as a slogan until a packet has to reach a container and *only* that container. This optional lesson is a short, course-oriented map of the five objects you will keep meeting from Chapter 08 onward: **VPC, subnet, security group, DNS, and TLS**. It does not replace provider console tutorials. It gives you language so later Docker, Kubernetes, and Terraform notes are not a pile of unexplained acronyms.
 
 Read this after the required Chapter 01 lessons, and again before you start the [Deploy Track labs]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_01_Lab_Docker_Local %}).
 
@@ -56,7 +56,7 @@ Now trace a browser request `https://api.shop.example/orders` across 4 hops:
 
 On a laptop, `localhost` hides addressing, routing, and name resolution. In a public cloud, every resource sits in a **virtual private cloud** (VPC): a software-defined network you own, with a CIDR block you chose (for example $$10.0.0.0/16$$). Other customers cannot see your private IPs. You still share the provider’s physical fabric—that is NIST *resource pooling*—but your routing and firewall policy are yours.
 
-A useful IUH picture: the **IUH Course Board** API should accept HTTPS from students on the internet, talk to a database that is *not* on the internet, and refuse every other inbound path. That is already a VPC design, not a Docker flag.
+A useful concrete picture: the **Course Board** API should accept HTTPS from students on the internet, talk to a database that is *not* on the internet, and refuse every other inbound path. That is already a VPC design, not a Docker flag.
 
 ```text
 Internet
@@ -179,7 +179,7 @@ You do not need to deploy all three. You need to *see* that Chapter 12 provider 
 
 ## 7. A campus-sized worked example
 
-**IUH Course Board** (the Deploy Track motif):
+**Course Board** (the Deploy Track motif):
 
 1. VPC $$10.20.0.0/16$$ in one region, two AZs if the instructor asks for a resilience sketch (two AZs cost more—see the FinOps lesson).
 2. Public subnets hold only the load balancer.
@@ -222,4 +222,4 @@ Compose on a student laptop implements the *same tiers* with user-defined networ
 1. NIST SP 800-145, *The NIST Definition of Cloud Computing* (on-demand network access, resource pooling).
 2. AWS VPC, Azure Virtual Network, and GCP VPC documentation (provider-neutral ideas above; product names in §6).
 3. RFC 5280 (certificates) and RFC 8446 (TLS 1.3)—for the *name binding* idea, not for implementing a stack.
-4. [infracourse.cloud](https://infracourse.cloud/) (Stanford CS 40, Winter 2024) — deployment-first inspiration for putting networking before “just run a VM.” IUH wording and labs are original.
+4. [infracourse.cloud](https://infracourse.cloud/) (Stanford CS 40, Winter 2024) — deployment-first inspiration for putting networking before “just run a VM.” The wording and labs here are original.

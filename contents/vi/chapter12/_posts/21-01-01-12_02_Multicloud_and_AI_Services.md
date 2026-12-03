@@ -82,7 +82,7 @@ Báo cáo Flexera 2025 ghi nhận khoảng **72%** tổ chức tham gia đã s�
 
 ## 3. Chủ quyền dữ liệu và lựa chọn vùng triển khai
 
-Với các hệ thống quy mô trường đại học như IUH, những câu hỏi từng ít được chú ý trước năm 2018 nay là yêu cầu đầu vào bắt buộc khi thiết kế:
+Với các hệ thống quy mô trường đại học, những câu hỏi từng ít được chú ý trước năm 2018 nay là yêu cầu đầu vào bắt buộc khi thiết kế:
 
 - Dữ liệu prompt của sinh viên có được phép truyền ra ngoài lãnh thổ quốc gia không?
 - Đối tác có yêu cầu triển khai trên hạ tầng đáp ứng chủ quyền dữ liệu EU không?

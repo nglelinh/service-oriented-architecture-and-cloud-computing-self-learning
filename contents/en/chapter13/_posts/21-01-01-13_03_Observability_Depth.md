@@ -10,7 +10,7 @@ categories:
 lesson_type: optional
 ---
 
-Chapter 13’s required notes mention monitoring and logging. The Chapter 02 optional note explains why traces exist in a system with no global clock. The Chapter 13-02 optional note ties OpenTelemetry to canaries and signed artifacts. This lesson is the **depth pass**: what each signal is *for*, how OpenTelemetry actually moves data, and how an IUH team avoids a dashboard that cannot answer “why is checkout slow?”
+Chapter 13’s required notes mention monitoring and logging. The Chapter 02 optional note explains why traces exist in a system with no global clock. The Chapter 13-02 optional note ties OpenTelemetry to canaries and signed artifacts. This lesson is the **depth pass**: what each signal is *for*, how OpenTelemetry actually moves data, and how a student team avoids a dashboard that cannot answer “why is checkout slow?”
 
 At 2:14 AM, your pager fires: checkout latency has spiked from 80 ms to 4.2 seconds, yet CPU on the API gateway is a calm 15% and every container shows green health checks! Without **observability**, debugging a 12-microservice distributed call graph is guesswork in the dark. With **Logs, Metrics, and Distributed Traces** stitched together by **OpenTelemetry (OTel)**, you click one slow trace ID and spot the exact culprit in 10 seconds: a missing database index inside `inventory-service` stalling a synchronous gRPC call.
 
@@ -63,7 +63,7 @@ Two teaching mnemonics are enough for this course:
 - **RED** (request-scoped services): **R**ate, **E**rrors, **D**uration.
 - **USE** (resources): **U**tilization, **S**aturation, **E**rrors (disk full, dropped packets).
 
-An IUH Course Board API needs RED on the HTTP edge and USE on the database container (CPU, connections in use, disk). You do not need 400 custom metrics on day one.
+A Course Board API needs RED on the HTTP edge and USE on the database container (CPU, connections in use, disk). You do not need 400 custom metrics on day one.
 
 ```python
 import time
@@ -94,7 +94,7 @@ The snippet is a cartoon of a **counter** and a **histogram-like list**. Real sy
 
 Good lab logs are **structured** (JSON) and **event-shaped** (`msg`, `request_id`, `trace_id`, `user_id` hashed, `duration_ms`). Bad lab logs are `print("here")` in three languages.
 
-Rules that survive contact with a 2-person IUH project:
+Rules that survive contact with a 2-person course project:
 
 1. Log **start and end** of an external call, not every line of business logic.
 2. Never log passwords, session cookies, raw student IDs, or full card-like numbers. Hash or drop.
@@ -135,11 +135,11 @@ Two ways a student project “has observability” and still cannot debug:
 
 **Cardinality explosion.** A metric label `user_id` or `student_email` turns one time series into fifty thousand. Backends slow down or bills jump. Labels should be *low-cardinality*: `route`, `code`, `region`, `version`. Put unique IDs on *spans and logs*.
 
-**Sampling.** Head sampling (“keep 5% of traces”) is cheap and misses the one failed payment. Tail sampling (“keep errors and slow traces”) needs a Collector that can look at the finished tree. For IUH labs, **keep 100%** until you have more than a toy load. Then say which policy you chose.
+**Sampling.** Head sampling (“keep 5% of traces”) is cheap and misses the one failed payment. Tail sampling (“keep errors and slow traces”) needs a Collector that can look at the finished tree. For course labs, **keep 100%** until you have more than a toy load. Then say which policy you chose.
 
 ```text
 good labels:  http.route=/api/posts  http.status=500  service.version=sha-8f3c
-bad labels:   user=sv123456  email=a@iuh.edu.vn  query="select ..."
+bad labels:   user=sv123456  email=a@example.edu  query="select ..."
 ```
 
 ## 6. Alerts that a two-person team can wake up for
@@ -225,4 +225,4 @@ Adding 20 more `api-gateway` replicas would shave **0 ms** off this outage—the
 1. OpenTelemetry documentation and CNCF graduation announcement (11 May 2026).
 2. W3C Trace Context (`traceparent`) — the propagation header this lesson assumes.
 3. Google SRE workbook chapters on SLIs/SLOs (public); USE method (Brendan Gregg); RED method (as commonly taught for request services).
-4. [infracourse.cloud](https://infracourse.cloud/) — CS 40 treats observability as part of deploy-at-scale. This IUH lesson is original courseware.
+4. [infracourse.cloud](https://infracourse.cloud/) — CS 40 treats observability as part of deploy-at-scale. This lesson is original courseware.

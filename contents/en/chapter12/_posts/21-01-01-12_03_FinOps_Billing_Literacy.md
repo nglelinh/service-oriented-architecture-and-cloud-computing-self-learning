@@ -10,7 +10,7 @@ categories:
 lesson_type: optional
 ---
 
-Chapter 01-06 introduced FinOps as NIST *measured service* with a feedback loop. Chapter 12’s required notes mention pricing calculators and egress. This optional lesson is **billing literacy for IUH pairs**: how an invoice is structured, which meters surprise students, and what you must turn on *before* any free-tier experiment.
+Chapter 01-06 introduced FinOps as NIST *measured service* with a feedback loop. Chapter 12’s required notes mention pricing calculators and egress. This optional lesson is **billing literacy for student pairs**: how an invoice is structured, which meters surprise students, and what you must turn on *before* any free-tier experiment.
 
 It will not make you a finance team. It will stop a “small demo” from becoming an unexplained bill.
 
@@ -107,7 +107,7 @@ The numbers above are **illustrative**, not a quote. Always open the provider’
 
 ## 2. The FinOps loop at student scale
 
-The FinOps Foundation popularized a three-phase loop: **Inform → Optimize → Operate**. At IUH pair scale that is:
+The FinOps Foundation popularized a three-phase loop: **Inform → Optimize → Operate**. At student-pair scale that is:
 
 1. **Inform** — tags, a budget, a weekly screenshot of cost-by-tag.
 2. **Optimize** — stop idle, rightsize, prefer local Docker when the cloud adds no learning.
@@ -116,7 +116,7 @@ The FinOps Foundation popularized a three-phase loop: **Inform → Optimize → 
 Tags that a capstone *must* have:
 
 ```text
-project=iuh-courseboard
+project=courseboard
 pair=<student-ids-or-team-name>
 env=lab|staging|prod
 owner=<github-handle>
@@ -138,7 +138,7 @@ Untagged resources are “lost change.” Providers let you write a policy that 
 
 “Free tier” is a **fourth shape** with a time box and a product list. It is not infinite on-demand. Lab C walks the hygiene. The literacy point: **free is a coupon on specific meters**, not a blanket.
 
-## 4. The surprise menu (IUH edition)
+## 4. The surprise menu (course edition)
 
 Memorize these as *questions*, not as 2026 prices:
 
@@ -209,4 +209,4 @@ Billing literacy includes **saying no** to architecture that is only impressive 
 1. FinOps Foundation, *FinOps Framework* (Inform / Optimize / Operate)—public vocabulary this lesson shrinks to pair scale.
 2. Provider pricing and free-tier pages for AWS, Azure, and GCP (verify on the day you estimate).
 3. Flexera *State of the Cloud* (see Chapter 01-06) for why spend management is a first-class cloud skill.
-4. [infracourse.cloud](https://infracourse.cloud/) — CS 40 includes cost/ethics in the deploy arc. Figures, Course Board examples, and IUH rules here are original.
+4. [infracourse.cloud](https://infracourse.cloud/) — CS 40 includes cost/ethics in the deploy arc. Figures, Course Board examples, and rules here are original.

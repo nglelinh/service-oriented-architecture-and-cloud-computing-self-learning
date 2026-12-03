@@ -14,7 +14,7 @@ lesson_type: optional
 **Timebox:** about 2 hours.  
 **Cloud apply:** off by default. The learning outcome is **declare → plan → read the graph**, not “provision a VPC on a personal credit card.”
 
-Original IUH material. Not a CS 40 handout.
+Original course material. Not a CS 40 handout.
 
 The #1 reason students hesitate to practice Infrastructure as Code is completely rational: **fear of accidentally racking up a $200 cloud bill while experimenting!** The beauty of **OpenTofu / Terraform** is that its core engine—dependency graphs, state files, variable validation, `plan` diffs, and idempotent updates—works identically on **zero-cost local providers** (`local_file`, `random_pet`, or LocalStack/Docker providers) with **$0.00 billing risk**!
 
@@ -50,7 +50,7 @@ Use the **Docker** provider (Terraform/OpenTofu) *or* skip providers and write H
 - [ ] Install OpenTofu **or** Terraform; record the version in `NOTES.md` (`tofu version` / `terraform version`).
 - [ ] `tofu init` (or `terraform init`) succeeds in an empty `lab-b/` directory.
 - [ ] You declare at least: one Docker network, one named volume, one container for a tiny API image you already built in Lab A *or* `nginx:1.27-alpine`.
-- [ ] Labels include `project=iuh-courseboard` and `pair=...`.
+- [ ] Labels include `project=courseboard` and `pair=...`.
 - [ ] `tofu plan -out=lab.tfplan` (or Terraform equivalent) is saved. You can say which resources would be created, changed, or destroyed.
 - [ ] You read the plan: no unexpected `destroy`.
 - [ ] **If** you apply locally (`tofu apply lab.tfplan`), you also `tofu destroy` before you close the laptop, and you paste the destroy summary.

@@ -94,7 +94,7 @@ CREATE TABLE docs (
 -- ANN query: not a replacement for WHERE tenant_id = ...
 SELECT id, body
 FROM docs
-WHERE tenant_id = 'iuh'
+WHERE tenant_id = 'acme'
 ORDER BY embedding <-> $1
 LIMIT 8;
 ```

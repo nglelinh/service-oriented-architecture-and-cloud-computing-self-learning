@@ -1,10 +1,10 @@
-# IUH capstone — Course Board (groups of 2)
+# Capstone — Course Board (groups of 2)
 
-This is the student-facing brief for the optional **Deploy Track** capstone in *Service-Oriented Architecture and Cloud Computing* (Industrial University of Ho Chi Minh City).
+This is the student-facing brief for the optional **Deploy Track** capstone in *Service-Oriented Architecture and Cloud Computing*.
 
 - **On the course site:** Chapter 15 [Deploy Track hub](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/en/chapter15/) (capstone post `15-04` in the chapter list).
 - **Vietnamese companion:** Chapter 15, same `order` (`lang: vi`).
-- **Inspiration:** the *idea* of a final deploy project from [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/). **Do not copy CS 40 assignment text, rubrics, or wording.** This brief is original IUH material.
+- **Inspiration:** the *idea* of a final deploy project from [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/). **Do not copy CS 40 assignment text, rubrics, or wording.** This brief is original course material.
 
 ---
 
@@ -14,7 +14,7 @@ In a pair, design and operate a small **multilayer** service using Deploy Track 
 
 Cloud spend is **optional**. Local Docker Compose plus an OpenTofu/Terraform **plan** is a complete submission.
 
-## Product — IUH Course Board
+## Product — Course Board
 
 A **course help board** for one fictional faculty:
 

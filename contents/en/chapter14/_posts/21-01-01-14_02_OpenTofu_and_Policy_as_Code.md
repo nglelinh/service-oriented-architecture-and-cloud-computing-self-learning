@@ -42,7 +42,7 @@ HashiCorp moved Terraform 1.6+ to **Business Source License 1.1** (not OSI-appro
 ```hcl
 # Same mental model as the required Terraform lesson
 resource "aws_s3_bucket" "raw" {
-  bucket = "iuh-lab-raw-${var.env}"
+  bucket = "lab-raw-${var.env}"
 }
 ```
 

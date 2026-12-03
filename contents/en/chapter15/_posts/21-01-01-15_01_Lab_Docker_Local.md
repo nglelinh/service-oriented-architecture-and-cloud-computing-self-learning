@@ -14,7 +14,7 @@ lesson_type: optional
 **Timebox:** about 2–3 focused hours for a pair.  
 **Cloud:** none. If you do not have Docker, stop and install Docker Engine *or* Docker Desktop per your OS; do not substitute a public VM.
 
-This lab is original IUH coursework. It is **not** a Stanford CS 40 assignment.
+This lab is original coursework. It is **not** a Stanford CS 40 assignment.
 
 Before you ever spend a single cent on AWS or GCP, you can run a full multi-tier service-oriented architecture—reverse proxy, backend API, worker, and PostgreSQL database—right on your laptop in 3 seconds with **Docker Compose**. Even better, running locally exposes the exact networking, persistence, and startup-order bugs (*"why did my API crash before Postgres finished booting?"*) that bite engineers in production Kubernetes clusters!
 
@@ -44,7 +44,7 @@ Stand up a **three-process Course Board** on your laptop: a browser-facing edge,
 
 ## Suggested app (write your own code)
 
-**IUH Course Board (local):** students can list and create *course help posts* (course code, title, body). No real student information. Synthetic names only (`sv0001`, not a classmate’s MSSV).
+**Course Board (local):** students can list and create *course help posts* (course code, title, body). No real student information. Synthetic names only (`sv0001`, not a classmate’s MSSV).
 
 Minimum API:
 

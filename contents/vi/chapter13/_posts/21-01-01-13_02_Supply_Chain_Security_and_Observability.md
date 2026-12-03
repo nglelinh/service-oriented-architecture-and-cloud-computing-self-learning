@@ -46,7 +46,7 @@ mã nguồn (đã review) → CI cô lập → provenance đã ký + SBOM → x�
 
 ```yaml
 steps:
-  - verify_cosign: image: ghcr.io/iuh/checkout@sha256:...
+  - verify_cosign: image: ghcr.io/course-team/checkout@sha256:...
   - require_slsa: level: 2
   - require_sbom: format: cyclonedx
   - canary:
@@ -87,7 +87,7 @@ Sự kết hợp giữa định danh khối lượng công việc (workload iden
 
 ### Giải thích: Trace vụ tráo tag `:latest` bị Admission Controller + Cosign chặn đứng trong 5 bước
 
-Hãy theo dõi từng bước điều gì xảy ra khi kẻ tấn công chiếm được quyền đẩy image lên registry và ghi đè nhãn `registry.iuh.edu/board:latest` bằng một ảnh chứa mã độc đào tiền ảo!
+Hãy theo dõi từng bước điều gì xảy ra khi kẻ tấn công chiếm được quyền đẩy image lên registry và ghi đè nhãn `registry.example.edu/board:latest` bằng một ảnh chứa mã độc đào tiền ảo!
 
 #### Bước 1: So sánh hai ảnh trên Registry
 
@@ -95,7 +95,7 @@ Hãy theo dõi từng bước điều gì xảy ra khi kẻ tấn công chiếm 
 | :--- | :--- | :--- |
 | Tag hiển thị | `board:latest` (bị ghi đè) | `board:latest` |
 | **Digest SHA-256 thực tế** | `sha256:4a7e...91c0` | `sha256:ff12...00e8` (khác hoàn toàn!) |
-| **Chữ ký Cosign (OIDC từ GitHub Actions)** | Hợp lệ (khớp repo `iuh/board`, nhánh `main`) | **Không có chữ ký** (hoặc ký bằng khóa lạ) |
+| **Chữ ký Cosign (OIDC từ GitHub Actions)** | Hợp lệ (khớp repo `course-team/board`, nhánh `main`) | **Không có chữ ký** (hoặc ký bằng khóa lạ) |
 | **Tệp SBOM đính kèm** | 42 gói sạch, 0 CVE Critical | Thiếu SBOM hoặc chứa binary lạ `xmrig` |
 
 #### Bước 2: Trace 2 kịch bản khi `kubectl apply` chạy vào cụm Production
@@ -105,7 +105,7 @@ Hãy theo dõi từng bước điều gì xảy ra khi kẻ tấn công chiếm 
   2. Pod khởi chạy thành công với mã độc bên trong, bắt đầu quét mạng nội bộ và đốt 100% CPU cụm.
 
 - **Kịch bản Zero Trust (ghim digest + Kyverno kiểm chữ ký Cosign)**:
-  1. Manifest Deployment khai báo cứng `image: registry.iuh.edu/board@sha256:4a7e...91c0` → kẻ tấn công sửa tag `:latest` **hoàn toàn vô tác dụng** vì digest cũ không hề thay đổi!
+  1. Manifest Deployment khai báo cứng `image: registry.example.edu/board@sha256:4a7e...91c0` → kẻ tấn công sửa tag `:latest` **hoàn toàn vô tác dụng** vì digest cũ không hề thay đổi!
   2. Ngay cả khi kẻ tấn công sửa được file manifest sang `sha256:ff12...00e8`, yêu cầu `CREATE Pod` gửi tới `kube-apiserver` bị webhook **Kyverno** chặn lại ở bước Admission.
   3. Kyverno gọi xác minh chữ ký Cosign trên nhật ký minh bạch Rekor → **Thất bại (`no matching signatures`)**.
   4. `kube-apiserver` trả mã HTTP `403 Forbidden`, **từ chối tạo Pod** và bắn ngay cảnh báo bảo mật lên kênh vận hành.

@@ -1,4 +1,4 @@
-# Improvement Plan: SOA & Cloud Computing (IUH) ← CS 329Z pedagogy
+# Improvement Plan: SOA & Cloud Computing ← CS 329Z pedagogy
 
 **Date:** 2026-09-18  
 **Source model:** [Stanford CS 329Z — Engineering AI Agents](https://cs329z.stanford.edu/)  
@@ -7,7 +7,7 @@
 
 ## 1. Executive read of CS 329Z (what to steal)
 
-CS 329Z is **not** a cloud/Hadoop course. It is an **engineering course for agentic / compound AI systems**. The transferable value for IUH is mostly **pedagogy and assessment design**, plus an optional **bridge track** (agents running on cloud).
+CS 329Z is **not** a cloud/Hadoop course. It is an **engineering course for agentic / compound AI systems**. The transferable value for this course is mostly **pedagogy and assessment design**, plus an optional **bridge track** (agents running on cloud).
 
 ### 1.1 Core thesis (CS 329Z)
 - Shift from monolithic models → **compound AI systems** (LLM + retrievers + tools + optimizers) → **autonomous agents**.
@@ -46,7 +46,7 @@ CS 329Z is **not** a cloud/Hadoop course. It is an **engineering course for agen
 
 ---
 
-## 2. Honest snapshot of the IUH course today
+## 2. Honest snapshot of the course today
 
 ### 2.1 What it is
 A **Jekyll lecture site** (14 chapters) focused on:
@@ -61,8 +61,8 @@ Useful for SE / data workflows; site is multilingual-ready (EN + partial VI).
 | **No published HW / labs / grading** | Site is content-heavy; little structured practice + assessment | Passive→passive reading |
 | **No milestone project** | No proposal / midpoint demo / final system demo | Missing CS 329Z’s strongest learning loop |
 | **Thin chapters** | Several chapters = Intro + 1 lecture only | Uneven depth (Spark/Docker thicker; others thin) |
-| **Name vs content** | Title stresses **SOA**; body is mostly **cloud + big data** | Positioning unclear for IUH curriculum committees |
-| **VI incomplete** | Only Chapter 01 mirrored in `contents/vi/` | Accessibility for IUH students |
+| **Name vs content** | Title stresses **SOA**; body is mostly **cloud + big data** | Positioning unclear for curriculum committees |
+| **VI incomplete** | Only Chapter 01 mirrored in `contents/vi/` | Accessibility for students |
 | **Little “build from scratch then abstract”** | Lectures explain tools; weak DIY harness path | Matches old survey courses more than CS 329Z |
 | **Almost no eval / observability / safety** | Ops appears late (Ch13) without agent/service eval culture | Graduates underprepared for production AI-on-cloud |
 
@@ -76,7 +76,7 @@ Useful for SE / data workflows; site is multilingual-ready (EN + partial VI).
 
 ## 3. Recommended product vision (choose explicitly)
 
-**Do not replace the IUH course with a clone of CS 329Z.** Prerequisites and audience differ (IUH undergrad SE/IT vs Stanford NLP-prep grads).
+**Do not replace the course with a clone of CS 329Z.** Prerequisites and audience differ (undergrad SE/IT vs Stanford NLP-prep grads).
 
 ### Option A — Pedagogy transplant (recommended default)
 Keep **Cloud / SOA / platforms** as the domain. Rebuild **how students learn** using CS 329Z patterns:
@@ -85,10 +85,10 @@ Keep **Cloud / SOA / platforms** as the domain. Rebuild **how students learn** u
 - oral defense of tradeoffs  
 
 ### Option B — Dual spine (Cloud + Agentic systems on cloud)
-After a compressed cloud core, add a **Module C: Compound AI on cloud** (RAG, tools, agent loop, deploy on K8s/serverless, eval + guardrails). Closest content bridge to CS 329Z without abandoning IUH identity.
+After a compressed cloud core, add a **Module C: Compound AI on cloud** (RAG, tools, agent loop, deploy on K8s/serverless, eval + guardrails). Closest content bridge to CS 329Z without abandoning course identity.
 
 ### Option C — Full pivot to “Engineering AI Agents” (not recommended short-term)
-Would require new prerequisites, accreditation narrative, and near-full rewrite. Only if IUH formally renames/replaces the course.
+Would require new prerequisites, accreditation narrative, and near-full rewrite. Only if the program formally renames/replaces the course.
 
 **Recommendation:** **A now + B as Phase 3.**
 
@@ -115,9 +115,9 @@ Keep/reshape:
 - **HW oral quiz:** 10 minutes defending design tradeoffs.
 
 ### Part 3 — Bridge module (Option B): Agentic systems on cloud
-Map CS 329Z → IUH hours (suggested 4–6 lectures + 1 HW):
+Map CS 329Z → course hours (suggested 4–6 lectures + 1 HW):
 
-| CS 329Z idea | IUH framing |
+| CS 329Z idea | Course framing |
 |--------------|-------------|
 | Compound AI / agents | Services that call LLMs + tools + datastores |
 | RAG from scratch | Retrieval service + embedding store on cloud |
@@ -129,7 +129,7 @@ Map CS 329Z → IUH hours (suggested 4–6 lectures + 1 HW):
 | Observability | Tracing, cost caps — same as cloud ops |
 
 Project theme analog to “Making life at Stanford better”:  
-**“Making campus / SME ops better with cloud-backed agents”** (IUH / local business).
+**“Making campus / SME ops better with cloud-backed agents”** (campus / local business).
 
 ---
 
@@ -156,7 +156,7 @@ Project theme analog to “Making life at Stanford better”:
 - [ ] Rewrite Part 1 outline (14 → ~10 core chapters + electives).  
 - [ ] Thicken thin chapters OR merge (e.g. MapReduce history → one “batch processing” lecture).  
 - [ ] Every required lecture ends with **Learning goals + 1 lab checkpoint**.  
-- [ ] Continue Vietnamese for Ch02–Ch05 (priority for IUH delivery).
+- [ ] Continue Vietnamese for Ch02–Ch05 (priority for Vietnamese delivery).
 
 ### Phase 3 — Agent-on-cloud bridge (optional module)
 - [ ] 4 lectures: RAG service · tool-calling worker · eval harness · deploy+guardrails on K8s/serverless.  
@@ -191,9 +191,9 @@ Project theme analog to “Making life at Stanford better”:
 
 ---
 
-## 7. Mapping table — CS 329Z mechanism → IUH action
+## 7. Mapping table — CS 329Z mechanism → Course action
 
-| CS 329Z | IUH action | Priority |
+| CS 329Z | Course action | Priority |
 |---------|------------|----------|
 | Build from scratch then frameworks | HW1 without K8s/PaaS; later redeploy with K8s | P0 |
 | Eval as core skill | HW2 + project must include measurable success | P0 |
@@ -210,7 +210,7 @@ Project theme analog to “Making life at Stanford better”:
 - **Credit hours / CDIO accreditation:** any rename or large Module B needs bộ môn buy-in.  
 - **Compute cost:** LLM labs need quota plan (local small models / campus keys / student keys).  
 - **Staff load:** oral quizzes and demos are expensive — schedule studio slots.  
-- **Student prep:** IUH cohort may lack NLP background — keep Module B applied and scaffolded.
+- **Student prep:** The cohort may lack NLP background — keep Module B applied and scaffolded.
 
 ---
 

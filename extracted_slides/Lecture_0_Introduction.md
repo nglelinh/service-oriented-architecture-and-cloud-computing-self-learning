@@ -13,7 +13,6 @@
 
 Nguyễn Lê Linh
 083-3399-705
-linh_01036037@iuh.edu.vn
 
 
 ## Slide 3

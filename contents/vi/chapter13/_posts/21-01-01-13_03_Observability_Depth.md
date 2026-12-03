@@ -122,11 +122,11 @@ Trong bài thực hành Lộ trình triển khai, bạn chưa nhất thiết ph�
 
 **Bùng nổ cardinality:** Đưa các giá trị có số lượng biến thể rất lớn (như `user_id` hoặc `session_id`) làm nhãn metric sẽ tạo ra hàng chục nghìn chuỗi thời gian, làm tăng mạnh chi phí và gây quá tải bộ nhớ. Nhãn metric phải có *tập giá trị hữu hạn* như `route`, `code`, `region`, `version`; còn các mã định danh chi tiết nên đặt ở thuộc tính của *span và log*.
 
-**Lấy mẫu (sampling):** Nếu chỉ giữ 5% lượng trace một cách ngẫu nhiên, bạn rất dễ bỏ sót đúng giao dịch thanh toán bị lỗi. Ở quy mô bài lab IUH, nên **giữ lại 100%** dữ liệu trace cho đến khi hệ thống có lưu lượng lớn thực sự.
+**Lấy mẫu (sampling):** Nếu chỉ giữ 5% lượng trace một cách ngẫu nhiên, bạn rất dễ bỏ sót đúng giao dịch thanh toán bị lỗi. Ở quy mô bài lab, nên **giữ lại 100%** dữ liệu trace cho đến khi hệ thống có lưu lượng lớn thực sự.
 
 ```text
 nhãn tốt:  http.route=/api/posts  http.status=500  service.version=sha-8f3c
-nhãn xấu:  user=sv123456  email=a@iuh.edu.vn  query="select ..."
+nhãn xấu:  user=sv123456  email=a@example.edu  query="select ..."
 ```
 
 ## 6. Thiết lập cảnh báo hợp lý cho nhóm nhỏ
@@ -214,4 +214,4 @@ Hãy tính chính xác số lượng **chuỗi thời gian (active time series)*
 1. Tài liệu OpenTelemetry và thông báo trạng thái graduated của CNCF (11/5/2026).
 2. Đặc tả W3C Trace Context.
 3. *The Site Reliability Workbook* (công khai); phương pháp USE (Brendan Gregg) và phương pháp RED.
-4. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo cách tiếp cận; nội dung bài học IUH được biên soạn độc lập.
+4. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo cách tiếp cận; nội dung bài học được biên soạn độc lập.

@@ -10,13 +10,13 @@ categories:
 lesson_type: optional
 ---
 
-**Lộ trình triển khai** tùy chọn này tập trung vào các kỹ năng kỹ thuật hệ thống *song hành* với mảng dữ liệu lớn (Hadoop, Spark, NoSQL). Thứ tự chủ đề được tham khảo từ cách tiếp cận ưu tiên thực hành triển khai của [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/) (Winter 2024) — gồm mạng, container, điều phối, hạ tầng dưới dạng mã (IaC), định danh, quan sát, CI/CD và quản trị chi phí. **Không có bài học, bài lab hay đồ án nào của IUH sao chép đề bài, tiêu chí chấm hoặc nội dung từ CS 40**; toàn bộ bài tập và tài liệu đều được biên soạn độc lập cho bối cảnh sinh viên IUH.
+**Lộ trình triển khai** tùy chọn này tập trung vào các kỹ năng kỹ thuật hệ thống *song hành* với mảng dữ liệu lớn (Hadoop, Spark, NoSQL). Thứ tự chủ đề được tham khảo từ cách tiếp cận ưu tiên thực hành triển khai của [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/) (Winter 2024) — gồm mạng, container, điều phối, hạ tầng dưới dạng mã (IaC), định danh, quan sát, CI/CD và quản trị chi phí. **Không có bài học, bài lab hay đồ án nào của khóa học sao chép đề bài, tiêu chí chấm hoặc nội dung từ CS 40**; toàn bộ bài tập và tài liệu đều được biên soạn độc lập cho người học.
 
 Hãy sử dụng trang tổng hợp này khi bạn muốn **tự thiết kế và đưa một dịch vụ đa tầng nhỏ vào vận hành thực tế**, thay vì chỉ dừng ở mức lý thuyết.
 
 Đọc lý thuyết về Docker, Kubernetes, OpenTofu hay FinOps giúp bạn hiểu *bản đồ*, nhưng chỉ khi tự tay viết một tệp `Dockerfile` đa tầng, nhìn thấy dòng `tofu plan` cảnh báo xóa tài nguyên, và giải cứu một container bị lỗi mạng ngay trên terminal của chính mình, kiến thức đó mới thực sự trở thành kỹ năng nghề nghiệp.
 
-Chương 15 là **xưởng thực hành tổng hợp** thiết kế riêng cho sinh viên IUH: mọi bài lab đều được sắp xếp theo nguyên tắc **"cục bộ trước, đám mây sau — an toàn tài chính tuyệt đối"**, dẫn dắt bạn đi từng bước chắc chắn từ chiếc laptop cá nhân đến một đồ án Capstone hoàn chỉnh hai người.
+Chương 15 là **xưởng thực hành tổng hợp** thiết kế riêng cho sinh viên: mọi bài lab đều được sắp xếp theo nguyên tắc **"cục bộ trước, đám mây sau — an toàn tài chính tuyệt đối"**, dẫn dắt bạn đi từng bước chắc chắn từ chiếc laptop cá nhân đến một đồ án Capstone hoàn chỉnh hai người.
 
 ## Kiến thức cần nhớ: Bốn năng lực thực chiến bạn rèn luyện xuyên suốt Chương 15
 
@@ -54,13 +54,13 @@ Lộ trình này **không** yêu cầu phát sinh chi phí đám mây; toàn b�
 | 8 | [Lab B — Khái niệm OpenTofu/Terraform]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_02_Lab_OpenTofu_Concepts %}) | 15 |
 | 9 | [12-03 FinOps và đọc hóa đơn đám mây]({{ site.baseurl }}{% multilang_post_url contents/chapter12/21-01-01-12_03_FinOps_Billing_Literacy %}) | 12 |
 | 10 | [Lab C — Nguyên tắc free-tier an toàn]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_03_Lab_Free_Tier_Notes %}) | 15 |
-| 11 | [Đồ án Bảng tin học phần IUH]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %}) | 15 |
+| 11 | [Đồ án Bảng tin học phần]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %}) | 15 |
 
 Các phần bổ sung liên kết nằm *ngay trong* bài bắt buộc bản tiếng Anh: Chương 08 (chuyển từ thủ công sang dịch vụ quản lý), Chương 09 (cập nhật rolling và canary), Chương 12 (danh sách kiểm tra quy mô và chi phí), Chương 14 (so sánh CDK và Pulumi).
 
-## Ánh xạ chủ đề từ CS 40 sang chương trình IUH
+## Ánh xạ chủ đề từ CS 40 sang chương trình khóa học
 
-| Nhóm chủ đề kiểu CS 40 (infracourse.cloud) | Vị trí tương ứng trong khóa học IUH |
+| Nhóm chủ đề kiểu CS 40 (infracourse.cloud) | Vị trí tương ứng trong khóa học |
 | --- | --- |
 | Nền tảng đám mây | Chương 01 bắt buộc |
 | Mạng, DNS và TLS | [01-07]({{ site.baseurl }}{% multilang_post_url contents/chapter01/21-01-01-01_07_Networking_Crash_Course %}) + Lab A và Lab C |
@@ -74,7 +74,7 @@ Các phần bổ sung liên kết nằm *ngay trong* bài bắt buộc bản ti�
 | Chi phí và đạo đức vận hành | 01-06, **[12-03]({{ site.baseurl }}{% multilang_post_url contents/chapter12/21-01-01-12_03_FinOps_Billing_Literacy %})** và Lab C |
 | Đồ án triển khai | **[15-04]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %})** (nhóm 2 sinh viên) |
 
-Nếu CS 40 là môn học chuyên biệt về *triển khai*, thì môn học tại IUH vẫn giữ trọng tâm *nền tảng đám mây và dữ liệu* kết hợp nhánh thực hành tùy chọn này. Bạn vẫn có thể nắm phần lý thuyết cốt lõi mà không cần Chương 15, nhưng để thực sự tự tin triển khai một dịch vụ hoàn chỉnh thì không thể chỉ dựa vào slide bài giảng.
+Nếu CS 40 là môn học chuyên biệt về *triển khai*, thì môn học này vẫn giữ trọng tâm *nền tảng đám mây và dữ liệu* kết hợp nhánh thực hành tùy chọn này. Bạn vẫn có thể nắm phần lý thuyết cốt lõi mà không cần Chương 15, nhưng để thực sự tự tin triển khai một dịch vụ hoàn chỉnh thì không thể chỉ dựa vào slide bài giảng.
 
 ### Giải thích: Lộ trình 4 chặng thực hành và ma trận Thời gian – Rủi ro chi phí
 
@@ -85,7 +85,7 @@ Trước khi bắt tay vào Lab 15-01, hãy nhìn toàn cảnh 4 chặng của C
 | **1** | **15-01: Docker Local** | `Dockerfile` multi-stage + `compose.yaml` + `/healthz` + Volume DB | `2–3 giờ` | **`$0`** (100% cục bộ) |
 | **2** | **15-02: OpenTofu Concepts** | Thư mục `infra/` với `main.tf`, `variables.tf`, quy trình `fmt/validate/plan` | `2 giờ` | **`$0`** (provider cục bộ) |
 | **3** | **15-03: Free-Tier Notes** | Checklist bảo mật Root MFA, Budget Alert `$1`, bảng ước tính FinOps | `1–1,5 giờ` | **`$0`** (thực hành trên giấy/sandbox) |
-| **4** | **15-04: Capstone (2 SV)** | Ứng dụng **Bảng tin học phần IUH** hoàn chỉnh + CI + tài liệu kiến trúc & FinOps | `1–2 tuần` | **`$0`** (chạy chuẩn cục bộ hoặc free-tier có kiểm soát) |
+| **4** | **15-04: Capstone (2 SV)** | Ứng dụng **Bảng tin học phần** hoàn chỉnh + CI + tài liệu kiến trúc & FinOps | `1–2 tuần` | **`$0`** (chạy chuẩn cục bộ hoặc free-tier có kiểm soát) |
 
 Nếu hoàn thành tuần tự 4 chặng này, bạn không chỉ qua môn xuất sắc mà còn sở hữu ngay một dự án kỹ thuật sạch sẽ, có thể tự tin đưa vào hồ sơ ứng tuyển (CV/Portfolio) cho vị trí Backend, DevOps hoặc Cloud Engineer.
 

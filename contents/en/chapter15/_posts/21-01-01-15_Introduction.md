@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 15 Deploy Track — IUH path from network to capstone
+title: 15 Deploy Track — Path from network to capstone
 chapter: '15'
 order: 1
 owner: Nguyen Le Linh
@@ -10,11 +10,11 @@ categories:
 lesson_type: optional
 ---
 
-This optional **Deploy Track** is an IUH path through the skills that sit *beside* the big-data spine of the course (Hadoop, Spark, NoSQL). It is inspired by the deployment-first arc of [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/) (Winter 2024). **None of the IUH lessons, labs, or the capstone copy CS 40 assignment text, rubrics, or wording.** We reuse a *topic sequence*—network, containers, orchestration, IaC, identity, observability, CI/CD, cost—and write original campus material.
+This optional **Deploy Track** is a structured path through the skills that sit *beside* the big-data spine of the course (Hadoop, Spark, NoSQL). It is inspired by the deployment-first arc of [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/) (Winter 2024). **None of the lessons, labs, or the capstone copy CS 40 assignment text, rubrics, or wording.** We reuse a *topic sequence*—network, containers, orchestration, IaC, identity, observability, CI/CD, cost—and write original campus material.
 
 Use this hub when you want to **ship a small multilayer service**, not only explain MapReduce.
 
-Theory without deployment is just a diagram on a whiteboard. Chapter 15 is the hands-on **IUH Deploy Track**—connecting every concept from networking, containers, APIs, observability, and Infrastructure as Code into four progressive labs culminating in your live **IUH Course Board** capstone!
+Theory without deployment is just a diagram on a whiteboard. Chapter 15 is the hands-on **Deploy Track**—connecting every concept from networking, containers, APIs, observability, and Infrastructure as Code into four progressive labs culminating in your live **Course Board** capstone!
 
 Instead of jumping blindly into a complex cloud console, this track builds your confidence step by step: local multi-tier Docker Compose (Lab A) $$	o$$ zero-cost OpenTofu IaC (Lab B) $$	o$$ free-tier FinOps & security hygiene (Lab C) $$	o$$ end-to-end pair Capstone.
 
@@ -25,7 +25,7 @@ Instead of jumping blindly into a complex cloud console, this track builds your 
 1. **Stage 1 — Local Reproducibility (Docker Compose):** Master service DNS, named volumes, healthchecks, and environment separation with zero cloud cost.
 2. **Stage 2 — Declarative Provisioning (OpenTofu):** Practice `init / plan / apply / destroy` and drift detection safely before touching billed APIs.
 3. **Stage 3 — Cloud FinOps & Security Hygiene:** Lock down MFA, IAM least privilege, and $1 billing alarms so you never suffer a surprise invoice.
-4. **Stage 4 — Integrated Capstone (IUH Course Board):** Combine API design, persistence, CI, observability, and IaC into one portfolio-ready system.
+4. **Stage 4 — Integrated Capstone (Course Board):** Combine API design, persistence, CI, observability, and IaC into one portfolio-ready system.
 
 ---
 
@@ -55,9 +55,9 @@ Cloud spend is **not** required. A complete track can stay on one laptop. If you
 
 P1 enrichments live *inside* existing required notes: Chapter 08 (manual → managed), Chapter 09 (rolling and canary), Chapter 12 (scale + cost checklist), Chapter 14 (CDK / Pulumi concepts).
 
-## CS 40 topic map → IUH
+## CS 40 topic map → Course
 
-| CS 40-style block (infracourse.cloud) | Where IUH puts it |
+| CS 40-style block (infracourse.cloud) | Where this course puts it |
 | --- | --- |
 | Foundations / building blocks | Chapter 01 required |
 | Networking, DNS, TLS | [01-07]({{ site.baseurl }}{% multilang_post_url contents/chapter01/21-01-01-01_07_Networking_Crash_Course %}) + Lab A/C |
@@ -71,9 +71,9 @@ P1 enrichments live *inside* existing required notes: Chapter 08 (manual → man
 | Cost / ethics | 01-06, **[12-03]({{ site.baseurl }}{% multilang_post_url contents/chapter12/21-01-01-12_03_FinOps_Billing_Literacy %})**, Lab C |
 | Final deploy project | **[Capstone]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %})** (pairs) |
 
-CS 40 is a *deployment* course. IUH remains a *platform + data* course with this track as an optional spine. You can pass the conceptual core without Chapter 15; you cannot claim “we deployed a service” on theory slides alone.
+CS 40 is a *deployment* course. This course remains a *platform + data* course with this track as an optional spine. You can pass the conceptual core without Chapter 15; you cannot claim “we deployed a service” on theory slides alone.
 
-## IUH safety rules (all labs)
+## Course safety rules (all labs)
 
 - Prefer **localhost**. Cloud is optional and instructor-gated.
 - **Budget alert before apply.** Destroy is part of the demo.
@@ -93,7 +93,7 @@ New Deploy Track lessons have Vietnamese mirrors (`lang: vi`, same `chapter` + `
 | **Lab A (`15-01`)** | Multi-tier `docker-compose.yml` | `$0.00` | Service DNS, volumes, healthchecks |
 | **Lab B (`15-02`)** | Local OpenTofu HCL + drift test | `$0.00` | Declarative state, `plan`/`destroy` |
 | **Lab C (`15-03`)** | MFA + IAM + $1 billing alarm | `$0.00` | Cloud security & FinOps hygiene |
-| **Capstone (`15-04`)** | IUH Course Board (pair deploy) | Controlled | End-to-end SOA + CI + Observability |
+| **Capstone (`15-04`)** | Course Board (pair deploy) | Controlled | End-to-end SOA + CI + Observability |
 
 ### Explanation: Three Habits That Make the Deploy Track Smooth
 
@@ -101,7 +101,7 @@ New Deploy Track lessons have Vietnamese mirrors (`lang: vi`, same `chapter` + `
 2. **Treat your repo README like a runbook:** A teammate (or instructor) should be able to clone your repo and run your stack in two commands without asking you for missing steps.
 3. **Always verify teardown after every cloud experiment:** Leaving zero orphaned resources is a core hallmark of a professional cloud engineer.
 
-**Quick check.** Why does the IUH Deploy Track place **Lab A (Local Docker)** and **Lab B (Local OpenTofu)** *before* **Lab C (Free-Tier Cloud)**?
+**Quick check.** Why does the Deploy Track place **Lab A (Local Docker)** and **Lab B (Local OpenTofu)** *before* **Lab C (Free-Tier Cloud)**?
 
 ---
 

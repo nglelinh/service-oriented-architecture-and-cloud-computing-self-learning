@@ -56,7 +56,7 @@ push / pull request
    quan sát (health + RED + một trace)
 ```
 
-Với quy mô đồ án tại IUH, mô hình **Continuous Delivery** (tự động triển khai lên staging, yêu cầu một bước duyệt trước khi lên production) an toàn hơn so với tự động triển khai thẳng lên production.
+Với quy mô đồ án môn học, mô hình **Continuous Delivery** (tự động triển khai lên staging, yêu cầu một bước duyệt trước khi lên production) an toàn hơn so với tự động triển khai thẳng lên production.
 
 ## 2. Build một lần, thăng cấp theo digest
 
@@ -160,7 +160,7 @@ Hãy theo dõi trọn vẹn một lượt phát hành của nhóm 2 sinh viên t
 2. Job `ci-test` chạy `pytest` / `cargo test` và linter (`ruff` / `clippy`) → **Pass**.
 3. Job `ci-build` đóng gói container image, đẩy lên Registry và xuất ra duy nhất một **Digest bất biến**:
    ```text
-   IMAGE_DIGEST = ghcr.io/iuh-team/board@sha256:8c3d7b...e910
+   IMAGE_DIGEST = ghcr.io/course-team/board@sha256:8c3d7b...e910
    ```
    *(Lưu ý: từ giây phút này trở đi, **không bao giờ** chạy `docker build` lại nữa!)*
 
@@ -169,13 +169,13 @@ Hãy theo dõi trọn vẹn một lượt phát hành của nhóm 2 sinh viên t
 | Bước | Bên gửi → Bên nhận | Nội dung trao đổi thực tế | Thời hạn sống |
 | :---: | :--- | :--- | :---: |
 | 1 | GitHub Actions Runner → GitHub OIDC Provider | Yêu cầu cấp JWT cho workflow hiện tại | — |
-| 2 | GitHub OIDC Provider → Runner | Trả về JWT đã ký có claim: `repo="iuh-team/board"`, `ref="refs/heads/main"`, `environment="staging"` | `5 phút` |
+| 2 | GitHub OIDC Provider → Runner | Trả về JWT đã ký có claim: `repo="course-team/board"`, `ref="refs/heads/main"`, `environment="staging"` | `5 phút` |
 | 3 | Runner → Cloud STS (`AssumeRoleWithWebIdentity`) | Gửi JWT để xin quyền triển khai vào Role `deploy-staging-role` | — |
 | 4 | Cloud STS → Runner | Kiểm tra chữ ký + khớp chính xác `repo` & `environment` → cấp cặp token tạm thời | **`15 phút` rồi tự hủy!** |
 
 #### Giai đoạn 3: Thăng cấp đúng Digest & Kiểm thử khói (phút `2:15 → 4:00`)
 1. Job `deploy-staging` triển khai đúng `sha256:8c3d7b...e910` lên môi trường Staging.
-2. Smoke test gọi `GET https://staging.board.iuh/healthz` → nhận `200 OK` trong `45 ms`, kiểm tra truy vấn DB thành công.
+2. Smoke test gọi `GET https://staging.board.example.edu/healthz` → nhận `200 OK` trong `45 ms`, kiểm tra truy vấn DB thành công.
 3. Thành viên thứ 2 trong nhóm bấm nút **Approve** trên cổng bảo vệ môi trường `production` (GitHub Environment Protection Rule).
 4. Job `deploy-prod` xin token OIDC mới cho Role `deploy-prod-role` và đẩy **chính xác `sha256:8c3d7b...e910`** lên Production, rồi chạy smoke test lần cuối.
 
@@ -211,4 +211,4 @@ Nhờ thiết kế này: (1) lộ kho mã nguồn cũng không lộ khóa đám 
 
 1. Tài liệu GitHub Actions: workflow, environment và OIDC.
 2. Khung SLSA — xem [13-02]({{ site.baseurl }}{% multilang_post_url contents/chapter13/21-01-01-13_02_Supply_Chain_Security_and_Observability %}).
-3. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo cách tiếp cận; quy trình pipeline cho IUH được biên soạn độc lập.
+3. [infracourse.cloud](https://infracourse.cloud/) — nguồn tham khảo cách tiếp cận; quy trình pipeline được biên soạn độc lập.

@@ -198,10 +198,10 @@ Terraform/OpenTofu keep the course’s default: **HCL in Git**, `plan`, `apply`,
 
 All three are still **desired-state** systems: you describe “a VPC and three security groups,” the engine diffs reality. What changes is the **authoring surface** (DSL vs general-purpose language), the **preview artifact** (`plan` vs `cdk diff` vs `pulumi preview`), and who stores **state**.
 
-IUH default remains HCL so Lab B and the capstone stay readable in one language. Reach for CDK or Pulumi in a report only if you can still draw the same Course Board graph and say where the state lives. Do not treat a screenshot of generated CloudFormation as a substitute for understanding blast radius.
+The course default remains HCL so Lab B and the capstone stay readable in one language. Reach for CDK or Pulumi in a report only if you can still draw the same Course Board graph and say where the state lives. Do not treat a screenshot of generated CloudFormation as a substitute for understanding blast radius.
 
 <div class="content-box info-box">
-<p><strong>CS 40 uses CDK in its IaC block.</strong> We keep Terraform/OpenTofu as the IUH home and map CDK/Pulumi beside it. See the <a href="{{ site.baseurl }}/contents/en/chapter15/">Deploy Track hub</a>.</p>
+<p><strong>CS 40 uses CDK in its IaC block.</strong> We keep Terraform/OpenTofu as the course home and map CDK/Pulumi beside it. See the <a href="{{ site.baseurl }}/contents/en/chapter15/">Deploy Track hub</a>.</p>
 </div>
 
 ---
