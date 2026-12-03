@@ -2,7 +2,7 @@
 
 Open course materials for **Service-Oriented Architecture and Cloud Computing**. Lecture notes are published as a multilingual Jekyll site with full-text search, chapter navigation, and English/Vietnamese support.
 
-**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/
+**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/
 
 **Instructor:** Nguyen Le Linh ([nglelinh@gmail.com](mailto:nglelinh@gmail.com))
 
@@ -54,13 +54,13 @@ Optional Deploy Track theory also lives in existing chapters: `01-07` networking
 ### Setup and serve
 
 ```bash
-git clone https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-iuh.git
-cd service-oriented-architecture-and-cloud-computing-iuh
+git clone https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning.git
+cd service-oriented-architecture-and-cloud-computing-self-learning
 bundle install
 bundle exec jekyll serve
 ```
 
-Open http://127.0.0.1:4000/service-oriented-architecture-and-cloud-computing-iuh/
+Open http://127.0.0.1:4000/service-oriented-architecture-and-cloud-computing-self-learning/
 
 After changing `_config.yml`, restart the Jekyll server.
 
@@ -109,9 +109,9 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for workflow and repository settings.
 
 Contributions are welcome. Please read:
 
-- [How to Contribute](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contribution/how_to_contribute/)
-- [Conventions](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contribution/conventions/)
-- [Initial Settings](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contribution/initial_settings/)
+- [How to Contribute](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/contribution/how_to_contribute/)
+- [Conventions](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/contribution/conventions/)
+- [Initial Settings](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/contribution/initial_settings/)
 
 Use branch names like `feature/chapter01-add-lecture` or `bugfix/chapter05-fix-typo`.
 
@@ -139,7 +139,7 @@ This course stays platform- and data-first (Hadoop, Spark, NoSQL). CS 40 is a de
 | Cost / ethics | `01-06`, `12-03`, Lab C |
 | Final deploy project | Chapter 15 + [`PROJECT.md`](PROJECT.md) (groups of 2) |
 
-Hub on the site: [Deploy Track](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/en/chapter15/) · [Lộ trình triển khai](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/vi/chapter15/). Longer map: [`docs/cs40-topic-map.md`](docs/cs40-topic-map.md).
+Hub on the site: [Deploy Track](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/contents/en/chapter15/) · [Lộ trình triển khai](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/contents/vi/chapter15/). Longer map: [`docs/cs40-topic-map.md`](docs/cs40-topic-map.md).
 
 ## Acknowledgments
 

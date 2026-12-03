@@ -2,8 +2,8 @@
 title:               "Service-Oriented Architecture and Cloud Computing"
 description:         'Service-Oriented Architecture and Cloud Computing'
 url:                 https://nglelinh.github.io
-baseurl:             '/service-oriented-architecture-and-cloud-computing-iuh'
-imgurl:              https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/img
+baseurl:             '/service-oriented-architecture-and-cloud-computing-self-learning'
+imgurl:              https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/img
 paginate:            5
 permalink:           pretty
 

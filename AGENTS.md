@@ -4,7 +4,7 @@
 
 Jekyll 4.3 multilingual course site for **Service-Oriented Architecture and Cloud Computing**. Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching, URL redirects, and full-text search.
 
-**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/
+**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/
 
 **Instructor:** Nguyen Le Linh (`nglelinh@gmail.com`)
 
@@ -12,7 +12,7 @@ Jekyll 4.3 multilingual course site for **Service-Oriented Architecture and Clou
 
 ```bash
 bundle install                              # Install Ruby dependencies (Jekyll ~> 4.3.0)
-bundle exec jekyll serve                    # Local dev at http://127.0.0.1:4000/service-oriented-architecture-and-cloud-computing-iuh/
+bundle exec jekyll serve                    # Local dev at http://127.0.0.1:4000/service-oriented-architecture-and-cloud-computing-self-learning/
 bundle exec jekyll build                    # Production build (output: _site/)
 ```
 
@@ -52,8 +52,8 @@ Key settings in `_config.yml`:
 |---------|-------|
 | `title` | Service-Oriented Architecture and Cloud Computing |
 | `url` | https://nglelinh.github.io |
-| `baseurl` | `/service-oriented-architecture-and-cloud-computing-iuh` |
-| `imgurl` | https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/img |
+| `baseurl` | `/service-oriented-architecture-and-cloud-computing-self-learning` |
+| `imgurl` | https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/img |
 | `languages` | `["en", "vi"]` |
 | `default_lang` | `"en"` |
 | `markdown` | `kramdown` |
@@ -61,7 +61,7 @@ Key settings in `_config.yml`:
 
 UI strings live under `t.en.*` and `t.vi.*` (`home`, `chapters`, `required`, `optional`, `switch_language`, etc.).
 
-GitHub repo link in `_layouts/default.html` points to `nglelinh/service-oriented-architecture-and-cloud-computing-iuh`.
+GitHub repo link in `_layouts/default.html` points to `nglelinh/service-oriented-architecture-and-cloud-computing-self-learning`.
 
 ## Course Content (14 Chapters)
 

@@ -2,7 +2,7 @@
 
 This is the student-facing brief for the optional **Deploy Track** capstone in *Service-Oriented Architecture and Cloud Computing*.
 
-- **On the course site:** Chapter 15 [Deploy Track hub](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/contents/en/chapter15/) (capstone post `15-04` in the chapter list).
+- **On the course site:** Chapter 15 [Deploy Track hub](https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/contents/en/chapter15/) (capstone post `15-04` in the chapter list).
 - **Vietnamese companion:** Chapter 15, same `order` (`lang: vi`).
 - **Inspiration:** the *idea* of a final deploy project from [Stanford CS 40 / infracourse.cloud](https://infracourse.cloud/). **Do not copy CS 40 assignment text, rubrics, or wording.** This brief is original course material.
 

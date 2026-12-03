@@ -33,7 +33,7 @@ Instead of jumping blindly into a complex cloud console, this track builds your 
 
 1. Read four optional theory lessons (networking, observability depth, CI/CD, FinOps).
 2. Complete **two or three local-first lab checklists** (Docker; OpenTofu/Terraform *concepts*; free-tier hygiene).
-3. In a **group of two**, run the [capstone brief]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %}) (also [`PROJECT.md`](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-iuh/blob/main/PROJECT.md) in the repository).
+3. In a **group of two**, run the [capstone brief]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %}) (also [`PROJECT.md`](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning/blob/main/PROJECT.md) in the repository).
 
 Cloud spend is **not** required. A complete track can stay on one laptop. If you touch a public cloud, Lab C and the FinOps lesson come *before* the first paid API call.
 
@@ -114,5 +114,5 @@ New Deploy Track lessons have Vietnamese mirrors (`lang: vi`, same `chapter` + `
 ## References
 
 1. [infracourse.cloud](https://infracourse.cloud/) — CS 40: Cloud Application Deployment (Winter 2024), Stanford.
-2. This site’s [README topic map](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-iuh#inspiration-stanford-cs-40--infracoursecloud).
+2. This site’s [README topic map](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning#inspiration-stanford-cs-40--infracoursecloud).
 3. Course chapters 01, 08–09, and 12–14 as linked above.

@@ -3,7 +3,7 @@
 **Source of inspiration:** [https://infracourse.cloud/](https://infracourse.cloud/) — Stanford CS 40, *Cloud Application Deployment*, Winter 2024.
 
 Course: *Service-Oriented Architecture and Cloud Computing*  
-Repository: [nglelinh/service-oriented-architecture-and-cloud-computing-iuh](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-iuh)
+Repository: [nglelinh/service-oriented-architecture-and-cloud-computing-self-learning](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning)
 
 This map is for instructors and contributors. **Do not copy CS 40 assignment specifications, rubrics, or wording into course materials.** Lessons, labs, and `PROJECT.md` in this repository are original.
 

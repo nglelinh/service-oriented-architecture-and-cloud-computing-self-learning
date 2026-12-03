@@ -2,8 +2,8 @@
 
 **Date:** 2026-09-18  
 **Source model:** [Stanford CS 329Z — Engineering AI Agents](https://cs329z.stanford.edu/)  
-**Target course:** `service-oriented-architecture-and-cloud-computing-iuh`  
-**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/
+**Target course:** `service-oriented-architecture-and-cloud-computing-self-learning`  
+**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/
 
 ## 1. Executive read of CS 329Z (what to steal)
 
@@ -227,7 +227,7 @@ Project theme analog to “Making life at Stanford better”:
 2. Patch all chapter `index.html` titles (Phase 0).  
 3. Draft syllabus page + grading weights.  
 4. Spec HW1 one-pager (repo template + rubric).  
-5. Optional: kick Teaching assistant / cloud agent to implement Phase 0 PR on `nglelinh/service-oriented-architecture-and-cloud-computing-iuh`.
+5. Optional: kick Teaching assistant / cloud agent to implement Phase 0 PR on `nglelinh/service-oriented-architecture-and-cloud-computing-self-learning`.
 
 ---
 

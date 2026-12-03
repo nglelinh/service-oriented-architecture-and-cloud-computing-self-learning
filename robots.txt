@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-iuh/sitemap.xml
+Sitemap: https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/sitemap.xml
