@@ -17,7 +17,7 @@ On a single laptop, calling a function `chargeCard()` is simple: either it retur
 Three foundational pillars govern every multi-machine architecture from Hadoop to Kubernetes:
 
 1. **Message Passing & Partial Failure:** Networked nodes share no memory and fail independently. Calling a chain of $$k$$ services multiplies failure risk: even highly reliable individual services degrade rapidly in long synchronous call chains.
-2. **Logical Time & Ordering (No Global Clock):** Physical quartz clocks drift by milliseconds across servers, so raw wall-clock timestamps cannot reliably order concurrent events. **Lamport logical clocks** and vector clocks reconstruct causal order (*happens-before*, $$a 	o b$$) purely from message exchanges.
+2. **Logical Time & Ordering (No Global Clock):** Physical quartz clocks drift by milliseconds across servers, so raw wall-clock timestamps cannot reliably order concurrent events. **Lamport logical clocks** and vector clocks reconstruct causal order (*happens-before*, $$a \to b$$) purely from message exchanges.
 3. **Consistency, Availability, and Fault Tolerance:** Replicating state across machines solves single-point failure, yet introduces the fundamental trade-off between strong consistency and low-latency availability during network partitions (CAP / PACELC).
 
 ### Worked Example (Step by Step): Synchronous Availability Decay and a 3-Event Lamport Clock
@@ -25,7 +25,7 @@ Three foundational pillars govern every multi-machine architecture from Hadoop t
 **Part A — Serial dependency chain availability:** Suppose a checkout request synchronously calls **5 microservices** in sequence (Gateway → Auth → Cart → Inventory → Payments), and *each* service individually promises **99.5%** availability ($$0.995$$). Because *every* service must succeed for checkout to succeed:
 
 $$
-A_{	ext{chain}} = 0.995^5 pprox \mathbf{0.9752} = \mathbf{97.52\%}!
+A_{\text{chain}} = 0.995^5 \approx \mathbf{0.9752} = \mathbf{97.52\%}!
 $$
 
 That drops your storefront from ~1.8 days/year of downtime per service to **over 9 full days/year of checkout outage**! Breaking non-critical calls into asynchronous queues (e.g., email receipts) protects checkout availability.
@@ -43,7 +43,7 @@ Even if Node B's physical wall clock was 5 seconds behind Node A's, Lamport's ru
 3. **Use causal ordering rather than wall-clock timestamps for state conflicts:** physical NTP clocks can jump backward; rely on logical clocks, version vectors, or monotonic sequence numbers from a leader.
 4. **Design for graceful degradation:** when a non-essential microservice (like personalized recommendations) fails, serve a cached fallback rather than failing the entire page.
 
-**Quick check.** If we decouple 2 of the 5 services in Part A into asynchronous background jobs so only **3** services sit on the synchronous checkout path (each at 99.5%), what is the new checkout availability? $$0.995^3 pprox \mathbf{98.51\%}$$—immediately cutting expected annual downtime by nearly 40%!
+**Quick check.** If we decouple 2 of the 5 services in Part A into asynchronous background jobs so only **3** services sit on the synchronous checkout path (each at 99.5%), what is the new checkout availability? $$0.995^3 \approx \mathbf{98.51\%}$$—immediately cutting expected annual downtime by nearly 40%!
 
 ## What is a Distributed System?
 

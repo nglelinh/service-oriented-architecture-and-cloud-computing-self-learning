@@ -119,9 +119,9 @@ Giả sử bạn có một máy chủ vật lý dành **16 GB (16.384 MB) RAM** 
 
 | Công nghệ thực thi | Thời gian Cold Start | RAM nền / thực thể | Tổng RAM / thực thể | Số thực thể tối đa trên 16 GB |
 | :--- | :--- | :--- | :--- | :--- |
-| **Traditional VM** | $$15	ext{–}30	ext{ giây}$$ | $$500	ext{ MB}$$ | $$510	ext{ MB}$$ | **$$32$$ máy ảo** |
-| **MicroVM (Firecracker)** | $$\sim 125	ext{ ms}$$ | $$5	ext{ MB}$$ | $$15	ext{ MB}$$ | **$$1{,}092$$ microVM** (gấp **34×**!) |
-| **WASM Isolate (WASI)** | **$$1	ext{–}5	ext{ ms}$$** | **$$< 1	ext{ MB}$$** | $$11	ext{ MB}$$ | **$$1{,}489$$ isolate** (và cực nhanh!) |
+| **Traditional VM** | $$15\text{–}30\text{ giây}$$ | $$500\text{ MB}$$ | $$510\text{ MB}$$ | **$$32$$ máy ảo** |
+| **MicroVM (Firecracker)** | $$\sim 125\text{ ms}$$ | $$5\text{ MB}$$ | $$15\text{ MB}$$ | **$$1{,}092$$ microVM** (gấp **34×**!) |
+| **WASM Isolate (WASI)** | **$$1\text{–}5\text{ ms}$$** | **$$< 1\text{ MB}$$** | $$11\text{ MB}$$ | **$$1{,}489$$ isolate** (và cực nhanh!) |
 
 Hãy nhìn cột Cold Start kết hợp với mật độ: với **microVM**, nhà cung cấp đám mây nhồi được hơn 1.000 hàm tách biệt hoàn toàn về phần cứng trên một máy chủ; còn với **WASM**, hàm khởi động nhanh hơn cả một vòng ping mạng (5 ms), xóa sổ gần như hoàn toàn nỗi ám ảnh "cold start" của serverless!
 

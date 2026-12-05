@@ -189,10 +189,10 @@ Trace a single `POST /checkout` request (`trace_id = 7f3a...`) across 4 spans:
 
 | Span Name | Service | Start (ms) | Duration (ms) | Share of Total Latency |
 | :--- | :--- | :--- | :--- | :--- |
-| `POST /checkout` (root) | `api-gateway` | $$0	ext{ ms}$$ | $$420	ext{ ms}$$ | $$100\%$$ |
-| `verify_jwt` | `auth-service` | $$5	ext{ ms}$$ | $$15	ext{ ms}$$ | $$3.6\%$$ |
-| `reserve_stock` | `inventory-svc` | $$22	ext{ ms}$$ | $$365	ext{ ms}$$ | **$$86.9\%$$ (Bottleneck!)** |
-| `SELECT FOR UPDATE` (child) | `postgres-db` | $$30	ext{ ms}$$ | $$350	ext{ ms}$$ | **$$83.3\%$$ (Root cause!)** |
+| `POST /checkout` (root) | `api-gateway` | $$0\text{ ms}$$ | $$420\text{ ms}$$ | $$100\%$$ |
+| `verify_jwt` | `auth-service` | $$5\text{ ms}$$ | $$15\text{ ms}$$ | $$3.6\%$$ |
+| `reserve_stock` | `inventory-svc` | $$22\text{ ms}$$ | $$365\text{ ms}$$ | **$$86.9\%$$ (Bottleneck!)** |
+| `SELECT FOR UPDATE` (child) | `postgres-db` | $$30\text{ ms}$$ | $$350\text{ ms}$$ | **$$83.3\%$$ (Root cause!)** |
 
 Adding 20 more `api-gateway` replicas would shave **0 ms** off this outage—the trace waterfall proves immediately that 83.3% of the latency sits in a single contended row lock inside PostgreSQL!
 

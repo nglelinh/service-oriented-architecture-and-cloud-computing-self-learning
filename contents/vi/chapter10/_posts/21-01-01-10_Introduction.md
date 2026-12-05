@@ -31,15 +31,15 @@ Trước khi đi sâu vào Spark, Kafka hay kiến trúc Lakehouse, bạn cần 
 
 ### Giải thích: Trace một tác vụ đếm đơn hàng trên 100 GB dữ liệu — Vì sao Combiner giảm 99% lưu lượng Shuffle?
 
-Giả sử bạn có **100 GB** log đơn hàng (tổng cộng $1\text{ tỷ}$ dòng, mỗi dòng `100 B`) phân bố đều trên **10 máy chủ** (`10 GB/máy`) và cần tính tổng số đơn theo **63 tỉnh/thành phố** trên mạng nội bộ `1 Gbps` ($\approx 125\text{ MB/s}$ mỗi máy).
+Giả sử bạn có **100 GB** log đơn hàng (tổng cộng $$1\text{ tỷ}$$ dòng, mỗi dòng `100 B`) phân bố đều trên **10 máy chủ** (`10 GB/máy`) và cần tính tổng số đơn theo **63 tỉnh/thành phố** trên mạng nội bộ `1 Gbps` ($$\approx 125\text{ MB/s}$$ mỗi máy).
 
 So sánh hai cách chạy cùng một câu lệnh đếm:
 
 | Giai đoạn | Cách 1: Không gộp cục bộ (`groupByKey` thô) | Cách 2: Có Map-side Combiner (`reduceByKey`) |
 | :--- | :--- | :--- |
-| **Stage 1 (Map cục bộ trên mỗi máy)** | Mỗi máy phát ra $100\text{ triệu}$ cặp `(tỉnh, 1)` ($\approx 10\text{ GB}$ dữ liệu trung gian/máy) | Mỗi máy cộng dồn ngay trong RAM thành đúng **63 cặp** `(tỉnh, tổng_cục_bộ)` ($\approx \mathbf{2\text{ KB/máy}}$!) |
-| **Giai đoạn Shuffle qua mạng** | Đẩy tổng cộng **$100\text{ GB}$** qua mạng giữa 10 máy | Đẩy tổng cộng $10 \times 2\text{ KB} = \mathbf{20\text{ KB}}$ qua mạng |
-| **Thời gian truyền mạng thuần túy** | $\frac{10\text{ GB/máy}}{125\text{ MB/s}} \approx \mathbf{80\text{ giây}}$ (chưa kể nén/ghi đĩa tạm) | $\frac{20\text{ KB}}{125\text{ MB/s}} < \mathbf{0{,}001\text{ giây}}$ (tức thì!) |
+| **Stage 1 (Map cục bộ trên mỗi máy)** | Mỗi máy phát ra $$100\text{ triệu}$$ cặp `(tỉnh, 1)` ($$\approx 10\text{ GB}$$ dữ liệu trung gian/máy) | Mỗi máy cộng dồn ngay trong RAM thành đúng **63 cặp** `(tỉnh, tổng_cục_bộ)` ($$\approx \mathbf{2\text{ KB/máy}}$$!) |
+| **Giai đoạn Shuffle qua mạng** | Đẩy tổng cộng **$$100\text{ GB}$$** qua mạng giữa 10 máy | Đẩy tổng cộng $$10 \times 2\text{ KB} = \mathbf{20\text{ KB}}$$ qua mạng |
+| **Thời gian truyền mạng thuần túy** | $$\frac{10\text{ GB/máy}}{125\text{ MB/s}} \approx \mathbf{80\text{ giây}}$$ (chưa kể nén/ghi đĩa tạm) | $$\frac{20\text{ KB}}{125\text{ MB/s}} < \mathbf{0{,}001\text{ giây}}$$ (tức thì!) |
 | **Stage 2 (Reduce cuối)** | Mỗi reducer phải gộp hàng chục triệu bản ghi lẻ | Mỗi reducer chỉ cộng đúng **10 con số** từ 10 máy! |
 
 Bài toán nhỏ này cho thấy quy tắc vàng của mọi kỹ sư Big Data: **luôn lọc sớm (`filter`), chọn đúng cột cần dùng và gộp cục bộ trước khi Shuffle**—sự khác biệt giữa một câu truy vấn chạy 2 giây và một tác vụ treo cả tiếng đồng hồ nằm ở chính lưu lượng Shuffle này.

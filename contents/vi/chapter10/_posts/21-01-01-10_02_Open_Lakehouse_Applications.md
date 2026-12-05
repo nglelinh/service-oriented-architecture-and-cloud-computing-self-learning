@@ -19,7 +19,7 @@ Kiến trúc **Open Lakehouse**—với các định dạng bảng mở như **A
 Để hiểu vì sao các định dạng bảng mở lại thay đổi toàn bộ ngành kỹ thuật dữ liệu giai đoạn 2022–2026, hãy nắm bốn trụ cột sau:
 
 1. **Lưu trữ dạng cột (Columnar Storage — Apache Parquet)**:
-   Thay vì lưu từng dòng liền nhau như CSV/JSON, Parquet gom giá trị của *cùng một cột* vào các khối liên tiếp (row groups). Nhờ đó, câu truy vấn chỉ cần 3 cột trong bảng 100 cột sẽ bỏ qua hoàn toàn 97 cột còn lại, đồng thời nén dữ liệu cùng kiểu hiệu quả hơn gấp $5\times\text{–}10\times$.
+   Thay vì lưu từng dòng liền nhau như CSV/JSON, Parquet gom giá trị của *cùng một cột* vào các khối liên tiếp (row groups). Nhờ đó, câu truy vấn chỉ cần 3 cột trong bảng 100 cột sẽ bỏ qua hoàn toàn 97 cột còn lại, đồng thời nén dữ liệu cùng kiểu hiệu quả hơn gấp $$5\times\text{–}10\times$$.
 
 2. **Tầng Metadata giao dịch ACID (Iceberg / Delta Transaction Log)**:
    Object Storage (như S3) vốn chỉ cung cấp các tệp bất biến và không hỗ trợ giao dịch nhiều tệp cùng lúc. Iceberg/Delta giải quyết điều này bằng một cây tệp metadata (manifest list → manifest files → data files) và cơ chế hoán đổi con trỏ nguyên tử (*atomic catalog commit*). Mọi thao tác `INSERT`, `UPDATE`, `DELETE` đều tạo ra một **Snapshot** mới hoàn chỉnh, giúp người đọc không bao giờ thấy dữ liệu ghi dở dang.
@@ -81,7 +81,7 @@ Kiến trúc Kappa xem dòng sự kiện là nguồn sự thật duy nhất. Tro
 
 Tại sao một câu truy vấn SQL chạy trên bảng Lakehouse nặng **10 TB** lại có thể trả kết quả chỉ trong vài giây với chi phí vài xu, thay vì đọc hết 10 TB rồi treo hệ thống? Hãy tính tay từng bước cắt tỉa (pruning) của tầng metadata Iceberg!
 
-Giả sử bảng `sales_events` có tổng dung lượng **10 TB** (`10.000 GB`), lưu dữ liệu giao dịch trong **1.000 ngày** (trung bình `10 GB/ngày`), được phân vùng ẩn (*hidden partitioning*) theo ngày `event_date` và chứa **100 tệp Parquet** (`100 MB/tệp`) cho mỗi ngày. Mỗi tệp Parquet gồm 20 cột đều nhau (mỗi cột chiếm $5\%$ dung lượng tệp).
+Giả sử bảng `sales_events` có tổng dung lượng **10 TB** (`10.000 GB`), lưu dữ liệu giao dịch trong **1.000 ngày** (trung bình `10 GB/ngày`), được phân vùng ẩn (*hidden partitioning*) theo ngày `event_date` và chứa **100 tệp Parquet** (`100 MB/tệp`) cho mỗi ngày. Mỗi tệp Parquet gồm 20 cột đều nhau (mỗi cột chiếm $$5\%$$ dung lượng tệp).
 
 Ta chạy câu truy vấn phân tích:
 ```sql
@@ -95,14 +95,14 @@ Theo dõi lượng dữ liệu thực sự phải tải từ Object Storage qua 
 
 | Tầng cắt tỉa của Lakehouse | Cơ chế áp dụng | Dữ liệu còn lại phải đọc | Tỷ lệ giảm so với 10 TB |
 | :--- | :--- | :---: | :---: |
-| **0. Quét thô (không tối ưu)** | Đọc toàn bộ 100.000 tệp | `10.000 GB` | $1\times$ |
-| **1. Partition Pruning (Manifest List)** | Chỉ giữ phân vùng `event_date = 2026-10-15` (1/1.000 ngày = 100 tệp) | `10 GB` | Giảm **$1.000\times$** |
-| **2. Min/Max Stats Pruning (Manifest File)** | Metadata ghi sẵn `[min(amount), max(amount)]` của từng tệp; chỉ 12/100 tệp có `max(amount) > 5.000.000` | $12 \times 100\text{ MB} = \mathbf{1{,}2\text{ GB}}$ | Giảm **$8.333\times$** |
-| **3. Column Projection (Parquet)** | Câu SQL chỉ cần 2/20 cột (`store_id`, `amount` = $10\%$ mỗi tệp) | $10\% \times 1{,}2\text{ GB} = \mathbf{120\text{ MB}}$ | Giảm **$83.333\times$** |
+| **0. Quét thô (không tối ưu)** | Đọc toàn bộ 100.000 tệp | `10.000 GB` | $$1\times$$ |
+| **1. Partition Pruning (Manifest List)** | Chỉ giữ phân vùng `event_date = 2026-10-15` (1/1.000 ngày = 100 tệp) | `10 GB` | Giảm **$$1.000\times$$** |
+| **2. Min/Max Stats Pruning (Manifest File)** | Metadata ghi sẵn `[min(amount), max(amount)]` của từng tệp; chỉ 12/100 tệp có `max(amount) > 5.000.000` | $$12 \times 100\text{ MB} = \mathbf{1{,}2\text{ GB}}$$ | Giảm **$$8.333\times$$** |
+| **3. Column Projection (Parquet)** | Câu SQL chỉ cần 2/20 cột (`store_id`, `amount` = $$10\%$$ mỗi tệp) | $$10\% \times 1{,}2\text{ GB} = \mathbf{120\text{ MB}}$$ | Giảm **$$83.333\times$$** |
 
 **Kiểm tra bằng chi phí thực tế** (với giá quét dữ liệu serverless phổ biến khoảng `$5 / TB`):
-- Nếu quét thô 10 TB: $10 \times \$5 = \mathbf{\$50{,}00}$ cho **một** câu truy vấn!
-- Sau 3 tầng cắt tỉa của Open Lakehouse (`0,00012 TB`): $0{,}00012 \times \$5 = \mathbf{\$0{,}0006}$ (chưa đến **15 đồng Việt Nam**!) và đọc xong `120 MB` trong dưới 1 giây.
+- Nếu quét thô 10 TB: $$10 \times \$5 = \mathbf{\$50{,}00}$$ cho **một** câu truy vấn!
+- Sau 3 tầng cắt tỉa của Open Lakehouse (`0,00012 TB`): $$0{,}00012 \times \$5 = \mathbf{\$0{,}0006}$$ (chưa đến **15 đồng Việt Nam**!) và đọc xong `120 MB` trong dưới 1 giây.
 
 Đó là sức mạnh toán học thực sự phía sau cấu trúc cây metadata của Apache Iceberg và Delta Lake.
 

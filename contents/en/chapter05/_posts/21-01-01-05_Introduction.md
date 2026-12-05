@@ -36,7 +36,7 @@ Trace two ways of writing Word Count on 100 million log lines across 10 partitio
    - **Shuffle (Wide):** all **100M pairs** cross the network!
    - **Stage 2:** `sum` runs on each key's huge list.
 2. **`rdd.flatMap(split).map(w => (w, 1)).reduceByKey(_ + _)`:**
-   - **Stage 1 (Narrow + Map-side combine):** each partition locally sums duplicate words (say 10,000 unique words/partition → only $$10 	imes 10{,}000 = \mathbf{100{,}000	ext{ pairs}}$$ enter the network—**1,000× less shuffle traffic!**).
+   - **Stage 1 (Narrow + Map-side combine):** each partition locally sums duplicate words (say 10,000 unique words/partition → only $$10 \times 10{,}000 = \mathbf{100{,}000\text{ pairs}}$$ enter the network—**1,000× less shuffle traffic!**).
    - **Stage 2:** final merge across 10 partitions finishes in milliseconds!
 
 ### Explanation: How to Study Chapter 05 Effectively

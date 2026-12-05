@@ -111,17 +111,17 @@ Một đội 5 lập trình viên dựng môi trường staging trên đám mây
 
 | Lỗi phổ biến | Lãng phí thực tế | Chi phí phát sinh/tháng | Cách khắc phục (Tiết kiệm) |
 |---|---|---|---|
-| Để 4 máy chủ dev chạy 24/7 dù chỉ làm việc 8h/ngày, 5 ngày/tuần | Chạy thừa 560 giờ/tháng (78% thời gian nhàn rỗi!) | $$4 	imes 720 	imes \$0.15 = \mathbf{\$432}$$ | Hẹn lịch tự tắt 19h–8h & cuối tuần → còn **$$96$$ USD** (tiết kiệm 78%) |
-| Quên xóa 10 ổ đĩa SSD mồ côi (unattached EBS) 200 GB mỗi ổ | 2.000 GB nằm không | $$2000 	imes \$0.10 = \mathbf{\$200}$$ | Script dọn ổ đĩa không gắn máy hàng tuần → **$$0$$ USD** |
-| Kéo 5 TB log qua NAT Gateway & Internet công cộng | Phí NAT + Egress $$pprox \$0.135/	ext{GB}$$ | $$5000 	imes \$0.135 = \mathbf{\$675}$$ | Dùng VPC Gateway Endpoint nội bộ → **$$0$$ USD**! |
+| Để 4 máy chủ dev chạy 24/7 dù chỉ làm việc 8h/ngày, 5 ngày/tuần | Chạy thừa 560 giờ/tháng (78% thời gian nhàn rỗi!) | $$4 \times 720 \times \$0.15 = \mathbf{\$432}$$ | Hẹn lịch tự tắt 19h–8h & cuối tuần → còn **$$96$$ USD** (tiết kiệm 78%) |
+| Quên xóa 10 ổ đĩa SSD mồ côi (unattached EBS) 200 GB mỗi ổ | 2.000 GB nằm không | $$2000 \times \$0.10 = \mathbf{\$200}$$ | Script dọn ổ đĩa không gắn máy hàng tuần → **$$0$$ USD** |
+| Kéo 5 TB log qua NAT Gateway & Internet công cộng | Phí NAT + Egress $$\approx \$0.135/\text{GB}$$ | $$5000 \times \$0.135 = \mathbf{\$675}$$ | Dùng VPC Gateway Endpoint nội bộ → **$$0$$ USD**! |
 
 Chỉ 3 thao tác vệ sinh kiến trúc cơ bản đã kéo hóa đơn từ **$$1{,}307$$ USD** xuống còn **$$96$$ USD/tháng**!
 
 ### Ví dụ làm từng bước 2: Tính nhanh độ khả dụng khi chuyển từ 1 AZ sang 2 AZ (Multi-AZ)
 
 Giả sử một vùng khả dụng (Availability Zone — cụm trung tâm dữ liệu có nguồn điện & mạng riêng) có độ khả dụng $$99.95\%$$ (xác suất sự cố $$p = 0.0005$$):
-- **Chạy 1 AZ duy nhất:** Downtime kỳ vọng $$= 0.0005 	imes 525{,}600	ext{ phút/năm} pprox \mathbf{263	ext{ phút/năm}}$$ (~4.4 giờ).
-- **Chạy chủ động trên 2 AZ độc lập** (với bộ cân bằng tải tự chuyển hướng khi 1 AZ sập): xác suất cả 2 AZ sập cùng lúc là $$0.0005^2 = 2.5 	imes 10^{-7}$$, tương đương độ khả dụng **$$99.999975\%$$** — giảm rủi ro gián đoạn hạ tầng xuống dưới **8 giây/năm**!
+- **Chạy 1 AZ duy nhất:** Downtime kỳ vọng $$= 0.0005 \times 525{,}600\text{ phút/năm} \approx \mathbf{263\text{ phút/năm}}$$ (~4.4 giờ).
+- **Chạy chủ động trên 2 AZ độc lập** (với bộ cân bằng tải tự chuyển hướng khi 1 AZ sập): xác suất cả 2 AZ sập cùng lúc là $$0.0005^2 = 2.5 \times 10^{-7}$$, tương đương độ khả dụng **$$99.999975\%$$** — giảm rủi ro gián đoạn hạ tầng xuống dưới **8 giây/năm**!
 
 ### Giải thích: 4 nguyên tắc kiểm soát rủi ro trước khi bấm nút "Deploy"
 

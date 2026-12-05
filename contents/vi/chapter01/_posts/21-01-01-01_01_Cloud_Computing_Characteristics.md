@@ -124,7 +124,7 @@ Bài học tiếp theo sẽ phân tích cách các đặc trưng này thể hi�
 
 ### Ví dụ làm từng bước 1: So sánh chi phí tải đỉnh mùa sale — Máy chủ cố định vs. Đàn hồi nhanh
 
-Giả sử một sàn thương mại điện tử cần **10 máy chủ** suốt 28 ngày thường và **100 máy chủ** trong 2 ngày siêu sale (tổng 30 ngày = 720 giờ), đơn giá đám mây là **$$0.10/	ext{giờ/máy}$$**:
+Giả sử một sàn thương mại điện tử cần **10 máy chủ** suốt 28 ngày thường và **100 máy chủ** trong 2 ngày siêu sale (tổng 30 ngày = 720 giờ), đơn giá đám mây là **$$0.10/\text{giờ/máy}$$**:
 
 | Phương án | Cách cấp phát | Tổng số giờ-máy trong tháng | Chi phí tháng |
 |---|---|---|---|

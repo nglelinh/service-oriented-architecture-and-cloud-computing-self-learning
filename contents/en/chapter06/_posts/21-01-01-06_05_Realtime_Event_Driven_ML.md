@@ -32,11 +32,11 @@ A payments API has a strict **50 ms p99 latency SLA** at checkout:
 
 | Hop on the Online Request Path | Component | p99 Latency |
 |---|---|---|
-| 1. Auth + Request validation | API Gateway | $$5	ext{ ms}$$ |
-| 2. Fetch user's 5-min velocity features | Redis Online Feature Store | $$4	ext{ ms}$$ |
-| 3. Run fraud model inference | KServe / Triton (gRPC) | $$18	ext{ ms}$$ |
-| 4. Apply approve/block business rule + publish `tx.scored` to Kafka | Checkout Service | $$3	ext{ ms}$$ |
-| **Total Synchronous Checkout Latency** | **Online Path** | **$$30	ext{ ms}$$** (20 ms safety margin!) |
+| 1. Auth + Request validation | API Gateway | $$5\text{ ms}$$ |
+| 2. Fetch user's 5-min velocity features | Redis Online Feature Store | $$4\text{ ms}$$ |
+| 3. Run fraud model inference | KServe / Triton (gRPC) | $$18\text{ ms}$$ |
+| 4. Apply approve/block business rule + publish `tx.scored` to Kafka | Checkout Service | $$3\text{ ms}$$ |
+| **Total Synchronous Checkout Latency** | **Online Path** | **$$30\text{ ms}$$** (20 ms safety margin!) |
 
 Meanwhile, on the **asynchronous clock**, Spark Structured Streaming consumes `tx.scored` from Kafka every **2 seconds**, recomputes each user's rolling 5-minute spend, and updates Redis—so the next transaction sees fresh features without ever waiting on Spark!
 

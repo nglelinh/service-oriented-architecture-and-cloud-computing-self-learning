@@ -35,14 +35,14 @@ Giả sử nhóm bạn cần triển khai **20 microservice** nhẹ (mỗi dịc
 | :--- | :---: | :---: |
 | Chi phí hệ điều hành khách / tiến trình nền mỗi đơn vị | `700 MB` RAM (Guest OS kernel + systemd) | `15 MB` RAM (runtime shim, dùng chung Host OS kernel) |
 | RAM cho mã ứng dụng mỗi đơn vị | `250 MB` | `250 MB` |
-| **Tổng RAM cho 1 đơn vị** | $700 + 250 = \mathbf{950\text{ MB}}$ | $15 + 250 = \mathbf{265\text{ MB}}$ |
-| **Tổng RAM cho 20 đơn vị + Host** | $1.024 + 20 \times 950 = \mathbf{20.024\text{ MB}}$ ($\approx 19{,}6\text{ GB}$) | $1.024 + 20 \times 265 = \mathbf{6.324\text{ MB}}$ ($\approx 6{,}2\text{ GB}$) |
+| **Tổng RAM cho 1 đơn vị** | $$700 + 250 = \mathbf{950\text{ MB}}$$ | $$15 + 250 = \mathbf{265\text{ MB}}$$ |
+| **Tổng RAM cho 20 đơn vị + Host** | $$1.024 + 20 \times 950 = \mathbf{20.024\text{ MB}}$$ ($$\approx 19{,}6\text{ GB}$$) | $$1.024 + 20 \times 265 = \mathbf{6.324\text{ MB}}$$ ($$\approx 6{,}2\text{ GB}$$) |
 | Kết quả trên máy chủ 16 GB RAM | **Quá tải (OOM / không đủ chỗ)** — chỉ chứa tối đa 15 VM | **Chạy mượt**, còn dư gần **10 GB RAM** cho cache & đột biến tải |
-| Thời gian khởi động 1 bản sao mới (scale-out) | $25\text{–}45\text{ giây}$ (boot kernel + OS) | $0{,}3\text{–}1{,}5\text{ giây}$ (fork tiến trình + mount OverlayFS) |
+| Thời gian khởi động 1 bản sao mới (scale-out) | $$25\text{–}45\text{ giây}$$ (boot kernel + OS) | $$0{,}3\text{–}1{,}5\text{ giây}$$ (fork tiến trình + mount OverlayFS) |
 
 **Kiểm tra thêm dung lượng đĩa với OverlayFS**: Nếu cả 20 microservice đều dùng chung lớp nền `python:3.12-slim` nặng `150 MB` và mỗi dịch vụ có `30 MB` mã nguồn riêng:
-- Không chia sẻ lớp (20 VM độc lập): $20 \times (150 + 30) = \mathbf{3.600\text{ MB}}$.
-- Chia sẻ lớp nền OCI: $150 + 20 \times 30 = \mathbf{750\text{ MB}}$ (tiết kiệm gần **$5\times$** dung lượng ổ đĩa!).
+- Không chia sẻ lớp (20 VM độc lập): $$20 \times (150 + 30) = \mathbf{3.600\text{ MB}}$$.
+- Chia sẻ lớp nền OCI: $$150 + 20 \times 30 = \mathbf{750\text{ MB}}$$ (tiết kiệm gần **$$5\times$$** dung lượng ổ đĩa!).
 
 Đó chính là lý do container trở thành viên gạch tiêu chuẩn của mọi nền tảng đám mây hiện đại.
 

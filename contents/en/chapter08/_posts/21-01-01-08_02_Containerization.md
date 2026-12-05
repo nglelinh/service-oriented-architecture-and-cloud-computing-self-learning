@@ -24,8 +24,8 @@ Suppose you need to pack **20 identical microservices**, each requiring **500 MB
 
 | Packaging Model | OS Overhead | App RAM (20 services) | Total RAM Used | Startup Time |
 |---|---|---|---|---|
-| **20 Virtual Machines** | $$20 	imes 1.5	ext{ GB} = \mathbf{30.0	ext{ GB}}$$ | $$20 	imes 0.5	ext{ GB} = 10.0	ext{ GB}$$ | **$$40.0	ext{ GB}$$** (62.5% of host) | ~30 s each |
-| **20 Linux Containers** | $$1 	imes 1.5	ext{ GB} = \mathbf{1.5	ext{ GB}}$$ (shared!) | $$20 	imes 0.5	ext{ GB} = 10.0	ext{ GB}$$ | **$$11.5	ext{ GB}$$** (18.0% of host) | **< 1 s each** |
+| **20 Virtual Machines** | $$20 \times 1.5\text{ GB} = \mathbf{30.0\text{ GB}}$$ | $$20 \times 0.5\text{ GB} = 10.0\text{ GB}$$ | **$$40.0\text{ GB}$$** (62.5% of host) | ~30 s each |
+| **20 Linux Containers** | $$1 \times 1.5\text{ GB} = \mathbf{1.5\text{ GB}}$$ (shared!) | $$20 \times 0.5\text{ GB} = 10.0\text{ GB}$$ | **$$11.5\text{ GB}$$** (18.0% of host) | **< 1 s each** |
 
 Sharing the host kernel saves **28.5 GB of RAM** (**3.5× higher density**)—meaning the same 64 GB host can actually run over **120 containers** instead of capping out around 30 VMs!
 

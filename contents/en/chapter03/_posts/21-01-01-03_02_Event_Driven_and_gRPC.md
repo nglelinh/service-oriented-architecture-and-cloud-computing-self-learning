@@ -29,13 +29,13 @@ When two microservices sit inside the same Kubernetes cluster and exchange 50,00
 ### Worked Example (Step by Step): JSON/REST vs. Protobuf/gRPC Bandwidth Math
 
 Compare transmitting a 10-field `OrderItem` message across an internal microservice link running at **50,000 requests/second**:
-- **JSON over HTTP/1.1:** verbose field names + braces average **280 bytes/message** ($$2{,}240	ext{ bits}$$):
+- **JSON over HTTP/1.1:** verbose field names + braces average **280 bytes/message** ($$2{,}240\text{ bits}$$):
   $$
-  50{,}000 	imes 2{,}240	ext{ bits/s} = 112{,}000{,}000	ext{ bps} = \mathbf{112	ext{ Mbps}}.
+  50{,}000 \times 2{,}240\text{ bits/s} = 112{,}000{,}000\text{ bps} = \mathbf{112\text{ Mbps}}.
   $$
-- **Protobuf over gRPC (HTTP/2):** numeric field tags + varint encoding shrink the exact same payload to **45 bytes/message** ($$360	ext{ bits}$$ — **6.2× smaller**!):
+- **Protobuf over gRPC (HTTP/2):** numeric field tags + varint encoding shrink the exact same payload to **45 bytes/message** ($$360\text{ bits}$$ — **6.2× smaller**!):
   $$
-  50{,}000 	imes 360	ext{ bits/s} = 18{,}000{,}000	ext{ bps} = \mathbf{18	ext{ Mbps}}.
+  50{,}000 \times 360\text{ bits/s} = 18{,}000{,}000\text{ bps} = \mathbf{18\text{ Mbps}}.
   $$
 Not only does network bandwidth drop by **84%**, binary Protobuf parsing cuts serialization CPU overhead dramatically—freeing cores for business logic!
 

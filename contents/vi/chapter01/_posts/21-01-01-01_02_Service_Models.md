@@ -176,7 +176,9 @@ Một nhóm phát triển cần chạy ứng dụng web thương mại điện t
 | Thời gian vá OS, cấu hình Nginx, SSL, backup, xử lý sự cố | 25 giờ kỹ sư × 30 USD/giờ = **750 USD** | 3 giờ cấu hình × 30 USD/giờ = **90 USD** |
 | **Tổng chi phí thực (TCO/tháng)** | **870 USD** | **350 USD** |
 
+<div class="textbook-statement" markdown="1">
 **Bài học:** Hóa đơn cloud của PaaS đắt hơn 2.1 lần, nhưng **tổng chi phí sở hữu lại rẻ hơn 60%** vì đội kỹ sư được giải phóng 22 giờ mỗi tháng để xây tính năng tạo doanh thu!
+</div>
 
 ### Ví dụ làm từng bước 2: Xác định trách nhiệm khi xảy ra sự cố bảo mật
 

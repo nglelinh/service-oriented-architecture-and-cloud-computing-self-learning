@@ -31,9 +31,9 @@ Every time you tap "Place Order" on a shopping app, your phone triggers an invis
 
 ### Worked Example (Step by Step): The Latency Cost of Cross-Region Consistency
 
-Suppose a global e-commerce database runs two replicas—one in Singapore and one in Frankfurt (round-trip network latency $$120	ext{ ms}$$):
-- **Local asynchronous write (eventual consistency):** client writes to Singapore replica → disk flush takes **$$2	ext{ ms}$$** → client receives `200 OK` immediately (replication happens in the background).
-- **Cross-region synchronous write (strong consistency):** Singapore must forward the write to Frankfurt and wait for an `ACK` before replying → total write latency jumps to $$2 + 120 + 2 = \mathbf{124	ext{ ms}}$$ (**62× slower**!).
+Suppose a global e-commerce database runs two replicas—one in Singapore and one in Frankfurt (round-trip network latency $$120\text{ ms}$$):
+- **Local asynchronous write (eventual consistency):** client writes to Singapore replica → disk flush takes **$$2\text{ ms}$$** → client receives `200 OK` immediately (replication happens in the background).
+- **Cross-region synchronous write (strong consistency):** Singapore must forward the write to Frankfurt and wait for an `ACK` before replying → total write latency jumps to $$2 + 120 + 2 = \mathbf{124\text{ ms}}$$ (**62× slower**!).
 That single 62× gap explains why modern cloud architects reserve strong cross-region consistency for ledgers/inventory while letting product catalogs and session caches use fast eventual consistency.
 
 ### Explanation: How Chapter 02 Prepares You for the Rest of the Course

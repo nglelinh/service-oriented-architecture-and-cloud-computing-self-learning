@@ -20,14 +20,12 @@ Imagine ten teams at a bank all wanting to run different jobs—SQL reports, fra
 
 ### Worked Example (Step by Step): HDFS Block Replication & YARN Container Packing Math
 
-Suppose you store a **1 TB** ($$1{,}024	ext{ GB}$$) clickstream dataset in HDFS with **128 MB** ($$0.128	ext{ GB}$$) blocks and replication factor **3**, then process it on a **4-node YARN cluster** (64 GB RAM per node = **256 GB** total):
-1. **HDFS block count:** $$\dfrac{1{,}024	ext{ GB}}{0.128	ext{ GB/block}} = \mathbf{8{,}000	ext{ logical blocks}}$$.
-2. **Physical disk footprint (3× replication):** $$8{,}000 	imes 3 = \mathbf{24{,}000	ext{ block replicas}} \implies \mathbf{3	ext{ TB}}$$ of raw disk space across racks.
-3. **YARN container allocation:** reserve 1 container of **4 GB** for the job's `ApplicationMaster`, leaving $$256 - 4 = 252	ext{ GB}$$ for worker containers. If each worker container requests **8 GB RAM**, YARN can schedule:
+Suppose you store a **1 TB** ($$1{,}024\text{ GB}$$) clickstream dataset in HDFS with **128 MB** ($$0.128\text{ GB}$$) blocks and replication factor **3**, then process it on a **4-node YARN cluster** (64 GB RAM per node = **256 GB** total):
+1. **HDFS block count:** $$\dfrac{1{,}024\text{ GB}}{0.128\text{ GB/block}} = \mathbf{8{,}000\text{ logical blocks}}$$.
+2. **Physical disk footprint (3× replication):** $$8{,}000 \times 3 = \mathbf{24{,}000\text{ block replicas}} \implies \mathbf{3\text{ TB}}$$ of raw disk space across racks.
+3. **YARN container allocation:** reserve 1 container of **4 GB** for the job's `ApplicationMaster`, leaving $$256 - 4 = 252\text{ GB}$$ for worker containers. If each worker container requests **8 GB RAM**, YARN can schedule:
    $$
-   \left\lfloor rac{252}{8} 
-ight
-floor = \mathbf{31	ext{ parallel worker containers}}
+   \left\lfloor \frac{252}{8} \right\rfloor = \mathbf{31\text{ parallel worker containers}}
    $$
    (with 4 GB unallocated fragmentation).
 
@@ -38,7 +36,7 @@ floor = \mathbf{31	ext{ parallel worker containers}}
 3. **YARN's ApplicationMaster prevents scheduler bottlenecks:** instead of one master tracking 100,000 task states, each job's `ApplicationMaster` handles its own task retries and speculation, letting the `ResourceManager` focus purely on fair capacity allocation.
 4. **See YARN as Kubernetes' conceptual ancestor:** ResourceManager ↔ kube-scheduler, NodeManager ↔ kubelet, YARN Container ↔ Kubernetes Pod!
 
-**Quick check.** If a cluster has **10 TB** of raw disk space and HDFS replication factor is **3**, what is the maximum *usable* dataset size it can store? $$\dfrac{10	ext{ TB}}{3} pprox \mathbf{3.33	ext{ TB}}$$ (and in practice ~2.8 TB leaving 15% headroom for temporary shuffle files!).
+**Quick check.** If a cluster has **10 TB** of raw disk space and HDFS replication factor is **3**, what is the maximum *usable* dataset size it can store? $$\dfrac{10\text{ TB}}{3} \approx \mathbf{3.33\text{ TB}}$$ (and in practice ~2.8 TB leaving 15% headroom for temporary shuffle files!).
 
 ## Distributed Computing Models
 

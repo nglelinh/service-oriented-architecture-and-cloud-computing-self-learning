@@ -22,7 +22,7 @@ This lecture maps the complete cloud CI/CD pipeline: artifact immutability (buil
 
 1. **Continuous Integration (Fast Quality Gates):** Every commit runs linting, unit tests, static security scans (SAST/dependency audit), and builds a signed immutable container image tagged by Git SHA—catching defects in minutes rather than weeks.
 2. **Build Once, Promote Across Environments:** Never rebuild a fresh Docker image for production! Promote the *exact* digest (`sha256:...`) verified in staging, changing only runtime configuration/secrets via environment injection.
-3. **Progressive Delivery (Rolling, Blue–Green, Canary):** Instead of flipping 100% of traffic onto a new version blindly, route 5% $$	o$$ 25% $$	o$$ 100% while monitoring error-rate SLOs—automatically rolling back if 5xx errors cross a threshold.
+3. **Progressive Delivery (Rolling, Blue–Green, Canary):** Instead of flipping 100% of traffic onto a new version blindly, route 5% $$\to$$ 25% $$\to$$ 100% while monitoring error-rate SLOs—automatically rolling back if 5xx errors cross a threshold.
 4. **GitOps & Rollback Discipline:** Treating Git as the single source of truth for desired deployment manifests makes rolling back a bad release a single deterministic `git revert`.
 
 ---
@@ -189,8 +189,8 @@ Suppose a checkout service handles **1,000 requests/minute** and a subtle bug in
 
 | Deployment Strategy | Traffic on `v2.4` During Detection | Failed Requests in 5 Minutes | Blast Radius Reduction |
 | :--- | :--- | :--- | :--- |
-| **Big-Bang (100% cutover)** | $$1{,}000	ext{ req/min}$$ | $$5 	imes 1{,}000 	imes 0.10 = \mathbf{500	ext{ failed orders}}$$ | Baseline ($$1	imes$$) |
-| **5% Canary Rollout** | $$50	ext{ req/min}$$ | $$5 	imes 50 	imes 0.10 = \mathbf{25	ext{ failed orders}}$$ | **20× smaller blast radius!** |
+| **Big-Bang (100% cutover)** | $$1{,}000\text{ req/min}$$ | $$5 \times 1{,}000 \times 0.10 = \mathbf{500\text{ failed orders}}$$ | Baseline ($$1\times$$) |
+| **5% Canary Rollout** | $$50\text{ req/min}$$ | $$5 \times 50 \times 0.10 = \mathbf{25\text{ failed orders}}$$ | **20× smaller blast radius!** |
 
 And if the Canary controller checks error rate every 60 seconds and auto-aborts when 5xx > 1%, total failed requests drop to just **5 orders**—99% fewer affected users!
 
@@ -198,7 +198,7 @@ And if the Canary controller checks error rate every 60 seconds and auto-aborts 
 
 1. **Never deploy `:latest` tags:** Tag images with immutable Git SHAs (`app:9f3a8c1`) so you always know *exact* running code and can roll back cleanly.
 2. **Keep database migrations backward-compatible (Expand–Contract):** Never drop or rename a column in the same deploy as application code—during a rolling or canary update, *both* `v1` and `v2` run simultaneously against the same database!
-3. **Never hardcode cloud secrets in workflow YAML:** Use short-lived OIDC federation (GitHub Actions $$	o$$ AWS/GCP IAM role) or encrypted secret stores instead of long-lived static access keys.
+3. **Never hardcode cloud secrets in workflow YAML:** Use short-lived OIDC federation (GitHub Actions $$\to$$ AWS/GCP IAM role) or encrypted secret stores instead of long-lived static access keys.
 4. **Make pipelines fast (< 10 minutes) with layer caching:** Slow 45-minute CI pipelines tempt developers into batching huge PRs, which directly increases deployment risk.
 
 **Quick check.** During a 10% Canary rollout of `v2` alongside `v1`, why does renaming a PostgreSQL column from `user_name` to `username` in a single migration immediately crash the 90% of traffic still running `v1`?

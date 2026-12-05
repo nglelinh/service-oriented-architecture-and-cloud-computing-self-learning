@@ -24,10 +24,10 @@ For a computer-science graduate, NIST's five characteristics translate directly 
 
 Suppose a web service requires **2 servers** during 22 off-peak hours/day and **10 servers** during 2 peak hours/day, billed at $$\$0.10$$ per server-hour over a 30-day month:
 
-| Provisioning Strategy | Daily Server-Hours | Monthly Server-Hours | Monthly Cost ($$\$0.10/	ext{hr}$$) |
+| Provisioning Strategy | Daily Server-Hours | Monthly Server-Hours | Monthly Cost ($$\$0.10/\text{hr}$$) |
 |---|---|---|---|
 | **Static Peak Provisioning** (10 servers × 24h) | $$240$$ | $$7{,}200$$ | **$$\$720.00$$** |
-| **Elastic Auto-Scaling** ($$2	imes 22 + 10	imes 2$$) | $$44 + 20 = 64$$ | $$1{,}920$$ | **$$\$192.00$$** |
+| **Elastic Auto-Scaling** ($$2\times 22 + 10\times 2$$) | $$44 + 20 = 64$$ | $$1{,}920$$ | **$$\$192.00$$** |
 
 By matching capacity to demand, rapid elasticity + measured service cut compute cost by:
 
@@ -44,7 +44,7 @@ without sacrificing a single peak request!
 3. **Broad network access requires zero-trust defaults:** exposing services over standard IP networks means authentication, TLS, and least-privilege IAM become mandatory from day one.
 4. **Test the "cloud-washing" claim:** if a vendor requires a 48-hour support ticket to add RAM or bills a flat 12-month lease regardless of usage, it is traditional hosting—not true NIST cloud computing.
 
-**Quick check.** In the worked example above, what if the peak lasted **6 hours/day** instead of 2? Daily elastic usage becomes $$2	imes 18 + 10	imes 6 = 36 + 60 = 96$$ server-hours ($$\$288/	ext{month}$$)—still a **60% savings** over static provisioning!
+**Quick check.** In the worked example above, what if the peak lasted **6 hours/day** instead of 2? Daily elastic usage becomes $$2\times 18 + 10\times 6 = 36 + 60 = 96$$ server-hours ($$\$288/\text{month}$$)—still a **60% savings** over static provisioning!
 
 ## 1. On-Demand Self-Service
 

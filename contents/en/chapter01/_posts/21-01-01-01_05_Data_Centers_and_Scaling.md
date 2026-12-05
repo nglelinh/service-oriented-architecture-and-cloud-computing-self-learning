@@ -21,22 +21,22 @@ When someone says "the data lives in the cloud," what they really mean is a wind
 ### Worked Example (Step by Step): Amdahl's Law Speedup and Warehouse-Scale Failure Math
 
 **Part A — Amdahl's Law bottleneck:** Suppose 10% of a web request ($$s = 0.10$$) is spent acquiring a single global database lock, while 90% ($$1 - s = 0.90$$) scales cleanly across $$N$$ horizontal servers:
-- With $$N = 10$$ servers: $$S(10) = \dfrac{1}{0.10 + 0.90/10} = \dfrac{1}{0.19} pprox \mathbf{5.26	imes}$$.
-- With $$N = 100$$ servers: $$S(100) = \dfrac{1}{0.10 + 0.90/100} = \dfrac{1}{0.109} pprox \mathbf{9.17	imes}$$ (10× more hardware bought less than 2× extra speed!).
-- Even with $$N 	o \infty$$ servers, speedup can *never* exceed $$1/0.10 = \mathbf{10	imes}$$ until you remove the serial lock!
+- With $$N = 10$$ servers: $$S(10) = \dfrac{1}{0.10 + 0.90/10} = \dfrac{1}{0.19} \approx \mathbf{5.26\times}$$.
+- With $$N = 100$$ servers: $$S(100) = \dfrac{1}{0.10 + 0.90/100} = \dfrac{1}{0.109} \approx \mathbf{9.17\times}$$ (10× more hardware bought less than 2× extra speed!).
+- Even with $$N \to \infty$$ servers, speedup can *never* exceed $$1/0.10 = \mathbf{10\times}$$ until you remove the serial lock!
 
-**Part B — Warehouse-scale failures:** Suppose each commodity server has an Annualized Failure Rate (AFR) of $$2\%$$ ($$0.02/	ext{year}$$).
-- In a **1,000-server** cluster: expected failures $$= 1{,}000 	imes 0.02 = \mathbf{20	ext{ servers/year}}$$ (~1 failure every 18 days).
-- In a **50,000-server** hyperscale data center: expected failures $$= 50{,}000 	imes 0.02 = \mathbf{1{,}000	ext{ servers/year}}$$ — nearly **3 server failures every single day**!
+**Part B — Warehouse-scale failures:** Suppose each commodity server has an Annualized Failure Rate (AFR) of $$2\%$$ ($$0.02/\text{year}$$).
+- In a **1,000-server** cluster: expected failures $$= 1{,}000 \times 0.02 = \mathbf{20\text{ servers/year}}$$ (~1 failure every 18 days).
+- In a **50,000-server** hyperscale data center: expected failures $$= 50{,}000 \times 0.02 = \mathbf{1{,}000\text{ servers/year}}$$ — nearly **3 server failures every single day**!
 
 ### Explanation: Designing Software for Warehouse-Scale Computers
 
 1. **Hunt down serial bottlenecks before throwing hardware at a problem:** as Amdahl's Law showed, a 10% database lock caps a 100-node cluster at 9.17× speedup; sharding or caching the bottleneck beats buying more servers.
 2. **Treat servers as cattle, not pets:** when 3 machines die every day, humans cannot SSH in to repair them—orchestrators detect missed heartbeats and reschedule workloads automatically.
 3. **Separate failure domains (Racks → Availability Zones → Regions):** placing all 3 database replicas on the same top-of-rack switch means one power supply kills all three; spread replicas across independent AZs.
-4. **Measure energy efficiency (PUE):** Power Usage Effectiveness ($$	ext{Total Facility Power} / 	ext{IT Equipment Power}$$) drives modern data centers toward liquid cooling and modular prefabricated pods (PUE $$pprox 1.1$$ vs. $$2.0$$ in legacy rooms).
+4. **Measure energy efficiency (PUE):** Power Usage Effectiveness ($$\text{Total Facility Power} / \text{IT Equipment Power}$$) drives modern data centers toward liquid cooling and modular prefabricated pods (PUE $$\approx 1.1$$ vs. $$2.0$$ in legacy rooms).
 
-**Quick check.** If we optimize that global database lock so the serial fraction drops from $$s = 0.10$$ to $$s = 0.01$$, what is the new speedup on $$N = 100$$ servers? $$S(100) = \dfrac{1}{0.01 + 0.99/100} = \dfrac{1}{0.0199} pprox \mathbf{50.3	imes}$$—more than 5× faster on the exact same 100 servers!
+**Quick check.** If we optimize that global database lock so the serial fraction drops from $$s = 0.10$$ to $$s = 0.01$$, what is the new speedup on $$N = 100$$ servers? $$S(100) = \dfrac{1}{0.01 + 0.99/100} = \dfrac{1}{0.0199} \approx \mathbf{50.3\times}$$—more than 5× faster on the exact same 100 servers!
 
 ## The Need for Scale
 

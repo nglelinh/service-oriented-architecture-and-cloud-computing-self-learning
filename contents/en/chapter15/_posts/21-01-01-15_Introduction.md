@@ -16,7 +16,7 @@ Use this hub when you want to **ship a small multilayer service**, not only expl
 
 Theory without deployment is just a diagram on a whiteboard. Chapter 15 is the hands-on **Deploy Track**—connecting every concept from networking, containers, APIs, observability, and Infrastructure as Code into four progressive labs culminating in your live **Course Board** capstone!
 
-Instead of jumping blindly into a complex cloud console, this track builds your confidence step by step: local multi-tier Docker Compose (Lab A) $$	o$$ zero-cost OpenTofu IaC (Lab B) $$	o$$ free-tier FinOps & security hygiene (Lab C) $$	o$$ end-to-end pair Capstone.
+Instead of jumping blindly into a complex cloud console, this track builds your confidence step by step: local multi-tier Docker Compose (Lab A) $$\to$$ zero-cost OpenTofu IaC (Lab B) $$\to$$ free-tier FinOps & security hygiene (Lab C) $$\to$$ end-to-end pair Capstone.
 
 ---
 

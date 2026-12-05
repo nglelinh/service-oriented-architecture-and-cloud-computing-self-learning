@@ -19,18 +19,18 @@ A century ago, every factory had to build its own steam generator or power plant
 
 ### Worked Example (Step by Step): Calculating "The Nines" and Multi-Zone Redundancy
 
-Cloud SLAs are quoted in "nines" of availability over a 365-day year ($$8{,}760	ext{ hours} = 525{,}600	ext{ minutes}$$):
+Cloud SLAs are quoted in "nines" of availability over a 365-day year ($$8{,}760\text{ hours} = 525{,}600\text{ minutes}$$):
 
 | SLA Tier | Availability | Maximum Allowed Downtime / Year |
 |---|---|---|
-| **Two nines** | $$99\%$$ | $$87.6	ext{ hours}$$ (~3.65 days) |
-| **Three nines** | $$99.9\%$$ | $$8.76	ext{ hours}$$ |
-| **Four nines** | $$99.99\%$$ | **$$52.6	ext{ minutes}$$** |
+| **Two nines** | $$99\%$$ | $$87.6\text{ hours}$$ (~3.65 days) |
+| **Three nines** | $$99.9\%$$ | $$8.76\text{ hours}$$ |
+| **Four nines** | $$99.99\%$$ | **$$52.6\text{ minutes}$$** |
 
 How does a cloud app reach **four nines (99.99%)** using servers that individually only achieve **two nines (99%)**? Place two independent replicas in two separate Availability Zones! The system goes down *only* if both fail simultaneously:
 
 $$
-A_{	ext{parallel}} = 1 - (1 - 0.99)^2 = 1 - (0.01)^2 = 1 - 0.0001 = \mathbf{99.99\%}!
+A_{\text{parallel}} = 1 - (1 - 0.99)^2 = 1 - (0.01)^2 = 1 - 0.0001 = \mathbf{99.99\%}!
 $$
 
 ### Explanation: How to Navigate Chapter 01 Like a Cloud Architect

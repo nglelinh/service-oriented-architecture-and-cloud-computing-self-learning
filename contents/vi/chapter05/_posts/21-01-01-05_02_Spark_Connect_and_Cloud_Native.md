@@ -135,8 +135,8 @@ Giả sử một hệ thống SOA có **10 microservice/notebook** cùng truy v�
 
 | Tiêu chí kỹ thuật | PySpark cổ điển (JVM nhúng) | Spark Connect (Client mỏng qua gRPC) |
 | :--- | :--- | :--- |
-| **Kích thước thư viện ở mỗi client** | $$\sim 450	ext{ MB}$$ (JVM + JARs + PySpark) | **$$\sim 25	ext{ MB}$$** (chỉ Python + gRPC + Arrow) |
-| **RAM tối thiểu tại 10 client** | $$10 	imes 2	ext{ GB} = \mathbf{20	ext{ GB}}$$ | $$10 	imes 150	ext{ MB} = \mathbf{1{,}5	ext{ GB}}$$ (giảm **13×**) |
+| **Kích thước thư viện ở mỗi client** | $$\sim 450\text{ MB}$$ (JVM + JARs + PySpark) | **$$\sim 25\text{ MB}$$** (chỉ Python + gRPC + Arrow) |
+| **RAM tối thiểu tại 10 client** | $$10 \times 2\text{ GB} = \mathbf{20\text{ GB}}$$ | $$10 \times 150\text{ MB} = \mathbf{1{,}5\text{ GB}}$$ (giảm **13×**) |
 | **Phạm vi ảnh hưởng khi 1 client crash** | Có thể kéo sập toàn bộ Driver dùng chung | **Cô lập hoàn toàn** — chỉ ngắt 1 phiên gRPC |
 | **Khả năng gọi từ ngôn ngữ ngoài JVM** | Rất khó (bị trói vào JVM/Py4J) | Gọi tự nhiên từ Python, Go, Rust qua gRPC |
 

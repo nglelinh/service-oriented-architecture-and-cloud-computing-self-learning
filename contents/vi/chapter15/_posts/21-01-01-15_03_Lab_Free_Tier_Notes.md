@@ -96,8 +96,8 @@ Không cần tự dựng VPC ba tầng hoàn chỉnh trên tài khoản cá nhâ
 #### Bẫy 1: Hạn mức `750 giờ/tháng` khi bật nhầm 2 máy ảo song song
 
 Giả sử gói 12-Month Free Tier cho phép **`750 giờ/tháng`** máy ảo `t2.micro` / `t3.micro` (giá ngoài hạn mức `$0,012/giờ`). Một sinh viên tạo 1 máy ở buổi học tuần 1, sang tuần 2 tạo thêm máy thứ 2 để thử nghiệm và quên tắt máy thứ 1 trong cả tháng 30 ngày (`720 giờ`):
-- **Tổng số giờ sử dụng thực tế**: $2\text{ máy} \times 720\text{ giờ} = \mathbf{1.440\text{ giờ}}$.
-- **Số giờ vượt hạn mức Free Tier**: $1.440 - 750 = \mathbf{690\text{ giờ bị tính phí}}$!
+- **Tổng số giờ sử dụng thực tế**: $$2\text{ máy} \times 720\text{ giờ} = \mathbf{1.440\text{ giờ}}$$.
+- **Số giờ vượt hạn mức Free Tier**: $$1.440 - 750 = \mathbf{690\text{ giờ bị tính phí}}$$!
 - Nếu máy đó lại gắn thêm **IPv4 công khai** (`$0,005/giờ/IP`) hoặc ổ đĩa vượt `30 GB`:
   $$\text{Phí vượt mức} = (690 \times \$0{,}012) + (1.440 \times \$0{,}005) = \$8{,}28 + \$7{,}20 = \mathbf{\$15{,}48}$$
   dù sinh viên tin chắc mình "chỉ dùng dòng máy Free Tier"!

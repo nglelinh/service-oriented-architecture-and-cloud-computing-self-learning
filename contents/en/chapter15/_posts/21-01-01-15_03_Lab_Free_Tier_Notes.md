@@ -26,7 +26,7 @@ Lab C is your practical **Cloud Hygiene & FinOps Survival Guide**: how to set ha
 
 1. **Free Tier ≠ Unlimited Free:** Free tiers have strict monthly ceilings (e.g., 750 hours of `t2.micro`/`t3.micro`, 20 GB storage) and **exclude** many networking resources like NAT Gateways, Application Load Balancers, and cross-AZ data transfer!
 2. **Zero-Trust Account Hygiene:** Never use the AWS/GCP **root account** for daily labs—enable MFA on root immediately, create a least-privilege IAM user/role, and never commit access keys to GitHub (automated bots scrape leaked keys in under 60 seconds!).
-3. **Proactive Billing Alarms (Budget Guardrails):** Setting an email alert at **$1.00** and **$5.00** catches runaway resources on Day 1 instead of Day 30.
+3. **Proactive Billing Alarms (Budget Guardrails):** Setting an email alert at **$$1.00** and **$$5.00** catches runaway resources on Day 1 instead of Day 30.
 4. **Teardown Verification Checklist:** After `tofu destroy` or manual cleanup, always verify the **Billing Dashboard** and **Active Regions** list to ensure zero orphaned disks (EBS) or IPs remain.
 
 ---
@@ -102,10 +102,10 @@ Calculate what happens if a student leaves just 3 tiny "invisible" AWS resources
 
 | Forgotten Resource | Hourly Rate | 720-Hour Monthly Bill | Covered by Free Tier? |
 | :--- | :--- | :--- | :--- |
-| **1 × NAT Gateway** (idle!) | $$0.045	ext{ USD/hr}$$ | **$$32.40	ext{ USD}$$** | **NO!** |
-| **1 × Application Load Balancer** | $$0.0225	ext{ USD/hr}$$ | **$$16.20	ext{ USD}$$** | Partial (750h first 12 mo only) |
-| **1 × Unattached Elastic IP** | $$0.005	ext{ USD/hr}$$ | **$$3.60	ext{ USD}$$** | **NO!** |
-| **Total Surprise Bill** | — | **Up to $$52.20	ext{ USD/mo}$$** | — |
+| **1 × NAT Gateway** (idle!) | $$0.045\text{ USD/hr}$$ | **$$32.40\text{ USD}$$** | **NO!** |
+| **1 × Application Load Balancer** | $$0.0225\text{ USD/hr}$$ | **$$16.20\text{ USD}$$** | Partial (750h first 12 mo only) |
+| **1 × Unattached Elastic IP** | $$0.005\text{ USD/hr}$$ | **$$3.60\text{ USD}$$** | **NO!** |
+| **Total Surprise Bill** | — | **Up to $$52.20\text{ USD/mo}$$** | — |
 
 That single table is why **zero-spend IaC teardown (`tofu destroy`) + a $1 billing alarm** is mandatory before any student deploys to a real cloud account!
 

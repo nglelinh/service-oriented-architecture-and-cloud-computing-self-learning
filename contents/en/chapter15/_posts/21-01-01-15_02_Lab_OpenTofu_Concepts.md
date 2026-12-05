@@ -18,14 +18,14 @@ Original course material. Not a CS 40 handout.
 
 The #1 reason students hesitate to practice Infrastructure as Code is completely rational: **fear of accidentally racking up a $200 cloud bill while experimenting!** The beauty of **OpenTofu / Terraform** is that its core engine—dependency graphs, state files, variable validation, `plan` diffs, and idempotent updates—works identically on **zero-cost local providers** (`local_file`, `random_pet`, or LocalStack/Docker providers) with **$0.00 billing risk**!
 
-Lab B lets you master the full `init` $$	o$$ `plan` $$	o$$ `apply` $$	o$$ drift-detection $$	o$$ `destroy` lifecycle safely on your own machine before ever touching a paid cloud account.
+Lab B lets you master the full `init` $$\to$$ `plan` $$\to$$ `apply` $$\to$$ drift-detection $$\to$$ `destroy` lifecycle safely on your own machine before ever touching a paid cloud account.
 
 ---
 
 ## Key ideas: Learning the IaC Lifecycle With Zero Cloud Spend
 
 1. **Provider Abstraction:** OpenTofu’s core graph engine doesn’t care whether a provider manages AWS EC2 instances or local files/Docker containers—the exact same HCL syntax, state diffing, and DAG scheduling apply.
-2. **The Four-Command Loop (`init` $$	o$$ `plan` $$	o$$ `apply` $$	o$$ `destroy`):** `init` downloads providers; `plan` computes the dry-run diff; `apply` reconciles reality to code; `destroy` cleanly removes every tracked resource.
+2. **The Four-Command Loop (`init` $$\to$$ `plan` $$\to$$ `apply` $$\to$$ `destroy`):** `init` downloads providers; `plan` computes the dry-run diff; `apply` reconciles reality to code; `destroy` cleanly removes every tracked resource.
 3. **Observing Drift Firsthand:** Manually deleting or editing a resource managed by OpenTofu and re-running `tofu plan` shows you *live* how IaC detects external tampering and plans to heal it.
 4. **Input Variables & Outputs:** Parameterizing configs with `variables.tf` and surfacing computed values via `outputs.tf` mirrors real production modules.
 

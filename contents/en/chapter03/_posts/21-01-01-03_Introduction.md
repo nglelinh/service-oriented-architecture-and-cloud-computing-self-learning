@@ -28,13 +28,12 @@ How do you coordinate a thousand computers so they behave like one coherent plat
 
 ### Worked Example (Step by Step): Client–Server Bottleneck vs. Peer-to-Peer Scaling
 
-Suppose you must distribute a **10 MB** ($$80	ext{ Mb}$$) software patch to **$$N = 1{,}000$$** machines from an origin server with a **1 Gbps** ($$1{,}000	ext{ Mbps}$$) uplink:
-- **Pure Client–Server:** the single server must upload $$1{,}000 	imes 80	ext{ Mb} = 80{,}000	ext{ Mb}$$. Minimum download time for the last client is:
+Suppose you must distribute a **10 MB** ($$80\text{ Mb}$$) software patch to **$$N = 1{,}000$$** machines from an origin server with a **1 Gbps** ($$1{,}000\text{ Mbps}$$) uplink:
+- **Pure Client–Server:** the single server must upload $$1{,}000 \times 80\text{ Mb} = 80{,}000\text{ Mb}$$. Minimum download time for the last client is:
   $$
-  T_{	ext{CS}} = rac{80{,}000	ext{ Mb}}{1{,}000	ext{ Mbps}} = \mathbf{80	ext{ seconds}} \quad (	ext{scales linearly as } O(N)).
+  T_{\text{CS}} = \frac{80{,}000\text{ Mb}}{1{,}000\text{ Mbps}} = \mathbf{80\text{ seconds}} \quad (\text{scales linearly as } O(N)).
   $$
-- **Peer-to-Peer (each client also uploads once it receives chunks):** total upload capacity doubles every round! Reaching 1,000 peers takes only $$\lceil \log_2(1{,}000) 
-ceil = \mathbf{10	ext{ rounds}}$$—dramatically collapsing distribution time as $$N$$ grows!
+- **Peer-to-Peer (each client also uploads once it receives chunks):** total upload capacity doubles every round! Reaching 1,000 peers takes only $$\lceil \log_2(1{,}000) \rceil = \mathbf{10\text{ rounds}}$$—dramatically collapsing distribution time as $$N$$ grows!
 
 ### Explanation: Reading Chapter 03 as a Blueprint for Cluster Design
 
@@ -43,7 +42,7 @@ ceil = \mathbf{10	ext{ rounds}}$$—dramatically collapsing distribution time as
 3. **Connect classic Hadoop directly to 2026 systems (`03-02`):** every concept in YARN maps cleanly onto Kubernetes pods, controllers, and gRPC/CloudEvents microservices.
 4. **Watch where state lives:** moving stateless compute is easy; coordinating replicated storage (HDFS, object stores) is always the harder half.
 
-**Quick check.** If $$N$$ increases 10× to **10,000 clients**, Client–Server delivery time jumps 10× (to **800 seconds**), whereas P2P rounds grow from $$\log_2(1{,}000) pprox 10$$ to $$\log_2(10{,}000) pprox \mathbf{14}$$ rounds—only 4 extra rounds!
+**Quick check.** If $$N$$ increases 10× to **10,000 clients**, Client–Server delivery time jumps 10× (to **800 seconds**), whereas P2P rounds grow from $$\log_2(1{,}000) \approx 10$$ to $$\log_2(10{,}000) \approx \mathbf{14}$$ rounds—only 4 extra rounds!
 
 ## Why YARN?
 

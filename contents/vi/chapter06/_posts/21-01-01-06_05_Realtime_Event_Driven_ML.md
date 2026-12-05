@@ -135,7 +135,7 @@ Từ bảng chạy tay này, bạn thấy ngay hai sự thật: Watermark nhỏ 
 
 ### Ví dụ thực tế làm từng bước: Truy vết từng sự kiện đi qua Watermark 10 giây
 
-Giả sử hệ thống chống gian lận đếm số giao dịch trong từng cửa sổ 1 phút (ví dụ `[10:00, 10:01)`) với **ngưỡng trễ Watermark = 10 giây**. Công thức cập nhật: $$	ext{Watermark} = \max(	ext{Event Time đã thấy}) - 10	ext{s}$$. Truy vết 4 sự kiện đến Kafka lần lượt:
+Giả sử hệ thống chống gian lận đếm số giao dịch trong từng cửa sổ 1 phút (ví dụ `[10:00, 10:01)`) với **ngưỡng trễ Watermark = 10 giây**. Công thức cập nhật: $$\text{Watermark} = \max(\text{Event Time đã thấy}) - 10\text{s}$$. Truy vết 4 sự kiện đến Kafka lần lượt:
 
 | Thứ tự đến | Event Time của giao dịch | Max Event Time đã thấy | Watermark hiện tại | Quyết định của bộ xử lý |
 | :--- | :--- | :--- | :--- | :--- |

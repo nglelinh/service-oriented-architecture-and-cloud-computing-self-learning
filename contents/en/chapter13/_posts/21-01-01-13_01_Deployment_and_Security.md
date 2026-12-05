@@ -92,7 +92,9 @@ Azure AD (now Microsoft Entra ID) is the cloud identity provider.
 
 ### Role-Based Access Control (RBAC)
 
+<div class="textbook-statement" markdown="1">
 **Principle**: Grant access based on roles, not individual users.
+</div>
 
 **Common Roles**:
 - **Owner**: Full access + Can assign roles to others

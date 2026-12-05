@@ -28,14 +28,14 @@ Why can't you just download a 10-terabyte log file onto one powerful workstation
 
 ### Worked Example (Step by Step): Moving Data vs. Moving Compute on 10 TB
 
-Compare scanning a **10 TB** ($$10{,}000	ext{ GB}$$) dataset two ways:
+Compare scanning a **10 TB** ($$10{,}000\text{ GB}$$) dataset two ways:
 - **Centralized download (1 server, 1 Gbps = 0.125 GB/s network):**
   $$
-  T_{	ext{network}} = rac{10{,}000	ext{ GB}}{0.125	ext{ GB/s}} = \mathbf{80{,}000	ext{ seconds}} pprox \mathbf{22.2	ext{ hours}}!
+  T_{\text{network}} = \frac{10{,}000\text{ GB}}{0.125\text{ GB/s}} = \mathbf{80{,}000\text{ seconds}} \approx \mathbf{22.2\text{ hours}}!
   $$
 - **Data-local MapReduce (100 nodes, 100 GB local disk each at 200 MB/s = 0.2 GB/s):**
   $$
-  T_{	ext{local}} = rac{100	ext{ GB}}{0.2	ext{ GB/s}} = \mathbf{500	ext{ seconds}} pprox \mathbf{8.3	ext{ minutes}} \quad (\mathbf{160	imes	ext{ faster!}}).
+  T_{\text{local}} = \frac{100\text{ GB}}{0.2\text{ GB/s}} = \mathbf{500\text{ seconds}} \approx \mathbf{8.3\text{ minutes}} \quad (\mathbf{160\times\text{ faster!}}).
   $$
 
 ### Explanation: Mastering Chapter 04 in Four Steps

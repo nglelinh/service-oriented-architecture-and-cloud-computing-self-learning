@@ -29,8 +29,8 @@ For a decade, running PySpark from a laptop or microservice came with a notoriou
 ### Worked Example (Step by Step): Fat Driver vs. Thin Spark Connect Resource Footprint
 
 Compare **20 data scientists** running interactive notebooks against a shared analytics platform:
-- **Classic Fat-Driver architecture:** each notebook spawns a local Spark Driver JVM reserving **4 GB RAM** + **2 vCPUs** → $$20 	imes 4	ext{ GB} = \mathbf{80	ext{ GB RAM}}$$ and **40 vCPUs** consumed just on client/bastion machines (and a single driver crash takes down the notebook kernel!).
-- **Spark Connect architecture:** each notebook runs a lightweight `pyspark-client` (~**50 MB RAM**, zero JVM!) → $$20 	imes 50	ext{ MB} = \mathbf{1	ext{ GB RAM}}$$ total on client machines—an **80× reduction in client memory**—while the remote Spark Connect server pools and auto-scales Kubernetes executor pods on demand!
+- **Classic Fat-Driver architecture:** each notebook spawns a local Spark Driver JVM reserving **4 GB RAM** + **2 vCPUs** → $$20 \times 4\text{ GB} = \mathbf{80\text{ GB RAM}}$$ and **40 vCPUs** consumed just on client/bastion machines (and a single driver crash takes down the notebook kernel!).
+- **Spark Connect architecture:** each notebook runs a lightweight `pyspark-client` (~**50 MB RAM**, zero JVM!) → $$20 \times 50\text{ MB} = \mathbf{1\text{ GB RAM}}$$ total on client machines—an **80× reduction in client memory**—while the remote Spark Connect server pools and auto-scales Kubernetes executor pods on demand!
 
 ### Explanation: Deciding When to Adopt Spark Connect on Kubernetes
 

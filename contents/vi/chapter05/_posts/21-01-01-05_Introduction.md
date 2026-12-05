@@ -56,10 +56,10 @@ Khi kết hợp tốc độ trong bộ nhớ này với kiến trúc **Spark Con
 ### Ví dụ thực tế làm từng bước: Sức mạnh của Predicate Pushdown trên 100 GB dữ liệu Parquet
 
 Giả sử kho dữ liệu giao dịch lưu **100 GB** tệp Parquet trên S3 (gồm 20 cột, trải đều 100 ngày, mỗi ngày 1 GB), và một dịch vụ chỉ cần tính tổng doanh thu của **1 ngày duy nhất** trên **2 cột** (`date`, `amount`):
-- **Cách ngây thơ (kéo toàn bộ bảng về dịch vụ):** Phải truyền qua mạng $$100	ext{ GB}$$; ở băng thông $$1	ext{ Gbps}$$ ($$125	ext{ MB/s}$$) mất **800 giây (~13,3 phút)**!
+- **Cách ngây thơ (kéo toàn bộ bảng về dịch vụ):** Phải truyền qua mạng $$100\text{ GB}$$; ở băng thông $$1\text{ Gbps}$$ ($$125\text{ MB/s}$$) mất **800 giây (~13,3 phút)**!
 - **Cách cloud-native (Partition Pruning + Column Pruning trên Parquet):**
-  - Cắt tỉa phân vùng theo ngày giữ lại $$1 / 100 \implies 1	ext{ GB}$$.
-  - Chỉ đọc 2/20 cột ($$10\%$$) $$\implies \mathbf{100	ext{ MB}}$$ (giảm **1.000 lần** lượng I/O, hoàn thành trong chưa đầy **1 giây**!).
+  - Cắt tỉa phân vùng theo ngày giữ lại $$1 / 100 \implies 1\text{ GB}$$.
+  - Chỉ đọc 2/20 cột ($$10\%$$) $$\implies \mathbf{100\text{ MB}}$$ (giảm **1.000 lần** lượng I/O, hoàn thành trong chưa đầy **1 giây**!).
 
 ### Giải thích: Ba câu hỏi cần tự hỏi trước khi bước vào bài chuyên sâu Chương 05
 

@@ -21,7 +21,7 @@ Chương 15 là **xưởng thực hành tổng hợp** thiết kế riêng cho s
 ## Kiến thức cần nhớ: Bốn năng lực thực chiến bạn rèn luyện xuyên suốt Chương 15
 
 1. **Tự chủ môi trường cục bộ (Local-First Cloud Engineering)**:
-   Hơn $85\%$ kỹ năng Cloud-Native (đóng gói container, mạng nhiều dịch vụ, kiểm thử sức khỏe, viết IaC khai báo, ghi log cấu trúc và chạy CI cơ bản) có thể luyện tập nhanh hơn, lặp lại vô hạn lần và **hoàn toàn miễn phí (`$0`)** ngay trên máy cá nhân trước khi chạm tới đám mây thật.
+   Hơn $$85\%$$ kỹ năng Cloud-Native (đóng gói container, mạng nhiều dịch vụ, kiểm thử sức khỏe, viết IaC khai báo, ghi log cấu trúc và chạy CI cơ bản) có thể luyện tập nhanh hơn, lặp lại vô hạn lần và **hoàn toàn miễn phí (`$0`)** ngay trên máy cá nhân trước khi chạm tới đám mây thật.
 
 2. **Tư duy "Cơ chế an toàn mặc định" (Guardrails by Default)**:
    Thay vì sửa sai sau khi đã lộ khóa bí mật hay phát sinh hóa đơn, mọi bài lab trong chương đều thiết lập rào chắn ngay từ bước 0: `.gitignore` chặn `.env` và `*.tfstate`, tắt `tofu apply` lên đám mây theo mặc định, và kiểm tra giới hạn Free Tier trên giấy trước khi bấm nút.

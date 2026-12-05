@@ -148,7 +148,7 @@ Bài tiếp theo sẽ phân tích sâu hơn các lợi ích và thách thức đ
 
 Giả sử ứng dụng đặt hàng chạy trên Public Cloud (Singapore) cần gọi về CSDL kho hàng đặt tại Private Cloud (TP.HCM) qua đường truyền riêng có độ trễ khứ hồi **RTT = 18 ms**:
 
-- **Thiết kế ngây thơ (N+1 truy vấn qua WAN):** Để hiển thị 1 giỏ hàng 20 sản phẩm, API gọi 1 truy vấn lấy danh sách + 20 truy vấn kiểm tra tồn kho tuần tự → tổng độ trễ mạng: $$21 	imes 18	ext{ ms} = \mathbf{378	ext{ ms}}$$ (chưa kể thời gian xử lý SQL!).
+- **Thiết kế ngây thơ (N+1 truy vấn qua WAN):** Để hiển thị 1 giỏ hàng 20 sản phẩm, API gọi 1 truy vấn lấy danh sách + 20 truy vấn kiểm tra tồn kho tuần tự → tổng độ trễ mạng: $$21 \times 18\text{ ms} = \mathbf{378\text{ ms}}$$ (chưa kể thời gian xử lý SQL!).
 - **Thiết kế chuẩn Hybrid (Gom lô + Bản sao đọc):** Dùng 1 truy vấn lô (`WHERE id IN (...)`) hoặc đồng bộ bất đồng bộ bản sao tồn kho (read-replica/cache) lên Public Cloud → độ trễ mạng giảm xuống **18 ms** (hoặc **< 2 ms** nếu đọc từ cache tại chỗ), nhanh hơn **20 lần**!
 
 ### Ví dụ làm từng bước 2: Ma trận quyết định nhanh cho 4 hệ thống thực tế

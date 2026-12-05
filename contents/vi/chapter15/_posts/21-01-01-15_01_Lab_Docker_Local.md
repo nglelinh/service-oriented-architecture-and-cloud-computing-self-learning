@@ -21,7 +21,7 @@ Trước khi đụng tới Kubernetes hay một tài khoản đám mây có tín
 ## Kiến thức cần nhớ: Bốn kỹ năng cốt lõi của thực hành Container cục bộ
 
 1. **Multi-Stage Build (Đóng gói đa tầng tối ưu dung lượng & bảo mật)**:
-   Giai đoạn biên dịch (build) cần trình biên dịch (`gcc`, `cargo`, `npm`), nhưng giai đoạn chạy thật (runtime) hoàn toàn không cần chúng. **Multi-stage Dockerfile** biên dịch ở tầng `builder` rồi chỉ copy đúng tệp nhị phân/mã chạy sang ảnh nền siêu nhẹ (`slim` hoặc `distroless`), giảm tới $80\%\text{–}95\%$ dung lượng và thu nhỏ bề mặt tấn công.
+   Giai đoạn biên dịch (build) cần trình biên dịch (`gcc`, `cargo`, `npm`), nhưng giai đoạn chạy thật (runtime) hoàn toàn không cần chúng. **Multi-stage Dockerfile** biên dịch ở tầng `builder` rồi chỉ copy đúng tệp nhị phân/mã chạy sang ảnh nền siêu nhẹ (`slim` hoặc `distroless`), giảm tới $$80\%\text{–}95\%$$ dung lượng và thu nhỏ bề mặt tấn công.
 
 2. **Mạng cầu nối riêng (User-Defined Bridge Network) & DNS nội bộ**:
    Trong `docker compose`, mọi dịch vụ trong cùng một mạng tự động tìm thấy nhau bằng **tên dịch vụ** (ví dụ API kết nối Postgres qua chuỗi `postgres://db:5432/app` thay vì `localhost:5432`—vì `localhost` bên trong container API là chính container API, không phải container DB!).
@@ -99,7 +99,7 @@ Lớp biên có thể dùng Caddy, nginx hoặc giao diện tĩnh phục vụ qu
 
 ### Giải thích: So sánh ảnh Single-Stage (`920 MB`) vs. Multi-Stage (`28 MB`) và trace lỗi `localhost` kinh điển trong Docker Compose
 
-#### 1. Tại sao Multi-Stage Build thu nhỏ ảnh hơn $30\times$?
+#### 1. Tại sao Multi-Stage Build thu nhỏ ảnh hơn $$30\times$$?
 
 Giả sử bạn đóng gói một dịch vụ API nhỏ (viết bằng Go/Rust hoặc Python/Node). So sánh hai cách viết `Dockerfile`:
 

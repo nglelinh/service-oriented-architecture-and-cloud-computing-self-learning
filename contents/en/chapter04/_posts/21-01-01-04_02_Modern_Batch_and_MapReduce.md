@@ -30,12 +30,12 @@ Almost nobody writes raw Java `Mapper<LongWritable, Text, ...>` boilerplate in 2
 
 Suppose a streaming pipeline writes **10,000 tiny 1 MB Parquet files** (10 GB total) to S3 over a day, and each S3 file-open + metadata read incurs **5 ms** of fixed latency overhead before reading bytes at **200 MB/s**:
 - **Before compaction (10,000 × 1 MB files):**
-  - File-open overhead: $$10{,}000 	imes 5	ext{ ms} = \mathbf{50	ext{ seconds}}$$ just opening headers!
-  - Data read: $$10{,}000	ext{ MB} / 200	ext{ MB/s} = 50	ext{ seconds}$$.
+  - File-open overhead: $$10{,}000 \times 5\text{ ms} = \mathbf{50\text{ seconds}}$$ just opening headers!
+  - Data read: $$10{,}000\text{ MB} / 200\text{ MB/s} = 50\text{ seconds}$$.
   - Total single-worker scan time: **100 seconds** (50% pure metadata waste!).
 - **After nightly batch compaction into 100 × 100 MB files:**
-  - File-open overhead: $$100 	imes 5	ext{ ms} = \mathbf{0.5	ext{ seconds}}$$ (**100× less metadata overhead!**).
-  - Data read: $$50	ext{ seconds}$$ → total **50.5 seconds** (and Parquet column compression + min/max statistics pruning improve simultaneously!).
+  - File-open overhead: $$100 \times 5\text{ ms} = \mathbf{0.5\text{ seconds}}$$ (**100× less metadata overhead!**).
+  - Data read: $$50\text{ seconds}$$ → total **50.5 seconds** (and Parquet column compression + min/max statistics pruning improve simultaneously!).
 
 ### Explanation: Why Batch Processing Thrives Alongside Real-Time Streaming
 

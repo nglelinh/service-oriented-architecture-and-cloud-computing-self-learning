@@ -108,7 +108,7 @@ Theo dõi kết quả đánh giá của từng luật kiểm duyệt tự độn
 | Luật Policy as Code | Điều kiện vi phạm (Rego) | Kết quả trên `plan.json` | Hành động của CI |
 | :--- | :--- | :---: | :--- |
 | **Luật 1 (Bảo mật)**: Cấm bucket công khai | `r.type == "aws_s3_bucket_acl"` và `acl == "public-read"` | **VI PHẠM** (`uploads`) | Trả `DENY`: *"Bucket không được phép đặt `public-read`"* |
-| **Luật 2 (FinOps)**: Môi trường `dev` chỉ dùng `t3.micro`/`t3.small` | `tags.env == "dev"` và `instance_type` không thuộc danh sách cho phép | **VI PHẠM** (`analytics_vm`: `m5.4xlarge` $\approx \$560/\text{tháng}$!) | Trả `DENY`: *"Môi trường dev cấm dùng máy chủ vượt `t3.small`"* |
+| **Luật 2 (FinOps)**: Môi trường `dev` chỉ dùng `t3.micro`/`t3.small` | `tags.env == "dev"` và `instance_type` không thuộc danh sách cho phép | **VI PHẠM** (`analytics_vm`: `m5.4xlarge` $$\approx \$560/\text{tháng}$$!) | Trả `DENY`: *"Môi trường dev cấm dùng máy chủ vượt `t3.small`"* |
 | **Luật 3 (Quản trị)**: Bắt buộc có nhãn `owner` | Thiếu khóa `tags.owner` | **VI PHẠM** (`analytics_vm`) | Trả `DENY`: *"Mọi tài nguyên phải gắn nhãn `owner`"* |
 
 **Kết quả cuối cùng**: Pipeline CI lập tức báo đỏ (`3 violations found`), khóa nút **Merge** và in hướng dẫn sửa cụ thể ngay dưới Pull Request—**trước khi lệnh `tofu apply` kịp chạm vào đám mây**! Không tốn một xu nào và không có dữ liệu nào bị lộ ra Internet.

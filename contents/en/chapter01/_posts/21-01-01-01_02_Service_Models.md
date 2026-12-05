@@ -22,13 +22,13 @@ Think of the cloud stack as nine concentric layers—from physical racks and net
 
 ### Worked Example (Step by Step): Total Cost of Ownership (IaaS vs. PaaS) for a 5-Engineer Startup
 
-Compare running a backend API for 1 month on raw VMs (**IaaS**) versus a managed container platform (**PaaS**), assuming an engineer's loaded time costs $$\$60/	ext{hr}$$:
+Compare running a backend API for 1 month on raw VMs (**IaaS**) versus a managed container platform (**PaaS**), assuming an engineer's loaded time costs $$\$60/\text{hr}$$:
 
 | Cost Component | Raw IaaS (EC2 + Self-Managed DB) | Managed PaaS (Cloud Run + Managed DB) |
 |---|---|---|
-| Cloud infrastructure bill | $$\$300/	ext{mo}$$ | $$\$520/	ext{mo}$$ |
-| OS patching, TLS renewal, failover ops | $$15	ext{ hrs} 	imes \$60 = \$900/	ext{mo}$$ | $$2	ext{ hrs} 	imes \$60 = \$120/	ext{mo}$$ |
-| **True Monthly TCO** | **$$\$1{,}200/	ext{mo}$$** | **$$\$640/	ext{mo}$$** |
+| Cloud infrastructure bill | $$\$300/\text{mo}$$ | $$\$520/\text{mo}$$ |
+| OS patching, TLS renewal, failover ops | $$15\text{ hrs} \times \$60 = \$900/\text{mo}$$ | $$2\text{ hrs} \times \$60 = \$120/\text{mo}$$ |
+| **True Monthly TCO** | **$$\$1{,}200/\text{mo}$$** | **$$\$640/\text{mo}$$** |
 
 Even though the PaaS cloud invoice is **73% higher** than raw IaaS ($$\$520$$ vs. $$\$300$$), factoring in engineering operations makes PaaS **46.7% cheaper** overall—and returns 13 hours/month of feature development!
 

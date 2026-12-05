@@ -22,9 +22,9 @@ A hospital storing patient MRIs under national privacy law and an e-commerce sit
 
 A regional bank runs a core ledger database (**200 GB** of regulated PII) that must stay inside its on-premises Private Cloud, while its customer web portal sees **500 req/s** normally and **5,000 req/s** during tax-filing week:
 
-1. **Baseline steady state (500 req/s):** 4 stateless web containers on-premises (125 req/s each) query the local ledger over a $$1	ext{ ms}$$ LAN.
-2. **Tax-week surge (5,000 req/s):** capacity needed is $$5{,}000 / 125 = \mathbf{40}$$ containers. Instead of buying 36 extra physical servers for 1 week/year, the load balancer bursts **36 stateless containers** into the Public Cloud over a dedicated $$10	ext{ Gbps}$$ private link ($$8	ext{ ms}$$ RTT).
-3. **Latency & compliance budget check:** each burst request pays $$8	ext{ ms}$$ extra network RTT to query tokenized records from the on-premises ledger—well under a $$200	ext{ ms}$$ SLA—while **0 bytes of raw PII** are stored persistently in the public cloud!
+1. **Baseline steady state (500 req/s):** 4 stateless web containers on-premises (125 req/s each) query the local ledger over a $$1\text{ ms}$$ LAN.
+2. **Tax-week surge (5,000 req/s):** capacity needed is $$5{,}000 / 125 = \mathbf{40}$$ containers. Instead of buying 36 extra physical servers for 1 week/year, the load balancer bursts **36 stateless containers** into the Public Cloud over a dedicated $$10\text{ Gbps}$$ private link ($$8\text{ ms}$$ RTT).
+3. **Latency & compliance budget check:** each burst request pays $$8\text{ ms}$$ extra network RTT to query tokenized records from the on-premises ledger—well under a $$200\text{ ms}$$ SLA—while **0 bytes of raw PII** are stored persistently in the public cloud!
 
 ### Explanation: Matching Workload Constraints to Deployment Topology
 

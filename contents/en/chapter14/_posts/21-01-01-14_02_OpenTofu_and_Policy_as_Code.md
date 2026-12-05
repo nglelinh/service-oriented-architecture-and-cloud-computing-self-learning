@@ -104,9 +104,9 @@ Policy Rule: deny if resource.type == "aws_s3_bucket_acl" AND resource.values.ac
 
 | PR Check Stage | What Runs | Time Taken | Verdict on `acl = "public-read"` |
 | :--- | :--- | :--- | :--- |
-| 1. `tofu validate` | HCL syntax & schema check | $$1	ext{ s}$$ | Pass (valid syntax!) |
-| 2. `tofu plan` | Diffs against cloud state | $$6	ext{ s}$$ | Pass (`+ 1 to add`) |
-| 3. **OPA / Checkov Policy Gate** | Evaluates `plan.json` against security rules | $$2	ext{ s}$$ | **BLOCKED! (Public ACL forbidden!)** |
+| 1. `tofu validate` | HCL syntax & schema check | $$1\text{ s}$$ | Pass (valid syntax!) |
+| 2. `tofu plan` | Diffs against cloud state | $$6\text{ s}$$ | Pass (`+ 1 to add`) |
+| 3. **OPA / Checkov Policy Gate** | Evaluates `plan.json` against security rules | $$2\text{ s}$$ | **BLOCKED! (Public ACL forbidden!)** |
 
 Notice the key insight: `tofu validate` and `tofu plan` both *succeeded* because a public bucket is syntactically legal—**Policy as Code** is the automated security gate that stops it before it ever touches AWS!
 

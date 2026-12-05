@@ -47,7 +47,7 @@ Hiện nay, **Chương 01 — Nền tảng điện toán đám mây** đã hoàn
 
 Giả sử một yêu cầu "Thanh toán" phải gọi nối tiếp **3 dịch vụ độc lập**: Cổng API ($$99.9\%$$), Dịch vụ Đơn hàng ($$99.9\%$$) và Cổng Thanh toán ($$99.9\%$$). Độ khả dụng tổng của toàn chuỗi là tích xác suất cả 3 cùng sống:
 
-$$A_{	ext{tổng}} = 0.999 	imes 0.999 	imes 0.999 = 0.997003 pprox 99.7\%$$
+$$A_{\text{tổng}} = 0.999 \times 0.999 \times 0.999 = 0.997003 \approx 99.7\%$$
 
 - Một dịch vụ $$99.9\%$$ chỉ gián đoạn tối đa **~43.8 phút/tháng**.
 - Chuỗi 3 dịch vụ nối tiếp tụt xuống $$99.7\%$$, tức gián đoạn tới **~2.16 giờ/tháng** (gấp 3 lần!).

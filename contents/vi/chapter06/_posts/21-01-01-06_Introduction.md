@@ -54,9 +54,9 @@ Tách đúng hai nhánh này giúp hệ thống vừa phản ứng nhanh với h
 
 | Bài toán thực tế | Ngân sách độ trễ | Kiến trúc phù hợp | Lý do cốt lõi |
 | :--- | :--- | :--- | :--- |
-| **Chặn thẻ tín dụng gian lận** | $$< 100	ext{ ms}$$ | Event-driven + Online Feature Store | Chậm 5 giây là giao dịch đã hoàn tất! |
-| **Cập nhật bảng xếp hạng xu hướng** | $$5	ext{–}30	ext{ giây}$$ | Micro-batch (Spark Structured Streaming) | Cân bằng giữa độ tươi và chi phí cụm |
-| **Đối soát sổ cái kế toán cuối ngày** | $$1	ext{–}6	ext{ giờ}$$ | Batch (Parquet / Lakehouse) | Cần tính chính xác tuyệt đối 100%, không cần tức thì |
+| **Chặn thẻ tín dụng gian lận** | $$< 100\text{ ms}$$ | Event-driven + Online Feature Store | Chậm 5 giây là giao dịch đã hoàn tất! |
+| **Cập nhật bảng xếp hạng xu hướng** | $$5\text{–}30\text{ giây}$$ | Micro-batch (Spark Structured Streaming) | Cân bằng giữa độ tươi và chi phí cụm |
+| **Đối soát sổ cái kế toán cuối ngày** | $$1\text{–}6\text{ giờ}$$ | Batch (Parquet / Lakehouse) | Cần tính chính xác tuyệt đối 100%, không cần tức thì |
 
 ### Giải thích: Ba câu hỏi trước khi chuyển một hệ thống sang thời gian thực
 

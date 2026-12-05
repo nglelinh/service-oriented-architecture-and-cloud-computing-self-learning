@@ -16,7 +16,7 @@ Chương 12 giúp bạn xây dựng "từ điển ánh xạ" giữa AWS, Azure v
 ## Kiến thức cần nhớ: Bốn khái niệm phổ quát trên mọi nhà cung cấp đám mây
 
 1. **Vùng địa lý (Region) & Vùng sẵn sàng (Availability Zone — AZ)**:
-   Một **Region** (ví dụ Singapore `ap-southeast-1`) là một khu vực địa lý chứa từ 3 **Availability Zone (AZ)** trở lên. Mỗi AZ là một hoặc nhiều trung tâm dữ liệu vật lý độc lập hoàn toàn về nguồn điện, hệ thống làm mát và đường cáp quang, nối với nhau bằng mạng sợi quang tốc độ cao độ trễ $< 2\text{ ms}$ để nhân bản dữ liệu đồng bộ.
+   Một **Region** (ví dụ Singapore `ap-southeast-1`) là một khu vực địa lý chứa từ 3 **Availability Zone (AZ)** trở lên. Mỗi AZ là một hoặc nhiều trung tâm dữ liệu vật lý độc lập hoàn toàn về nguồn điện, hệ thống làm mát và đường cáp quang, nối với nhau bằng mạng sợi quang tốc độ cao độ trễ $$< 2\text{ ms}$$ để nhân bản dữ liệu đồng bộ.
 
 2. **Bản đồ tương đương dịch vụ cốt lõi (AWS ↔ Azure ↔ GCP)**:
    - Máy ảo (Compute): `EC2` ↔ `Azure VMs` ↔ `Compute Engine`.
@@ -33,23 +33,23 @@ Chương 12 giúp bạn xây dựng "từ điển ánh xạ" giữa AWS, Azure v
 ### Giải thích: Tính tay SLA tổng hợp và số phút ngừng hoạt động (downtime) mỗi năm
 
 Giả sử ứng dụng thương mại điện tử của bạn cần đi qua **3 tầng mắc nối tiếp**:
-1. **Load Balancer** (SLA $99{,}99\% = 0{,}9999$)
-2. **Tầng Ứng dụng** (chạy 1 máy ảo đơn lẻ ở 1 AZ: SLA $99{,}5\% = 0{,}995$)
-3. **Cơ sở dữ liệu** (Managed DB đơn vùng: SLA $99{,}9\% = 0{,}999$)
+1. **Load Balancer** (SLA $$99{,}99\% = 0{,}9999$$)
+2. **Tầng Ứng dụng** (chạy 1 máy ảo đơn lẻ ở 1 AZ: SLA $$99{,}5\% = 0{,}995$$)
+3. **Cơ sở dữ liệu** (Managed DB đơn vùng: SLA $$99{,}9\% = 0{,}999$$)
 
 #### Trường hợp 1: Tầng Ứng dụng chạy đơn lẻ (Single-AZ)
 Vì cả 3 tầng phải cùng sống thì người dùng mới mua hàng được:
 $$A_{\text{tổng}} = 0{,}9999 \times 0{,}995 \times 0{,}999 = 0{,}993905 \approx \mathbf{99{,}39\%}.$$
-Một năm có $365 \times 24 \times 60 = 525.600\text{ phút}$, nên thời gian gián đoạn kỳ vọng mỗi năm là:
+Một năm có $$365 \times 24 \times 60 = 525.600\text{ phút}$$, nên thời gian gián đoạn kỳ vọng mỗi năm là:
 $$\text{Downtime}_1 = (1 - 0{,}993905) \times 525.600 \approx \mathbf{3.203\text{ phút}} \approx \mathbf{53{,}4\text{ giờ/năm}}!$$
 
 #### Trường hợp 2: Nhân bản Tầng Ứng dụng song song trên 2 AZ độc lập
 Hai cụm App chạy song song chỉ cùng chết khi *cả hai* cùng lỗi đồng thời:
 $$A_{\text{App, 2-AZ}} = 1 - (1 - 0{,}995)^2 = 1 - (0{,}005)^2 = 1 - 0{,}000025 = \mathbf{99{,}9975\%}.$$
-Khi kết hợp với DB Multi-AZ ($99{,}95\%$):
+Khi kết hợp với DB Multi-AZ ($$99{,}95\%$$):
 $$A_{\text{tổng, mới}} = 0{,}9999 \times 0{,}999975 \times 0{,}9995 \approx \mathbf{99{,}9375\%} \implies \text{Downtime}_2 \approx \mathbf{328\text{ phút}} \approx \mathbf{5{,}5\text{ giờ/năm}}.$$
 
-Chỉ bằng một phép nhân xác suất đơn giản, bạn thấy ngay vì sao thiết kế **Multi-AZ** cắt giảm thời gian ngừng hệ thống gần **$10\times$** và vì sao độ sẵn sàng toàn hệ thống luôn bị kéo tụt bởi mắt xích nối tiếp yếu nhất!
+Chỉ bằng một phép nhân xác suất đơn giản, bạn thấy ngay vì sao thiết kế **Multi-AZ** cắt giảm thời gian ngừng hệ thống gần **$$10\times$$** và vì sao độ sẵn sàng toàn hệ thống luôn bị kéo tụt bởi mắt xích nối tiếp yếu nhất!
 
 > **Lưu ý lộ trình:** Phần lý thuyết bắt buộc của **Chương 12 (Các nhà cung cấp đám mây)** hiện được trình bày bằng tiếng Anh. Lộ trình tiếng Việt ở chương này cung cấp bài đọc ứng dụng và bài thực hành FinOps tùy chọn.
 > 

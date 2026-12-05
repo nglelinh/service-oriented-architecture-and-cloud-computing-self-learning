@@ -26,7 +26,7 @@ Vào những năm 1990, nếu một cơ sở dữ liệu chạy chậm, giải p
 
 ### 2. Định luật Amdahl & Điểm nghẽn tuần tự (Serial Bottlenecks)
 Khi bạn tăng số máy chủ lên $$N$$ lần, tốc độ hệ thống **không** tự động tăng $$N$$ lần nếu vẫn còn tỷ lệ công việc tuần tự $$s$$ (ví dụ: khóa ghi chung vào 1 bảng CSDL duy nhất):
-$$S(N) = rac{1}{s + rac{1 - s}{N}}$$
+$$S(N) = \frac{1}{s + \frac{1 - s}{N}}$$
 - **Câu hỏi lớn:** Nếu 10% thời gian xử lý bị kẹt ở một khóa tuần tự duy nhất, mua thêm 1.000 máy chủ giúp tăng tốc tối đa bao nhiêu lần?
 - **Ứng dụng thực tế:** Tìm điểm nghẽn (bottleneck profiling), tách đọc/ghi (CQRS), giảm tranh chấp khóa.
 
@@ -93,20 +93,22 @@ Với các dịch vụ phục vụ người dùng toàn cầu, một trung tâm 
 
 Giả sử một API xử lý yêu cầu có **$$s = 10\%$$ (0.10)** công việc buộc phải chạy tuần tự (ví dụ: xin cấp phát số hóa đơn tăng dần từ 1 bảng khóa chung), và **90% (0.90)** còn lại song song hoàn toàn trên $$N$$ máy chủ:
 
-| Số máy chủ $$N$$ | Công thức Amdahl $$S(N) = rac{1}{0.10 + 0.90/N}$$ | Mức tăng tốc thực tế | Hiệu suất sử dụng phần cứng ($$S(N)/N$$) |
+| Số máy chủ $$N$$ | Công thức Amdahl $$S(N) = \frac{1}{0.10 + 0.90/N}$$ | Mức tăng tốc thực tế | Hiệu suất sử dụng phần cứng ($$S(N)/N$$) |
 |---|---|---|---|
 | $$N = 1$$ | $$1 / (0.10 + 0.90)$$ | **1.00×** | 100% |
 | $$N = 10$$ | $$1 / (0.10 + 0.09) = 1 / 0.19$$ | **5.26×** | 52.6% |
 | $$N = 100$$ | $$1 / (0.10 + 0.009) = 1 / 0.109$$ | **9.17×** | 9.2% |
-| $$N 	o \infty$$ | $$1 / 0.10$$ | **Tối đa 10.0×!** | Tiến về 0%! |
+| $$N \to \infty$$ | $$1 / 0.10$$ | **Tối đa 10.0×!** | Tiến về 0%! |
 
+<div class="textbook-statement" markdown="1">
 **Bài học xương máu:** Nếu không xóa bỏ điểm nghẽn tuần tự 10% (ví dụ chuyển sang sinh mã UUID/Snowflake phân tán không cần khóa chung), dù bạn ném tiền mua **1.000 máy chủ** thì hệ thống vẫn không bao giờ vượt qua ngưỡng **10×**!
+</div>
 
 ### Ví dụ làm từng bước 2: Tính chi phí điện năng thực tế theo chỉ số PUE
 
-Một cụm máy chủ IT tiêu thụ thực tế **1.0 MW** điện liên tục suốt 1 năm (8.760 giờ), giá điện công nghiệp **$$0.10/	ext{kWh}$$**:
-- **Trung tâm dữ liệu doanh nghiệp cũ (PUE = 2.0):** Tổng điện tiêu thụ $$= 2.0	ext{ MW} \implies 17{,}520{,}000	ext{ kWh/năm} \implies$$ tiền điện **$$1{,}752{,}000$$ USD/năm** (nửa hóa đơn chỉ để chạy điều hòa và tổn hao điện!).
-- **Trung tâm dữ liệu Hyperscaler hiện đại (PUE = 1.12):** Tổng điện tiêu thụ $$= 1.12	ext{ MW} \implies$$ tiền điện **$$981{,}120$$ USD/năm** — tiết kiệm tới **$$770{,}880$$ USD mỗi năm** cho cùng một năng lực tính toán!
+Một cụm máy chủ IT tiêu thụ thực tế **1.0 MW** điện liên tục suốt 1 năm (8.760 giờ), giá điện công nghiệp **$$0.10/\text{kWh}$$**:
+- **Trung tâm dữ liệu doanh nghiệp cũ (PUE = 2.0):** Tổng điện tiêu thụ $$= 2.0\text{ MW} \implies 17{,}520{,}000\text{ kWh/năm} \implies$$ tiền điện **$$1{,}752{,}000$$ USD/năm** (nửa hóa đơn chỉ để chạy điều hòa và tổn hao điện!).
+- **Trung tâm dữ liệu Hyperscaler hiện đại (PUE = 1.12):** Tổng điện tiêu thụ $$= 1.12\text{ MW} \implies$$ tiền điện **$$981{,}120$$ USD/năm** — tiết kiệm tới **$$770{,}880$$ USD mỗi năm** cho cùng một năng lực tính toán!
 
 ### Giải thích: 4 bước biến ứng dụng đơn máy thành hệ thống Scale-Out thực thụ
 
@@ -114,7 +116,7 @@ Một cụm máy chủ IT tiêu thụ thực tế **1.0 MW** điện liên tục
 Nếu người dùng đăng nhập được lưu trong RAM của Máy A, bộ cân bằng tải không thể chuyển yêu cầu kế tiếp sang Máy B. Hãy chuyển phiên đăng nhập sang **Redis** hoặc **JWT**, còn ảnh tải lên đẩy thẳng vào **Object Storage (S3)** để tầng web hoàn toàn *stateless*.
 
 #### Bước 2: Dùng luật hàng đợi (Little’s Law: $$L = \lambda W$$) để ước lượng sức chứa
-Nếu lưu lượng đến là $$\lambda = 200	ext{ req/s}$$ và thời gian xử lý trung bình là $$W = 0.05	ext{ s}$$ (50 ms), số yêu cầu đang xử lý đồng thời trung bình là $$L = 200 	imes 0.05 = 10$$. Chỉ cần thời gian phản hồi CSDL chậm lên $$0.5	ext{ s}$$, số luồng kẹt đồng thời lập tức vọt lên **100** và làm cạn connection pool!
+Nếu lưu lượng đến là $$\lambda = 200\text{ req/s}$$ và thời gian xử lý trung bình là $$W = 0.05\text{ s}$$ (50 ms), số yêu cầu đang xử lý đồng thời trung bình là $$L = 200 \times 0.05 = 10$$. Chỉ cần thời gian phản hồi CSDL chậm lên $$0.5\text{ s}$$, số luồng kẹt đồng thời lập tức vọt lên **100** và làm cạn connection pool!
 
 #### Bước 3: Mở rộng dọc đến ngưỡng hợp lý trước khi nhảy vào phức tạp của mở rộng ngang
 Một máy CSDL PostgreSQL hiện đại 64 lõi + NVMe có thể gánh hàng chục nghìn truy vấn/giây. Hãy tối ưu chỉ mục (index), thêm bản sao đọc (read replicas) và cache trước khi vội vàng phân mảnh (sharding) phức tạp.

@@ -22,7 +22,7 @@ Chương 13 kết nối ba trụ cột quan trọng của vận hành hiện đ�
    Mọi kết nối mạng đều phải bọc TLS 1.3 để chống nghe lén trên đường truyền, còn mọi ổ đĩa, cơ sở dữ liệu và bản sao lưu đều mã hóa bằng khóa quản lý tập trung (KMS) để ổ cứng bị tháo trộm cũng chỉ là tập byte vô nghĩa.
 
 3. **Chiến lược triển khai không gián đoạn (Rolling, Blue/Green, Canary)**:
-   Thay vì tắt toàn bộ máy chủ cũ rồi bật máy mới (*Recreate* gây downtime), hệ thống đám mây thay thế dần từng Pod (*Rolling*), dựng sẵn môi trường song song rồi chuyển mạch tức thì (*Blue/Green*), hoặc chỉ mở cho $5\%$ người dùng thử trước (*Canary*).
+   Thay vì tắt toàn bộ máy chủ cũ rồi bật máy mới (*Recreate* gây downtime), hệ thống đám mây thay thế dần từng Pod (*Rolling*), dựng sẵn môi trường song song rồi chuyển mạch tức thì (*Blue/Green*), hoặc chỉ mở cho $$5\%$$ người dùng thử trước (*Canary*).
 
 4. **Vòng phản hồi Giám sát → Cảnh báo → Quay lui (Rollback)**:
    Triển khai chỉ thực sự an toàn khi gắn với ngưỡng cảnh báo rõ ràng (tỷ lệ lỗi `5xx`, độ trễ `p99`) và khả năng quay lui về phiên bản cũ chỉ bằng một cú bấm trong dưới 60 giây.
@@ -33,9 +33,9 @@ Giả sử ứng dụng đang phục vụ ổn định **`100 request/giây`** t
 
 | Chiến lược triển khai | Tỷ lệ lưu lượng rơi vào bản lỗi `v2` trong 10 giây | Số request bị lỗi `500` | Thời gian quay lui (Rollback) |
 | :--- | :---: | :---: | :--- |
-| **1. Recreate** (tắt hết 4 Pod `v1` rồi mới bật `v2`) | $100\%$ (kèm downtime khởi động) | $\ge \mathbf{1.000\text{ requests}}$ (toàn bộ người dùng bị sập) | Chậm (phải tắt `v2` rồi khởi động lại 4 Pod `v1`) |
-| **2. Rolling Update (`maxSurge: 1`, không có Readiness Probe chặt)** | $25\%$ (1/4 Pod là `v2`) | $10 \times 100 \times 0{,}25 = \mathbf{250\text{ requests}}$ | Trung bình (chạy rolling ngược về `v1`) |
-| **3. Canary `5%` (hoặc Blue/Green có Smoke Test trước khi chuyển mạch)** | **$5\%$** (Canary) hoặc **$0\%$** (Blue/Green chặn ngay ở Smoke Test!) | **$50\text{ requests}$** (Canary) hoặc **$0\text{ requests}$** (Blue/Green) | **Tức thì ($< 5\text{ giây}$)** — chỉ cần đổi trọng số về `0%` / chuyển router về Blue! |
+| **1. Recreate** (tắt hết 4 Pod `v1` rồi mới bật `v2`) | $$100\%$$ (kèm downtime khởi động) | $$\ge \mathbf{1.000\text{ requests}}$$ (toàn bộ người dùng bị sập) | Chậm (phải tắt `v2` rồi khởi động lại 4 Pod `v1`) |
+| **2. Rolling Update (`maxSurge: 1`, không có Readiness Probe chặt)** | $$25\%$$ (1/4 Pod là `v2`) | $$10 \times 100 \times 0{,}25 = \mathbf{250\text{ requests}}$$ | Trung bình (chạy rolling ngược về `v1`) |
+| **3. Canary `5%` (hoặc Blue/Green có Smoke Test trước khi chuyển mạch)** | **$$5\%$$** (Canary) hoặc **$$0\%$$** (Blue/Green chặn ngay ở Smoke Test!) | **$$50\text{ requests}$$** (Canary) hoặc **$$0\text{ requests}$$** (Blue/Green) | **Tức thì ($$< 5\text{ giây}$$)** — chỉ cần đổi trọng số về `0%` / chuyển router về Blue! |
 
 Bốn con số **`1.000` → `250` → `50` → `0` request lỗi** cho thấy rất rõ vì sao chiến lược triển khai kết hợp kiểm tra sức khỏe tự động là khoản đầu tư rẻ nhất để bảo vệ uy tín hệ thống.
 

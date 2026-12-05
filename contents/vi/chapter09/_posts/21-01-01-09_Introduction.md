@@ -37,15 +37,15 @@ Giả sử bạn triển khai ứng dụng `api-web` với `replicas: 4` trên m
 - `Node-3`: `Pod-D`
 - `Service api-web` trỏ bảng Endpoint tới 4 IP: `[10.0.1.2, 10.0.1.3, 10.0.2.4, 10.0.3.5]`.
 
-Bây giờ giả sử lúc $t = 0\text{ s}$, **`Node-1` mất điện đột ngột**. Hãy theo dõi từng giây Kubernetes tự phục hồi mà không cần con người can thiệp:
+Bây giờ giả sử lúc $$t = 0\text{ s}$$, **`Node-1` mất điện đột ngột**. Hãy theo dõi từng giây Kubernetes tự phục hồi mà không cần con người can thiệp:
 
 | Thời điểm | Thành phần hành động | Trạng thái thực tế vs. Mong muốn (`4`) | Hệ quả tức thì |
 | :---: | :--- | :--- | :--- |
-| $t = 0\text{ s}$ | `Node-1` ngừng gửi *heartbeat* | Thực tế: `2` Pod sống (`C`, `D`) nhưng Control Plane chưa biết | `kube-proxy` vẫn tạm thời có thể gửi 50% lưu lượng vào IP chết cho tới khi probe thất bại |
-| $t = 40\text{ s}$ | `node-controller` đánh dấu `Node-1` là `NotReady` | `Pod-A`, `Pod-B` được gắn cờ mất kết nối | `EndpointSlice` loại bỏ `10.0.1.2` và `10.0.1.3`; **100% lưu lượng lập tức dồn sang `Pod-C`, `Pod-D`** |
-| $t = 45\text{ s}$ | `ReplicaSet Controller` phát hiện lệch | Hiện tại `2` $\neq$ Mong muốn `4` (thiếu `2`) | Tạo 2 đối tượng Pod mới (`Pod-E`, `Pod-F`) ở trạng thái `Pending` |
-| $t = 46\text{ s}$ | `kube-scheduler` chọn Node còn dư CPU/RAM | Gán `Pod-E → Node-2`, `Pod-F → Node-3` | `kubelet` trên `Node-2` và `Node-3` kéo ảnh (đã cache sẵn) và khởi chạy container |
-| $t = 50\text{ s}$ | `readinessProbe` của `Pod-E`, `Pod-F` trả về `200 OK` | Hiện tại `4` $=$ Mong muốn `4` (**Hòa giải xong!**) | `Service api-web` cập nhật 4 IP sống mới; cụm trở lại đủ 100% công suất |
+| $$t = 0\text{ s}$$ | `Node-1` ngừng gửi *heartbeat* | Thực tế: `2` Pod sống (`C`, `D`) nhưng Control Plane chưa biết | `kube-proxy` vẫn tạm thời có thể gửi 50% lưu lượng vào IP chết cho tới khi probe thất bại |
+| $$t = 40\text{ s}$$ | `node-controller` đánh dấu `Node-1` là `NotReady` | `Pod-A`, `Pod-B` được gắn cờ mất kết nối | `EndpointSlice` loại bỏ `10.0.1.2` và `10.0.1.3`; **100% lưu lượng lập tức dồn sang `Pod-C`, `Pod-D`** |
+| $$t = 45\text{ s}$$ | `ReplicaSet Controller` phát hiện lệch | Hiện tại `2` $$\neq$$ Mong muốn `4` (thiếu `2`) | Tạo 2 đối tượng Pod mới (`Pod-E`, `Pod-F`) ở trạng thái `Pending` |
+| $$t = 46\text{ s}$$ | `kube-scheduler` chọn Node còn dư CPU/RAM | Gán `Pod-E → Node-2`, `Pod-F → Node-3` | `kubelet` trên `Node-2` và `Node-3` kéo ảnh (đã cache sẵn) và khởi chạy container |
+| $$t = 50\text{ s}$$ | `readinessProbe` của `Pod-E`, `Pod-F` trả về `200 OK` | Hiện tại `4` $=$ Mong muốn `4` (**Hòa giải xong!**) | `Service api-web` cập nhật 4 IP sống mới; cụm trở lại đủ 100% công suất |
 
 Hiểu đúng vòng lặp hòa giải này giúp bạn giải thích được mọi hành vi kỳ diệu—cũng như nguyên nhân lỗi vòng lặp `CrashLoopBackOff`—khi vận hành Kubernetes thực tế.
 

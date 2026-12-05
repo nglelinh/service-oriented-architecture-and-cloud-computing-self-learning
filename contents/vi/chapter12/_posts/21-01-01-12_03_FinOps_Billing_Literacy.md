@@ -20,13 +20,13 @@ Trên đám mây, **mọi quyết định kiến trúc đều là một quyết 
    Hóa đơn đám mây quy mọi tài nguyên về bốn nhóm đồng hồ đếm: **Tính toán** (`vCPU-giờ`, `GB-RAM-giờ`, `GB-giây` cho serverless), **Lưu trữ** (`GB-tháng` + số lượng thao tác `IOPS`/`PUT`/`GET`), **Mạng** (`GB` truyền ra ngoài *egress*, truyền xuyên Availability Zone, và phí giữ IP công khai/NAT Gateway theo giờ), và **Dịch vụ quản lý** (Managed DB, Load Balancer, kho log).
 
 2. **Mô hình định giá (On-Demand, Reserved/Savings Plans, Spot, Serverless)**:
-   **On-Demand** linh hoạt tối đa nhưng đắt nhất. **Savings Plans / Reserved** giảm $30\%\text{–}60\%$ khi cam kết dùng ổn định 1–3 năm. **Spot / Preemptible** giảm tới $70\%\text{–}90\%$ cho tác vụ chịu được thu hồi bất ngờ (batch, CI runner). **Serverless / Scale-to-Zero** tính theo mili-giây thực chạy—lý tưởng cho đồ án sinh viên có lưu lượng thấp và ngắt quãng.
+   **On-Demand** linh hoạt tối đa nhưng đắt nhất. **Savings Plans / Reserved** giảm $$30\%\text{–}60\%$$ khi cam kết dùng ổn định 1–3 năm. **Spot / Preemptible** giảm tới $$70\%\text{–}90\%$$ cho tác vụ chịu được thu hồi bất ngờ (batch, CI runner). **Serverless / Scale-to-Zero** tính theo mili-giây thực chạy—lý tưởng cho đồ án sinh viên có lưu lượng thấp và ngắt quãng.
 
 3. **Các "kẻ đốt tiền thầm lặng" (Hidden Cost Traps)**:
    Chi phí bất ngờ thường không đến từ máy chủ chính mà từ: ổ đĩa rời (*unattached EBS/Persistent Disk*) bị bỏ quên sau khi xóa VM, **NAT Gateway** tính phí theo giờ lẫn mỗi GB đi qua, lưu lượng **Cross-AZ** giữa hai máy nằm khác vùng sẵn sàng, và log không có chính sách xóa tự động (*retention policy*).
 
 4. **Phân bổ chi phí bằng Nhãn (Tagging) & Hạn mức cảnh báo (Budget Alerts)**:
-   Nguyên tắc số 1 của FinOps: mọi tài nguyên sinh ra phải gắn nhãn (`project`, `env`, `owner`) và đặt **Budget Alert** ở các ngưỡng $50\%$, $80\%$, $100\%$ ngân sách ngay ngày đầu mở tài khoản.
+   Nguyên tắc số 1 của FinOps: mọi tài nguyên sinh ra phải gắn nhãn (`project`, `env`, `owner`) và đặt **Budget Alert** ở các ngưỡng $$50\%$$, $$80\%$$, $$100\%$$ ngân sách ngay ngày đầu mở tài khoản.
 
 ## Mục tiêu học tập
 
@@ -134,14 +134,14 @@ Giả sử nhóm hai sinh viên triển khai ứng dụng web Bảng tin học p
 
 | Hạng mục tài nguyên | Cấu hình A (Dùng máy ảo + NAT Gateway 24/7) | Cấu hình B (FinOps: Scale-to-Zero + Managed Free Tier) |
 | :--- | :--- | :--- |
-| **Compute (Ứng dụng web)** | 1 VM `2 vCPU, 4 GB RAM` chạy 24/7: $730 \times \$0{,}042 = \mathbf{\$30{,}66}$ | Container Serverless (Cloud Run / App Runner), chỉ chạy thực 15 giờ/tháng → **$\$0{,}00$** (trong hạn mức miễn phí) |
-| **NAT Gateway** | 1 NAT Gateway chạy 24/7: $730 \times \$0{,}045 = \mathbf{\$32{,}85}$ (+ `$0,045/GB`) | Không dùng NAT Gateway (dùng Public Subnet an toàn + Security Group chặt) → **$\$0{,}00$** |
+| **Compute (Ứng dụng web)** | 1 VM `2 vCPU, 4 GB RAM` chạy 24/7: $$730 \times \$0{,}042 = \mathbf{\$30{,}66}$$ | Container Serverless (Cloud Run / App Runner), chỉ chạy thực 15 giờ/tháng → **$$\$0{,}00$$** (trong hạn mức miễn phí) |
+| **NAT Gateway** | 1 NAT Gateway chạy 24/7: $$730 \times \$0{,}045 = \mathbf{\$32{,}85}$$ (+ `$0,045/GB`) | Không dùng NAT Gateway (dùng Public Subnet an toàn + Security Group chặt) → **$\$0{,}00$** |
 | **Cơ sở dữ liệu** | Managed Postgres `db.t3.small` 24/7 + 50 GB đĩa: `~$28,00` | Postgres tier nhỏ/tự động ngủ hoặc chia sẻ trong lớp + 10 GB đĩa → **$\$0{,}00\text{–}\$5{,}00$** |
-| **Ổ đĩa & Snapshot bỏ quên** | 2 ổ 100 GB quên xóa sau khi thử nghiệm: $200 \times \$0{,}10 = \mathbf{\$20{,}00}$ | Tự động dọn bằng `tofu destroy` + lifecycle 7 ngày → **$\$0{,}00$** |
-| **Log không đặt retention** | In `DEBUG` log 20 GB/tháng lưu vĩnh viễn: `~$10,00` | Chỉ ghi `INFO/ERROR`, retention 14 ngày (`< 1 GB`) → **$\$0{,}00$** |
-| **TỔNG HÓA ĐƠN / THÁNG** | **$\approx \$121{,}51$ (~3.000.000 VNĐ/tháng!)** | **$\$0{,}00\text{–}\$5{,}00$ (~0–125.000 VNĐ/tháng)** |
+| **Ổ đĩa & Snapshot bỏ quên** | 2 ổ 100 GB quên xóa sau khi thử nghiệm: $$200 \times \$0{,}10 = \mathbf{\$20{,}00}$$ | Tự động dọn bằng `tofu destroy` + lifecycle 7 ngày → **$$\$0{,}00$$** |
+| **Log không đặt retention** | In `DEBUG` log 20 GB/tháng lưu vĩnh viễn: `~$$10,00` | Chỉ ghi `INFO/ERROR`, retention 14 ngày (`< 1 GB`) → **$$\$0{,}00$$** |
+| **TỔNG HÓA ĐƠN / THÁNG** | **$$\approx \$121{,}51$$ (~3.000.000 VNĐ/tháng!)** | **$$\$0{,}00\text{–}\$5{,}00$$ (~0–125.000 VNĐ/tháng)** |
 
-Con số biết nói: hai kiến trúc phục vụ **cùng một lượng người dùng** nhưng chênh nhau hơn **$24\times$ chi phí**, trong đó riêng một chiếc NAT Gateway chạy không tải đã ngốn gần **$33/tháng**—đắt hơn cả máy chủ chạy ứng dụng!
+Con số biết nói: hai kiến trúc phục vụ **cùng một lượng người dùng** nhưng chênh nhau hơn **$$24\times$$ chi phí**, trong đó riêng một chiếc NAT Gateway chạy không tải đã ngốn gần **$33/tháng**—đắt hơn cả máy chủ chạy ứng dụng!
 
 ## Thách thức
 

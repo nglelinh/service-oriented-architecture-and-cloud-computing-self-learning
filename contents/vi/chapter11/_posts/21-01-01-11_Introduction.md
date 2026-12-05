@@ -35,8 +35,8 @@ Hãy so sánh kết quả cuối cùng trong bảng `fact_orders` giữa hai cá
 
 | Thiết kế đường ống | Lần chạy 1 (ngắt ở dòng 320) | Lần chạy 2 (retry thành công đủ 500 dòng) | Tổng dòng & Doanh thu trong bảng | Độ chính xác |
 | :--- | :---: | :---: | :---: | :---: |
-| **Cách ngây thơ (`INSERT APPEND`)** | Đã ghi 320 đơn (`160 triệu`) | Ghi nối thêm 500 đơn (`250 triệu`) | **`820` đơn — `410.000.000 VNĐ`** | **Sai lệch $+64\%$!** (320 đơn bị tính đúp) |
-| **Cách lũy đẳng (`DELETE` phân vùng ngày + `INSERT`, hoặc `MERGE` theo `order_id`)** | Đã ghi 320 đơn (hoặc rollback chưa commit) | Ghi đè/cập nhật khớp đúng khóa `order_id` từ `1..500` | **`500` đơn — `250.000.000 VNĐ`** | **Chính xác $100\%$** dù retry 1 hay 10 lần |
+| **Cách ngây thơ (`INSERT APPEND`)** | Đã ghi 320 đơn (`160 triệu`) | Ghi nối thêm 500 đơn (`250 triệu`) | **`820` đơn — `410.000.000 VNĐ`** | **Sai lệch $$+64\%$$!** (320 đơn bị tính đúp) |
+| **Cách lũy đẳng (`DELETE` phân vùng ngày + `INSERT`, hoặc `MERGE` theo `order_id`)** | Đã ghi 320 đơn (hoặc rollback chưa commit) | Ghi đè/cập nhật khớp đúng khóa `order_id` từ `1..500` | **`500` đơn — `250.000.000 VNĐ`** | **Chính xác $$100\%$$** dù retry 1 hay 10 lần |
 
 Chỉ cần nhìn phép cộng `160 triệu + 250 triệu = 410 triệu`, bạn sẽ hiểu ngay vì sao mọi kỹ sư dữ liệu chuyên nghiệp đều kiểm tra câu hỏi đầu tiên trước khi duyệt code: *"Nếu job này chết giữa chừng và chạy lại lúc 3 giờ sáng, bảng đích có bị nhân đôi dữ liệu không?"*
 

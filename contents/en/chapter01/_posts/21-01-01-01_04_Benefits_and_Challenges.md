@@ -20,14 +20,14 @@ Every cloud vendor pitch decks opens with glowing slides about infinite scale an
 
 ### Worked Example (Step by Step): CapEx vs. OpEx Breakeven and Data-Egress Lock-In Math
 
-**Part A — 3-Year CapEx vs. OpEx breakeven:** Suppose an on-premises server cluster costs **$$\$60{,}000$$** upfront plus **$$\$500/	ext{month}$$** for power and cooling, while an equivalent cloud setup costs **$$\$2{,}200/	ext{month}$$**:
-- Monthly OpEx difference: $$\$2{,}200 - \$500 = \$1{,}700/	ext{month}$$.
-- Breakeven month: $$\frac{60{,}000}{1{,}700} pprox \mathbf{35.3	ext{ months}}$$ (almost 3 full years!). If your startup pivots or shuts down in Month 14, cloud saved you $$\$60{,}000 + 14(500) - 14(2{,}200) = \mathbf{\$36{,}200}$$! Conversely, for a flat 24/7 steady workload running 5 years, on-prem or 3-year Reserved Instances beat on-demand cloud decisively.
+**Part A — 3-Year CapEx vs. OpEx breakeven:** Suppose an on-premises server cluster costs **$$\$60{,}000$$** upfront plus **$$\$500/\text{month}$$** for power and cooling, while an equivalent cloud setup costs **$$\$2{,}200/\text{month}$$**:
+- Monthly OpEx difference: $$\$2{,}200 - \$500 = \$1{,}700/\text{month}$$.
+- Breakeven month: $$\frac{60{,}000}{1{,}700} \approx \mathbf{35.3\text{ months}}$$ (almost 3 full years!). If your startup pivots or shuts down in Month 14, cloud saved you $$\$60{,}000 + 14(500) - 14(2{,}200) = \mathbf{\$36{,}200}$$! Conversely, for a flat 24/7 steady workload running 5 years, on-prem or 3-year Reserved Instances beat on-demand cloud decisively.
 
-**Part B — Egress-fee reality check:** Suppose your analytics lake grows to **100 TB** ($$100{,}000	ext{ GB}$$) and you decide to migrate to another cloud provider charging $$\$0.09/	ext{GB}$$ for internet egress:
+**Part B — Egress-fee reality check:** Suppose your analytics lake grows to **100 TB** ($$100{,}000\text{ GB}$$) and you decide to migrate to another cloud provider charging $$\$0.09/\text{GB}$$ for internet egress:
 
 $$
-100{,}000	ext{ GB} 	imes \$0.09/	ext{GB} = \mathbf{\$9{,}000}
+100{,}000\text{ GB} \times \$0.09/\text{GB} = \mathbf{\$9{,}000}
 $$
 
 just to *copy your own data out once*!
@@ -39,7 +39,7 @@ just to *copy your own data out once*!
 3. **Automate security guardrails (Policy-as-Code):** never rely on manual console clicks for IAM or bucket privacy—enforce least privilege in Terraform/CI pipelines before resources ever deploy.
 4. **Budget for observability and egress from day one:** cross-AZ and internet egress charges routinely surprise teams that only estimated EC2 instance prices.
 
-**Quick check.** In Part A, if the cloud team applies 1-year Savings Plans that cut the monthly cloud bill by 35% (from $$\$2{,}200$$ to $$\$1{,}430$$), where does breakeven move? $$60{,}000 / (1{,}430 - 500) pprox \mathbf{64.5	ext{ months}}$$ (over 5 years—longer than the hardware's lifespan!).
+**Quick check.** In Part A, if the cloud team applies 1-year Savings Plans that cut the monthly cloud bill by 35% (from $$\$2{,}200$$ to $$\$1{,}430$$), where does breakeven move? $$60{,}000 / (1{,}430 - 500) \approx \mathbf{64.5\text{ months}}$$ (over 5 years—longer than the hardware's lifespan!).
 
 ## Benefits of Cloud Computing
 

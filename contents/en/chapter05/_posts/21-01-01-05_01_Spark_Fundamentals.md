@@ -20,14 +20,14 @@ Once data scientists tried training iterative machine learning models like Logis
 
 ### Worked Example (Step by Step): Quantifying Spark's In-Memory Speedup Over MapReduce
 
-Consider **10 iterations** of Logistic Regression over a **100 GB** training dataset (aggregate HDFS disk bandwidth = **500 MB/s** = $$0.5	ext{ GB/s}$$; aggregate cluster RAM bandwidth = **20 GB/s**):
+Consider **10 iterations** of Logistic Regression over a **100 GB** training dataset (aggregate HDFS disk bandwidth = **500 MB/s** = $$0.5\text{ GB/s}$$; aggregate cluster RAM bandwidth = **20 GB/s**):
 
 | Engine | I/O Work Across 10 Iterations | Estimated I/O Time |
 |---|---|---|
-| **Hadoop MapReduce** | Reads 100 GB + writes 100 GB to HDFS *every* iteration ($$10 	imes 200	ext{ GB} = 2{,}000	ext{ GB}$$ disk I/O) | $$\dfrac{2{,}000	ext{ GB}}{0.5	ext{ GB/s}} = \mathbf{4{,}000	ext{ s}}$$ (~66.7 min) |
-| **Apache Spark (`.cache()`)** | 1 initial HDFS read ($$100	ext{ GB}$$) + 10 in-memory scans ($$1{,}000	ext{ GB}$$ RAM) | $$\dfrac{100}{0.5} + \dfrac{1{,}000}{20} = 200 + 50 = \mathbf{250	ext{ s}}$$ (~4.2 min) |
+| **Hadoop MapReduce** | Reads 100 GB + writes 100 GB to HDFS *every* iteration ($$10 \times 200\text{ GB} = 2{,}000\text{ GB}$$ disk I/O) | $$\dfrac{2{,}000\text{ GB}}{0.5\text{ GB/s}} = \mathbf{4{,}000\text{ s}}$$ (~66.7 min) |
+| **Apache Spark (`.cache()`)** | 1 initial HDFS read ($$100\text{ GB}$$) + 10 in-memory scans ($$1{,}000\text{ GB}$$ RAM) | $$\dfrac{100}{0.5} + \dfrac{1{,}000}{20} = 200 + 50 = \mathbf{250\text{ s}}$$ (~4.2 min) |
 
-Caching the dataset in distributed RAM delivers a **$$4{,}000 / 250 = \mathbf{16	imes}$$ speedup** on the exact same cluster hardware!
+Caching the dataset in distributed RAM delivers a **$$4{,}000 / 250 = \mathbf{16\times}$$ speedup** on the exact same cluster hardware!
 
 ### Explanation: How Spark's DAG Engine Plans and Recovers Jobs
 

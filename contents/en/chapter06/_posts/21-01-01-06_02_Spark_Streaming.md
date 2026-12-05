@@ -19,14 +19,14 @@ A credit-card fraud detector that runs once a night at 2:00 AM is useless—by s
 
 ### Worked Example (Step by Step): Micro-Batch Stability and Watermark Late-Event Math
 
-**Part A — Micro-batch stability check:** A streaming job ingests **10,000 events/s** with a **5-second** micro-batch interval ($$50{,}000	ext{ events/batch}$$):
+**Part A — Micro-batch stability check:** A streaming job ingests **10,000 events/s** with a **5-second** micro-batch interval ($$50{,}000\text{ events/batch}$$):
 - If executors process 50,000 events in **3.2 seconds** ($$3.2 < 5.0$$), utilization is $$3.2 / 5.0 = \mathbf{64\%}$$ — the stream is stable with 1.8 s headroom!
 - If a slow external lookup pushes processing time to **6.0 seconds** ($$6.0 > 5.0$$), every 5 seconds you fall behind by **1.0 second** (10,000 queued events)—after 1 hour (720 batches), lag explodes to **12 minutes** (7.2 million backlogged events)!
 
 **Part B — Watermark rule (10-minute lateness threshold):** Suppose the maximum event timestamp seen so far is **`12:30`**. The watermark advances to:
 
 $$
-	ext{Watermark} = 12{:}30 - 10	ext{ min} = \mathbf{12{:}20}.
+\text{Watermark} = 12{:}30 - 10\text{ min} = \mathbf{12{:}20}.
 $$
 
 - Late event A arrives stamped **`12:22`** ($$12{:}22 \ge 12{:}20$$) → **accepted** and updates its window!

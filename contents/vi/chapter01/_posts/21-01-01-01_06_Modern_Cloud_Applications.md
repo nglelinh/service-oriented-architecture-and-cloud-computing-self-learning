@@ -128,7 +128,7 @@ So sánh hiệu quả FinOps của một dịch vụ thanh toán giữa Quý 1 v
 ### Ví dụ làm từng bước 2: Tính nhanh bộ nhớ VRAM cần thiết để phục vụ mô hình LLM 7B
 
 Giả sử bạn triển khai một mô hình LLM **7 tỷ tham số (7B)** lên GPU trên đám mây:
-- **Ở độ chính xác FP16 (2 byte/tham số):** Chỉ riêng trọng số mô hình đã chiếm $$7 	imes 10^9 	imes 2	ext{ byte} pprox \mathbf{14	ext{ GB VRAM}}$$. Cộng thêm **KV-cache** cho các phiên chat đồng thời (~6–10 GB), bạn cần tối thiểu 1 thẻ GPU **24 GB VRAM** (như NVIDIA L4 hoặc A10G).
+- **Ở độ chính xác FP16 (2 byte/tham số):** Chỉ riêng trọng số mô hình đã chiếm $$7 \times 10^9 \times 2\text{ byte} \approx \mathbf{14\text{ GB VRAM}}$$. Cộng thêm **KV-cache** cho các phiên chat đồng thời (~6–10 GB), bạn cần tối thiểu 1 thẻ GPU **24 GB VRAM** (như NVIDIA L4 hoặc A10G).
 - **Lượng tử hóa xuống INT4 (0.5 byte/tham số):** Trọng số tụt xuống còn **~3.5–4.5 GB VRAM**, chạy gọn trên GPU rẻ hơn hoặc tăng gấp 3 số người dùng đồng thời trên cùng một thẻ GPU!
 
 ### Giải thích: 4 bước tư duy kiến trúc đám mây thời đại AI & FinOps

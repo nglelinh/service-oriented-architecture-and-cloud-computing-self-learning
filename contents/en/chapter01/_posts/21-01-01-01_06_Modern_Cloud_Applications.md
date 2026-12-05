@@ -28,16 +28,16 @@ Between 2022 and 2026, the center of gravity in cloud engineering shifted dramat
 
 ### Worked Example (Step by Step): FinOps Unit-Cost Math for GPU AI Serving
 
-Suppose an AI team rents one cloud GPU node at **$$\$3.50/	ext{hour}$$** to serve an inference endpoint:
-- **Unbatched baseline:** the node processes 1 request at a time at **120 requests/min** ($$7{,}200	ext{ req/hr}$$):
+Suppose an AI team rents one cloud GPU node at **$$\$3.50/\text{hour}$$** to serve an inference endpoint:
+- **Unbatched baseline:** the node processes 1 request at a time at **120 requests/min** ($$7{,}200\text{ req/hr}$$):
   $$
-  	ext{Cost per 1,000 requests} = rac{\$3.50}{7.2} pprox \mathbf{\$0.486}.
+  \text{Cost per 1,000 requests} = \frac{\$3.50}{7.2} \approx \mathbf{\$0.486}.
   $$
-- **With dynamic batching (batch size 8, adding only 25 ms latency):** GPU throughput jumps to **300 requests/min** ($$18{,}000	ext{ req/hr}$$):
+- **With dynamic batching (batch size 8, adding only 25 ms latency):** GPU throughput jumps to **300 requests/min** ($$18{,}000\text{ req/hr}$$):
   $$
-  	ext{Cost per 1,000 requests} = rac{\$3.50}{18.0} pprox \mathbf{\$0.194} \quad (	ext{a }\mathbf{60\%}	ext{ unit-cost reduction!}).
+  \text{Cost per 1,000 requests} = \frac{\$3.50}{18.0} \approx \mathbf{\$0.194} \quad (\text{a }\mathbf{60\%}\text{ unit-cost reduction!}).
   $$
-- At **10 million requests/month**, that single FinOps engineering optimization cuts the monthly GPU bill from **$$\$4{,}860$$** down to **$$\$1{,}940$$**—saving **$$\$35{,}040/	ext{year}$$** on the exact same model!
+- At **10 million requests/month**, that single FinOps engineering optimization cuts the monthly GPU bill from **$$\$4{,}860$$** down to **$$\$1{,}940$$**—saving **$$\$35{,}040/\text{year}$$** on the exact same model!
 
 ### Explanation: Connecting 2022–2026 Production Cloud Patterns Back to NIST
 
@@ -46,7 +46,7 @@ Suppose an AI team rents one cloud GPU node at **$$\$3.50/	ext{hour}$$** to serv
 3. **Design for sovereign compliance via region & key isolation:** customer-managed encryption keys (CMEK) and regional data residency keep sensitive workloads legal without rebuilding the entire app.
 4. **Fight accidental complexity in multi-cloud:** standardize on portable data formats and observability (OpenTelemetry) rather than trying to abstract away every provider feature into a lowest-common-denominator wrapper.
 
-**Quick check.** If traffic drops to 500,000 requests/month (only ~12 req/min average), should the team still rent a 24/7 $$\$3.50/	ext{hr}$$ dedicated GPU ($$\$2{,}520/	ext{mo}$$)? No! At 500,000 requests/month, a serverless/API model priced at $$\$0.50$$ per 1,000 requests costs just **$$\$250/	ext{mo}$$**—10× cheaper than an idle dedicated GPU!
+**Quick check.** If traffic drops to 500,000 requests/month (only ~12 req/min average), should the team still rent a 24/7 $$\$3.50/\text{hr}$$ dedicated GPU ($$\$2{,}520/\text{mo}$$)? No! At 500,000 requests/month, a serverless/API model priced at $$\$0.50$$ per 1,000 requests costs just **$$\$250/\text{mo}$$**—10× cheaper than an idle dedicated GPU!
 
 ## 1. Multi-cloud is the steady state, not a slogan
 

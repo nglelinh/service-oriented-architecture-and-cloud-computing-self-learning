@@ -94,7 +94,7 @@ Trước khi bật Service Mesh cho cụm Kubernetes, một kỹ sư hạ tầng
   Mỗi `ztunnel` (viết bằng Rust) tiêu tốn khoảng `25 MB` RAM/Node; mỗi Waypoint proxy L7 (chạy 2 bản sao để sẵn sàng cao = 8 Pod) tiêu tốn `70 MB` RAM:
   $$\text{RAM}_{\text{Ambient}} = (10 \times 25) + (8 \times 70) = 250 + 560 = \mathbf{810\text{ MB}} \approx \mathbf{0{,}79\text{ GB RAM}}.$$
 
-Chênh lệch dễ thấy: Ambient Mesh cắt giảm hơn **$16\times$** lượng RAM dành cho lớp proxy (tiết kiệm gần **12 GB RAM**, tương đương 1–2 máy ảo đám mây mỗi tháng) mà vẫn phủ mTLS cho 100% Pod!
+Chênh lệch dễ thấy: Ambient Mesh cắt giảm hơn **$$16\times$$** lượng RAM dành cho lớp proxy (tiết kiệm gần **12 GB RAM**, tương đương 1–2 máy ảo đám mây mỗi tháng) mà vẫn phủ mTLS cho 100% Pod!
 
 #### Bước 2: Trace 1 request Canary 90/10 qua `HTTPRoute` của Gateway API
 
@@ -102,9 +102,9 @@ Giả sử đội sản phẩm cấu hình `HTTPRoute` chia tải `weight: 90` c
 
 | Thành phần trên đường đi của Request | Số hop proxy (Sidecar) | Độ trễ proxy cộng thêm (ước lượng p99) | Trải nghiệm người dùng |
 | :--- | :---: | :---: | :--- |
-| Gateway (`HTTPRoute` kiểm tra header/trọng số `90/10`) | 1 hop | $+1{,}5\text{ ms}$ | 90% request vào `v1`, 10% vào `v2` |
-| `Service A` gửi ra (egress proxy) → `Service B` nhận vào (ingress proxy) | 2 hop | $+2 \times 1{,}2\text{ ms} = +2{,}4\text{ ms}$ | Tự động mã hóa mTLS & ghi span trace |
-| **Tổng phụ phí độ trễ trên 1 chuỗi 2 dịch vụ** | **3 hop** | **$+3{,}9\text{ ms}$** | Chấp nhận được với web API (`100 ms`), nhưng cần cân nhắc nếu chuỗi gọi sâu 10 tầng (`+25 ms`) |
+| Gateway (`HTTPRoute` kiểm tra header/trọng số `90/10`) | 1 hop | $$+1{,}5\text{ ms}$$ | 90% request vào `v1`, 10% vào `v2` |
+| `Service A` gửi ra (egress proxy) → `Service B` nhận vào (ingress proxy) | 2 hop | $$+2 \times 1{,}2\text{ ms} = +2{,}4\text{ ms}$$ | Tự động mã hóa mTLS & ghi span trace |
+| **Tổng phụ phí độ trễ trên 1 chuỗi 2 dịch vụ** | **3 hop** | **$$+3{,}9\text{ ms}$$** | Chấp nhận được với web API (`100 ms`), nhưng cần cân nhắc nếu chuỗi gọi sâu 10 tầng (`+25 ms`) |
 
 Nhờ tính tay hai bảng trên, bạn thấy ngay nguyên tắc vàng: **chỉ bật tầng L7 ở nơi thực sự cần**, và với hệ thống dưới 5 dịch vụ nội bộ đơn giản, một `Gateway` ở biên thường đã đủ sạch và rẻ hơn rất nhiều so với toàn bộ Service Mesh.
 

@@ -22,10 +22,10 @@ Before virtualization went mainstream in the early 2000s, enterprise data center
 
 Suppose a company operates **10 legacy physical servers**, each with **16 GB RAM** and **8 vCPUs**, running at an average **12% utilization** (consuming 2 GB app RAM + 1 GB OS RAM = **3 GB** per server, and **250 W** of electricity each):
 - **Before virtualization (10 physical servers):**
-  - Total power draw: $$10 	imes 250	ext{ W} = \mathbf{2{,}500	ext{ W}}$$.
-  - Used RAM: $$30	ext{ GB}$$ out of $$160	ext{ GB}$$ (**81.25% idle waste!**).
+  - Total power draw: $$10 \times 250\text{ W} = \mathbf{2{,}500\text{ W}}$$.
+  - Used RAM: $$30\text{ GB}$$ out of $$160\text{ GB}$$ (**81.25% idle waste!**).
 - **After consolidating onto 1 physical Type-1 hypervisor host (128 GB RAM, 32 cores, 400 W):**
-  - All 10 VMs consume $$10 	imes 3	ext{ GB} = \mathbf{30	ext{ GB RAM}}$$ (leaving 98 GB headroom for traffic spikes and hypervisor overhead!).
+  - All 10 VMs consume $$10 \times 3\text{ GB} = \mathbf{30\text{ GB RAM}}$$ (leaving 98 GB headroom for traffic spikes and hypervisor overhead!).
   - Hardware count drops **10×** (10 servers → 1 server), and power drops from **2,500 W → 400 W** (**84% energy reduction**)—while every application still believes it owns its own dedicated OS and kernel!
 
 ### Explanation: Why VMs Remain the Bedrock of Multi-Tenant Cloud Security

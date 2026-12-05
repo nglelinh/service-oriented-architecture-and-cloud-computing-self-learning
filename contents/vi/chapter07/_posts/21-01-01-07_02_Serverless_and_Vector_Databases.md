@@ -25,8 +25,7 @@ Bài học này khám phá ba làn sóng cơ sở dữ liệu đám mây giai đ
 ## Kiến thức cần nhớ: Ba cuộc cách mạng Cơ sở dữ liệu Đám mây hiện đại
 
 1. **CSDL Serverless (Tách Compute–Storage & Scale-to-Zero):** Các hệ thống như Neon, Aurora Serverless v2 lưu trang dữ liệu trên tầng object/page storage dùng chung, cho phép bật/tắt hoặc co giãn nút tính toán trong vài trăm mili-giây — thậm chí **tạo nhánh CSDL (database branching)** tức thì giống Git cho môi trường kiểm thử!
-2. **SQL Phân tán (Distributed SQL — CockroachDB, Spanner, TiDB):** Kết hợp khả năng chia mảnh ngang (sharding) của NoSQL với tính toàn vẹn giao dịch ACID của SQL thông qua giao thức đồng thuận **Raft/Paxos** (cần đa số $$\lfloor N/2
-floor + 1$$ nút xác nhận).
+2. **SQL Phân tán (Distributed SQL — CockroachDB, Spanner, TiDB):** Kết hợp khả năng chia mảnh ngang (sharding) của NoSQL với tính toàn vẹn giao dịch ACID của SQL thông qua giao thức đồng thuận **Raft/Paxos** (cần đa số $$\lfloor N/2\rfloor + 1$$ nút xác nhận).
 3. **Cơ sở dữ liệu Vector & Tìm kiếm gần đúng (ANN / HNSW):** Biểu diễn văn bản/hình ảnh thành vector $$d$$ chiều (ví dụ $$d = 1536$$) và tìm top-$$k$$ tài liệu gần nhất theo **Cosine Similarity** hoặc khoảng cách Euclid. Thay vì quét vét cạn $$O(N\cdot d)$$, chỉ mục **HNSW** (Hierarchical Navigable Small World) nhảy qua đồ thị phân tầng với tốc độ $$O(\log N)$$!
 
 ---
@@ -141,8 +140,8 @@ Chính vì vậy, đừng chọn SQL phân tán đa vùng theo phong trào: hãy
 
 **Phần A — Bài toán chi phí CSDL Serverless vs. Máy chủ cố định (24/7):**
 Một môi trường phát triển/staging chỉ thực sự có truy vấn **3 giờ mỗi ngày** (90 giờ/tháng) với tải trung bình 2 vCPU:
-- **RDS cố định 24/7 (720 giờ/tháng):** Trả tiền cho đủ $$720 	imes 2 = 1{,}440	ext{ vCPU-giờ/tháng}$$.
-- **CSDL Serverless (scale-to-zero khi nhàn rỗi):** Chỉ trả tiền cho $$90 	imes 2 = \mathbf{180	ext{ vCPU-giờ/tháng}}$$ (cộng phí lưu trữ trang dữ liệu rất nhỏ) — tiết kiệm **87,5%** chi phí tính toán!
+- **RDS cố định 24/7 (720 giờ/tháng):** Trả tiền cho đủ $$720 \times 2 = 1{,}440\text{ vCPU-giờ/tháng}$$.
+- **CSDL Serverless (scale-to-zero khi nhàn rỗi):** Chỉ trả tiền cho $$90 \times 2 = \mathbf{180\text{ vCPU-giờ/tháng}}$$ (cộng phí lưu trữ trang dữ liệu rất nhỏ) — tiết kiệm **87,5%** chi phí tính toán!
 
 **Phần B — Tính tay độ tương đồng Cosine trong tìm kiếm Vector (RAG):**
 Giả sử câu hỏi của người dùng có vector chuẩn hóa $$\mathbf{q} = [0{,}6,\; 0{,}8,\; 0{,}0]$$ ($$\|\mathbf{q}\| = \sqrt{0{,}36 + 0{,}64} = 1$$), so với hai đoạn tài liệu đã chuẩn hóa:

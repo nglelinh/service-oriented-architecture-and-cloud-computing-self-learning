@@ -32,17 +32,17 @@ At 3:00 AM an alert fires: checkout error rates just spiked to 4%, yet every sin
 
 | Span | Parent Span | Start → End (ms) | Duration | Share of Total |
 |---|---|---|---|---|
-| `api-gateway` (root) | — | `0 → 310` | $$310	ext{ ms}$$ ($$15	ext{ ms}$$ self) | 4.8% self |
-| `cart-service` | `api-gateway` | `10 → 45` | $$35	ext{ ms}$$ | 11.3% (parallel) |
-| `redis-cache` | `api-gateway` | `10 → 30` | $$20	ext{ ms}$$ | 6.5% (parallel) |
-| `payments-grpc` | `api-gateway` | `45 → 285` | **$$240	ext{ ms}$$** | **77.4%** (bottleneck!) |
+| `api-gateway` (root) | — | `0 → 310` | $$310\text{ ms}$$ ($$15\text{ ms}$$ self) | 4.8% self |
+| `cart-service` | `api-gateway` | `10 → 45` | $$35\text{ ms}$$ | 11.3% (parallel) |
+| `redis-cache` | `api-gateway` | `10 → 30` | $$20\text{ ms}$$ | 6.5% (parallel) |
+| `payments-grpc` | `api-gateway` | `45 → 285` | **$$240\text{ ms}$$** | **77.4%** (bottleneck!) |
 
 Looking at the waterfall makes the diagnosis instant: optimizing `redis-cache` from 20 ms to 2 ms saves **0 ms** on total latency (it isn't on the critical path!), whereas fixing `payments-grpc` directly attacks 77.4% of end-to-end latency!
 
-**Part B — 30-day SLO Error Budget math:** A 30-day month has $$30 	imes 24 	imes 60 = 43{,}200	ext{ minutes}$$. Under a **99.9% availability SLO**, your allowed downtime (error budget) is:
+**Part B — 30-day SLO Error Budget math:** A 30-day month has $$30 \times 24 \times 60 = 43{,}200\text{ minutes}$$. Under a **99.9% availability SLO**, your allowed downtime (error budget) is:
 
 $$
-(1 - 0.999) 	imes 43{,}200 = \mathbf{43.2	ext{ minutes/month}}.
+(1 - 0.999) \times 43{,}200 = \mathbf{43.2\text{ minutes/month}}.
 $$
 
 If a bad deploy causes a 30-minute outage on Day 5, you have burned $$30 / 43.2 = \mathbf{69.4\%}$$ of the entire month's budget—triggering an automatic freeze on risky feature launches in favor of reliability work!
@@ -50,11 +50,11 @@ If a bad deploy causes a 30-minute outage on Day 5, you have burned $$30 / 43.2 
 ### Explanation: Turning Telemetry into Faster Incident Resolution
 
 1. **Propagate `traceparent` across every hop (including queues):** if even one microservice or Kafka consumer forgets to forward the W3C trace header, your trace breaks into disconnected fragments right where you need it most.
-2. **Track tail latency (p95 / p99), never just averages:** an average latency of 40 ms can hide a p99 of 2,500 ms—and in a fan-out service calling 20 backends, **18% of users** will hit a p99 tail delay ($$1 - 0.99^{20} pprox 18.2\%$$)!
+2. **Track tail latency (p95 / p99), never just averages:** an average latency of 40 ms can hide a p99 of 2,500 ms—and in a fan-out service calling 20 backends, **18% of users** will hit a p99 tail delay ($$1 - 0.99^{20} \approx 18.2\%$$)!
 3. **Practice controlled failure (Chaos Engineering):** injecting a 200 ms delay into `payments-grpc` in staging verifies that timeouts and circuit breakers actually work before an unplanned outage tests them in production.
 4. **Use error budgets to align devs and SREs:** when budget remains, ship fast; when budget nears zero, pause features and harden reliability.
 
-**Quick check.** In Part A, if `payments-grpc` latency is cut in half (from 240 ms to 120 ms), what is the new total checkout latency? $$310 - 120 = \mathbf{190	ext{ ms}}$$—a 38.7% end-to-end speedup from fixing a single critical-path span!
+**Quick check.** In Part A, if `payments-grpc` latency is cut in half (from 240 ms to 120 ms), what is the new total checkout latency? $$310 - 120 = \mathbf{190\text{ ms}}$$—a 38.7% end-to-end speedup from fixing a single critical-path span!
 
 ## 1. From “is the host up?” to “is the user journey intact?”
 

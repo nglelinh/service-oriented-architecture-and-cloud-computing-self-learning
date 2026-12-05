@@ -31,15 +31,15 @@ Between 2022 and 2026, two forces reshaped the database landscape so sharply tha
 **Part A — Exact cosine similarity by hand:** Compare a user query embedding $$q = (1, 0)$$ against two unit-normalized document embeddings $$d_1 = (0.8, 0.6)$$ and $$d_2 = (-0.6, 0.8)$$:
 
 $$
-\cos(q, d_1) = rac{1(0.8) + 0(0.6)}{1 \cdot 1} = \mathbf{+0.80} 	ext{ (strong match!)}, \qquad \cos(q, d_2) = rac{1(-0.6) + 0(0.8)}{1 \cdot 1} = \mathbf{-0.60} 	ext{ (opposite meaning)}.
+\cos(q, d_1) = \frac{1(0.8) + 0(0.6)}{1 \cdot 1} = \mathbf{+0.80} \text{ (strong match!)}, \qquad \cos(q, d_2) = \frac{1(-0.6) + 0(0.8)}{1 \cdot 1} = \mathbf{-0.60} \text{ (opposite meaning)}.
 $$
 
 **Part B — Why brute-force search breaks at 10 million embeddings:** Suppose a RAG system indexes **$$N = 10{,}000{,}000$$** chunks using **1,536-dimensional** `float32` (4 bytes/float) vectors:
 - Raw vector RAM footprint:
   $$
-  10^7 	imes 1{,}536 	imes 4	ext{ bytes} pprox 6.144 	imes 10^{10}	ext{ bytes} pprox \mathbf{61.4	ext{ GB RAM}}!
+  10^7 \times 1{,}536 \times 4\text{ bytes} \approx 6.144 \times 10^{10}\text{ bytes} \approx \mathbf{61.4\text{ GB RAM}}!
   $$
-- **Brute-force scan** computes $$10^7 	imes 1{,}536 pprox 1.54 	imes 10^{10}$$ multiply-adds per query (hundreds of milliseconds on CPU).
+- **Brute-force scan** computes $$10^7 \times 1{,}536 \approx 1.54 \times 10^{10}$$ multiply-adds per query (hundreds of milliseconds on CPU).
 - **HNSW graph index** navigates layered skip-list-like neighborhoods in $$O(\log N)$$ hops—visiting only **~200–500 candidate vectors** and answering in **< 5 ms**!
 
 ### Explanation: Placing 2022–2026 Databases Inside Your Architecture
@@ -49,7 +49,7 @@ $$
 3. **Quantize vectors when RAM dominates cost:** compressing `float32` (4 bytes) to `int8` (1 byte) or binary quantization cuts that 61.4 GB RAM bill by **4× to 32×** with minimal RAG recall loss!
 4. **Always pair vector search with metadata filters (Hybrid Search):** combining BM25 keyword search + HNSW vector search + `tenant_id = 42` ACL filtering prevents both hallucinated matches and cross-tenant data leaks.
 
-**Quick check.** If we apply `int8` scalar quantization (1 byte per dimension instead of 4) to our 10 million 1,536-dim vectors, how much RAM does the raw vector table require? $$61.4	ext{ GB} / 4 = \mathbf{15.36	ext{ GB}}$$—easily fitting on a single modest cloud node!
+**Quick check.** If we apply `int8` scalar quantization (1 byte per dimension instead of 4) to our 10 million 1,536-dim vectors, how much RAM does the raw vector table require? $$61.4\text{ GB} / 4 = \mathbf{15.36\text{ GB}}$$—easily fitting on a single modest cloud node!
 
 ## 1. Serverless is elasticity applied to the database
 
