@@ -53,3 +53,5 @@ search-index-vi.json
 # Python bytecode
 __pycache__/
 *.pyc
+.dev.vars
+.wrangler/
