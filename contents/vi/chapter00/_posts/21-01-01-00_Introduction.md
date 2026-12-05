@@ -37,7 +37,7 @@ Lộ trình tiếng Việt của môn học **Kiến trúc hướng dịch vụ 
 Hiện nay, **Chương 01 — Nền tảng điện toán đám mây** đã hoàn thiện bản tiếng Việt (gồm sáu bài lý thuyết và các bài ứng dụng tùy chọn giai đoạn 2022–2026). Các chương từ 02 đến 14 **chưa có bản dịch đầy đủ cho phần lý thuyết**; mỗi chương hiện có **một bài ứng dụng tùy chọn** bằng tiếng Việt (về Kubernetes/service mesh, serverless, gRPC, kiến trúc hướng sự kiện, khả năng quan sát, đa đám mây, phục vụ AI...) kèm liên kết dẫn về bản tiếng Anh.
 
 - [Mở Chương 01 — Nền tảng điện toán đám mây]({{ site.baseurl }}/contents/vi/chapter01/)
-- Bộ tài liệu tiếng Anh đầy đủ 14 chương vẫn là lộ trình lý thuyết chính. Ở các bài tùy chọn, bạn có thể dùng nút **Chuyển sang tiếng Anh** để đối chiếu trực tiếp cặp bài EN/VI (khớp nhau theo `chapter` và `order`).
+- Bộ tài liệu tiếng Anh đầy đủ 14 chương vẫn là lộ trình lý thuyết chính. Ở các bài tùy chọn, bạn có thể bấm lá cờ **EN** ở góc trên bên phải để đối chiếu trực tiếp cặp bài EN/VI (khớp nhau theo `chapter` và `order`).
 
 ---
 
