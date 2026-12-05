@@ -97,7 +97,7 @@ Giả sử công ty bạn lưu **5 TB** (`5.120 GB`) kho ảnh y tế trên **AW
 | Phương án kiến trúc | Lưu lượng Egress qua Internet / tháng | Đơn giá Egress ước lượng | Chi phí Egress / tháng | Thời gian tải (đường truyền `1 Gbps` $$\approx 125\text{ MB/s}$$) |
 | :--- | :---: | :---: | :---: | :---: |
 | **A. Kéo 5 TB từ AWS sang GCP mỗi tuần** | $$4 \times 5.120 = \mathbf{20.480\text{ GB}}$$ | `$0,09 / GB` | $$20.480 \times 0{,}09 = \mathbf{\$1.843{,}20}$$ | $$\frac{5.120\text{ GB}}{0{,}125\text{ GB/s}} \approx \mathbf{11{,}4\text{ giờ/lần}}$$ |
-| **B. Đặt Compute cùng Region AWS (hoặc đồng bộ tăng dần 1 lần + delta `200 GB`/tuần)** | Chỉ đẩy delta: $$4 \times 200 = \mathbf{800\text{ GB}}$$ (hoặc `$0` nếu cùng Region) | `$0,09 / GB` (hoặc `$0`) | **$\$72{,}00$** (hoặc **$$\$0$$** cùng Region) | **27 phút** (hoặc **vài phút** nội bộ `25 Gbps`) |
+| **B. Đặt Compute cùng Region AWS (hoặc đồng bộ tăng dần 1 lần + delta `200 GB`/tuần)** | Chỉ đẩy delta: $$4 \times 200 = \mathbf{800\text{ GB}}$$ (hoặc `$0` nếu cùng Region) | `$0,09 / GB` (hoặc `$0`) | **$$\$72{,}00$$** (hoặc **$$\$0$$** cùng Region) | **27 phút** (hoặc **vài phút** nội bộ `25 Gbps`) |
 
 <div class="textbook-statement" markdown="1">
 **Bài học rút ra từ con số `$1.843` vs `$0`**: Multi-cloud thực tế hiếm khi chạy *một ứng dụng* chia đôi lưu trữ và tính toán qua hai đám mây. Thay vào đó, doanh nghiệp áp dụng **Best-of-Breed theo miền độc lập** (ví dụ: ứng dụng chính chạy gọn trên AWS, còn kho phân tích + Vertex AI đồng bộ dữ liệu tăng dần một chiều sang GCP) để tránh trả thuế trọng lực dữ liệu lặp lại mỗi tuần.
