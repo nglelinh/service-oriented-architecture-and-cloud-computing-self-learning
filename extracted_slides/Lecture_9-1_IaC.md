@@ -125,7 +125,7 @@ Internal state and configuration can be easily version-controlled
 ### Terraform Resource Graph
 
 
-https://github.com/hashicorp/terraform/issues/1997
+
 
 
 ## Slide 11

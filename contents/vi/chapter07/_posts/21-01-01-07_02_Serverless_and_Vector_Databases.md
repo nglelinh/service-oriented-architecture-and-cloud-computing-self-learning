@@ -174,7 +174,6 @@ Giả sử câu hỏi của người dùng có vector chuẩn hóa $$\mathbf{q} 
 ## Tài liệu tham khảo
 
 1. Hướng dẫn Amazon Aurora Serverless v2 (co giãn theo ACU).
-2. Dự án `pgvector`: [github.com/pgvector/pgvector](https://github.com/pgvector/pgvector).
 3. Google, *Spanner* (OSDI 2012).
 4. Tài liệu MongoDB Atlas Vector Search; Pinecone / Weaviate (so sánh ANN kết hợp lọc metadata).
 5. NIST SP 800-145 — đặc trưng đàn hồi và đo lường áp dụng cho cả tầng *dung lượng cơ sở dữ liệu*.

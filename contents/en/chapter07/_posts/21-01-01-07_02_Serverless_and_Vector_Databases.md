@@ -135,7 +135,6 @@ LIMIT 8;
 ## References
 
 1. Amazon Aurora Serverless v2 user guide (ACU scaling): AWS documentation.
-2. `pgvector` project: [github.com/pgvector/pgvector](https://github.com/pgvector/pgvector).
 3. Google, *Spanner: Google’s Globally-Distributed Database* (OSDI 2012) — still the design ancestor of distributed SQL products.
 4. MongoDB Atlas Vector Search docs; Pinecone / Weaviate product docs (compare ANN + metadata filters).
 5. NIST SP 800-145 — elasticity and measured service still apply to *database* capacity, not only VMs.

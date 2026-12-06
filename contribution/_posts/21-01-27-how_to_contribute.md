@@ -33,14 +33,12 @@ $ git checkout -b bugfix/chapter01-fix-typo
 $ git push origin bugfix/chapter01-fix-typo
 ```
 
-### (6) Open a pull request to `main` on [GitHub](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning/pulls). See the GitHub docs for details:
+### (6) Open a pull request to `main` on GitHub. See the GitHub docs for details:
 
-- [Creating a pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request)
 
 ---
 
 ## 2. Requesting content changes
 
-- You can open an [issue](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning/issues) on the GitHub repository.
 
 ---

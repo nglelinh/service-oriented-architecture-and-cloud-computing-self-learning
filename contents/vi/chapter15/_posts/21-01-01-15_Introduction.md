@@ -36,7 +36,7 @@ Chương 15 là **xưởng thực hành tổng hợp** thiết kế riêng cho s
 
 1. Đọc bốn bài lý thuyết tùy chọn chuyên sâu: mạng đám mây, quan sát hệ thống, CI/CD và FinOps.
 2. Hoàn thành **hai đến ba bài lab dạng checklist** ưu tiên chạy trên máy cục bộ (Docker Compose, khái niệm OpenTofu/Terraform và nguyên tắc dùng free-tier an toàn).
-3. Thực hiện [đồ án nhóm hai người]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %}) (đồng bộ với tệp [`PROJECT.md`](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning/blob/main/PROJECT.md) trong kho mã nguồn).
+3. Thực hiện [đồ án nhóm hai người]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %}) (đồng bộ với tệp `PROJECT.md` trong kho mã nguồn).
 
 Lộ trình này **không** yêu cầu phát sinh chi phí đám mây; toàn bộ nội dung có thể hoàn thành trên một máy tính cá nhân. Nếu có sử dụng đám mây công cộng, bạn bắt buộc phải hoàn thành Lab C và bài FinOps *trước* khi khởi tạo tài nguyên có tính phí đầu tiên.
 
@@ -105,5 +105,5 @@ Nếu hoàn thành tuần tự 4 chặng này, bạn không chỉ qua môn xuấ
 ## Tài liệu tham khảo
 
 1. [infracourse.cloud](https://infracourse.cloud/) — CS 40 Winter 2024, Đại học Stanford.
-2. [Bản đồ chủ đề trong README](https://github.com/nglelinh/service-oriented-architecture-and-cloud-computing-self-learning#inspiration-stanford-cs-40--infracoursecloud).
+2. Bản đồ chủ đề trong README.
 3. Các chương 01, 08–09 và 12–14 theo các liên kết đã dẫn ở trên.

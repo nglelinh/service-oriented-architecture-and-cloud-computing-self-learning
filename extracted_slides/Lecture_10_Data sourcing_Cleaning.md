@@ -49,7 +49,7 @@ There are other papers you can look to for examples of how they manipulated it
 You may want to combine datasets or fill in null values
 
 
-https://github.com/cazala/mnist
+
 
 
 ## Slide 5
