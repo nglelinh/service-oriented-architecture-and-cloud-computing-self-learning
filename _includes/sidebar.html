@@ -50,11 +50,6 @@
               <div class="sidebar-chapter-head">
                 <a class="sidebar-nav-item{% if page.url == node.url %} active{% endif %}" href="{{ node.url | absolute_url }}">
                   {{ node.chapter }}. {{ node.title }}
-                  {% if node.lesson_type == 'required' %}
-                    <span class="lesson-badge required">{% t required %}</span>
-                  {% elsif node.lesson_type == 'optional' %}
-                    <span class="lesson-badge optional">{% t optional %}</span>
-                  {% endif %}
                 </a>
                 {% if lessons.size > 0 %}
                   <label class="chapter-caret" for="nav-{{ chapter_id }}" aria-label="{% t toggle_lessons %}"></label>
@@ -65,11 +60,6 @@
                   {% for lesson in lessons %}
                     <a class="sidebar-nav-item sidebar-lesson{% if page.url == lesson.url %} active{% endif %}" href="{{ lesson.url | absolute_url }}">
                       {{ lesson.title }}
-                      {% if lesson.lesson_type == 'required' %}
-                        <span class="lesson-badge required">{% t required %}</span>
-                      {% elsif lesson.lesson_type == 'optional' %}
-                        <span class="lesson-badge optional">{% t optional %}</span>
-                      {% endif %}
                     </a>
                   {% endfor %}
                 </div>
