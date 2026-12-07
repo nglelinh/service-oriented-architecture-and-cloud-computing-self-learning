@@ -3,7 +3,7 @@
 **Date:** 2026-09-18  
 **Source model:** [Stanford CS 329Z — Engineering AI Agents](https://cs329z.stanford.edu/)  
 **Target course:** `service-oriented-architecture-and-cloud-computing-self-learning`  
-**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/
+**Live site:** https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/
 
 ## 1. Executive read of CS 329Z (what to steal)
 

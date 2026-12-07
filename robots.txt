@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://service-oriented-architecture-and-cloud-computing-iuh.pages.dev/sitemap.xml
+Sitemap: https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/sitemap.xml

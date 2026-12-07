@@ -4,7 +4,7 @@
 
 Jekyll 4.3 multilingual course site for **Service-Oriented Architecture and Cloud Computing**. Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching, URL redirects, and full-text search.
 
-**Live site:** https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/
+**Live site:** https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/
 
 **Instructor:** Nguyen Le Linh (`nglelinh@gmail.com`)
 
@@ -53,7 +53,7 @@ Key settings in `_config.yml`:
 | `title` | Service-Oriented Architecture and Cloud Computing |
 | `url` | https://nglelinh.github.io |
 | `baseurl` | `/service-oriented-architecture-and-cloud-computing-self-learning` |
-| `imgurl` | https://nglelinh.github.io/service-oriented-architecture-and-cloud-computing-self-learning/img |
+| `imgurl` | https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/img |
 | `languages` | `["en", "vi"]` |
 | `default_lang` | `"en"` |
 | `markdown` | `kramdown` |
