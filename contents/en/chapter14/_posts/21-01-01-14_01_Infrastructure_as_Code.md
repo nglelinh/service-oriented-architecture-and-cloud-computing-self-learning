@@ -3,7 +3,6 @@ layout: post
 title: 14-01 Infrastructure as Code with Terraform
 chapter: '14'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

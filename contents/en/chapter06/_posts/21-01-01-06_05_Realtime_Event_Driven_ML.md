@@ -3,7 +3,6 @@ layout: post
 title: 06-05 Real-Time, Event-Driven, and Serving-Adjacent Spark Apps
 chapter: '06'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter06

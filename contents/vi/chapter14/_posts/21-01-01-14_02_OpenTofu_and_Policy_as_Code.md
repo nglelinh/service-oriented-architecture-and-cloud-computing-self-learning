@@ -3,7 +3,6 @@ layout: post
 title: 14-02 OpenTofu, chính sách dưới dạng mã và platform engineering
 chapter: '14'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter14

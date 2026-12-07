@@ -3,7 +3,6 @@ layout: post
 title: 12-02 Multi-Cloud Architectures and Managed AI Services (2022–2026)
 chapter: '12'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter12

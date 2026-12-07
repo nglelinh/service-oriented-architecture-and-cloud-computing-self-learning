@@ -3,7 +3,6 @@ layout: post
 title: Chapter 10 - Big Data Platforms and Processing
 chapter: '10'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter10

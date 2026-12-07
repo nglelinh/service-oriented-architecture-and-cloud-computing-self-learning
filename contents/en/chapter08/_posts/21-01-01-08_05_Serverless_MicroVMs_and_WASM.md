@@ -3,7 +3,6 @@ layout: post
 title: 08-05 Serverless, MicroVMs, and WebAssembly Applications (2022–2026)
 chapter: '08'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter08

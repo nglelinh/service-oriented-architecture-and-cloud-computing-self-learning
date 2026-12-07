@@ -3,7 +3,6 @@ layout: post
 title: 10-02 Open Lakehouse Platforms and Multi-Engine Apps (2022–2026)
 chapter: '10'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter10

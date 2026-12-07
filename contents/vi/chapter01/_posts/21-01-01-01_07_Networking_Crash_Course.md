@@ -3,7 +3,6 @@ layout: post
 title: 01-07 Nhập môn mạng đám mây
 chapter: '01'
 order: 8
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

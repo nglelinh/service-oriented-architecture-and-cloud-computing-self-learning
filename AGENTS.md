@@ -6,7 +6,6 @@ Jekyll 4.3 multilingual course site for **Service-Oriented Architecture and Clou
 
 **Live site:** https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/
 
-**Instructor:** Nguyen Le Linh (`nglelinh@gmail.com`)
 
 ## Commands
 
@@ -102,7 +101,6 @@ layout: post
 title: "Lesson Title"
 chapter: 'XX'           # Two-digit chapter number as string
 order: N                # Integer ordering within chapter (drives prev/next nav)
-owner: Nguyen Le Linh
 lang: en                # 'en' or 'vi'
 categories:
 - chapterXX             # Must match chapter directory name
@@ -124,7 +122,6 @@ layout: page
 lang: en
 title: "Chapter Title"
 chapter: "XX"
-owner: "Nguyen Le Linh"
 ---
 ```
 

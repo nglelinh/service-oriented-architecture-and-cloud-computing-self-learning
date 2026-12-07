@@ -3,7 +3,6 @@ layout: post
 title: 08-01 Virtualization Fundamentals
 chapter: '08'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter08

@@ -3,7 +3,6 @@ layout: post
 title: 01-07 Cloud Networking Crash Course
 chapter: '01'
 order: 8
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

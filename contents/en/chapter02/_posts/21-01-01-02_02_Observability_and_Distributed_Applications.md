@@ -3,7 +3,6 @@ layout: post
 title: 02-02 Observability and Modern Distributed Applications (2022–2026)
 chapter: '02'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter02

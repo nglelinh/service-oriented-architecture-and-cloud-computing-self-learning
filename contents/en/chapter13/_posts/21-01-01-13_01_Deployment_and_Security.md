@@ -3,7 +3,6 @@ layout: post
 title: 13-01 Deployment, Security, and Compliance
 chapter: '13'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

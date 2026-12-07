@@ -3,7 +3,6 @@ layout: post
 title: 00 Lộ trình tiếng Việt
 chapter: '00'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter00

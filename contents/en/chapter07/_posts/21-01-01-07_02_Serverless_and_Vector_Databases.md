@@ -3,7 +3,6 @@ layout: post
 title: 07-02 Serverless, Distributed SQL, and Vector Databases (2022–2026)
 chapter: '07'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter07

@@ -3,7 +3,6 @@ layout: post
 title: "Conventions"
 chapter: home
 order: 2
-owner: "Nguyen Le Linh"
 ---
 
 ## 1. Directory Convention
@@ -37,7 +36,6 @@ layout: post
 title: "Cloud Computing Fundamentals"
 chapter: "01"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
 - chapter01

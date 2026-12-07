@@ -3,7 +3,6 @@ layout: post
 title: 13 Introduction to Deployment and Security
 chapter: '13'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

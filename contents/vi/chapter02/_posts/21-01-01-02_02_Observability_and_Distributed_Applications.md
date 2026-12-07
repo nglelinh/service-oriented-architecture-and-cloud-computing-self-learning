@@ -3,7 +3,6 @@ layout: post
 title: 02-02 Quan sát hệ thống phân tán và ứng dụng hiện đại (2022–2026)
 chapter: '02'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

@@ -4,7 +4,6 @@ Open course materials for **Service-Oriented Architecture and Cloud Computing**.
 
 **Live site:** https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/
 
-**Instructor:** Nguyen Le Linh ([nglelinh@gmail.com](mailto:nglelinh@gmail.com))
 
 ## About the Course
 

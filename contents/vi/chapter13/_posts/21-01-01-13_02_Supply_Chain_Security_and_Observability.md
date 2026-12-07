@@ -3,7 +3,6 @@ layout: post
 title: 13-02 Bảo mật chuỗi cung ứng, SLSA và quan sát production
 chapter: '13'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter13

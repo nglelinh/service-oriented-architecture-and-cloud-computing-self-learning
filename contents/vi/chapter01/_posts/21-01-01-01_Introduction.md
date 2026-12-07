@@ -3,7 +3,6 @@ layout: post
 title: 01 Giới thiệu điện toán đám mây
 chapter: '01'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

@@ -3,7 +3,6 @@ layout: post
 title: 07-02 CSDL serverless, SQL phân tán và cơ sở vector (2022–2026)
 chapter: '07'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter07

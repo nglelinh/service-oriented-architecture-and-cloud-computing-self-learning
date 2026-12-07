@@ -3,7 +3,6 @@ layout: post
 title: 04-02 Xử lý lô hiện đại sau MapReduce cổ điển (2022–2026)
 chapter: '04'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

@@ -3,7 +3,6 @@ layout: post
 title: 04-02 Modern Batch Processing beyond Classic MapReduce (2022–2026)
 chapter: '04'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter04

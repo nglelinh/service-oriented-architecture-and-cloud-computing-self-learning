@@ -3,7 +3,6 @@ layout: post
 title: 13-04 CI/CD cho ứng dụng đám mây
 chapter: '13'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter13

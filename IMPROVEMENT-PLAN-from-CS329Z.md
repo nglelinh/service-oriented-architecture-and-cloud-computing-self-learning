@@ -231,4 +231,4 @@ Project theme analog to “Making life at Stanford better”:
 
 ---
 
-*Plan authored for Nguyen Le Linh by Learning assistant, based on CS 329Z public syllabus (Autumn 2026–27 materials as published on cs329z.stanford.edu) and local course repo inventory on 2026-09-18.*
+*Plan based on CS 329Z public syllabus (Autumn 2026–27 materials as published on cs329z.stanford.edu) and local course repo inventory on 2026-09-18.*

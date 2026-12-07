@@ -3,7 +3,6 @@ layout: post
 title: 07 Introduction to NoSQL and Distributed Databases
 chapter: '07'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter07

@@ -3,7 +3,6 @@ layout: post
 title: 03 Giới thiệu — bài ứng dụng tùy chọn
 chapter: '03'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

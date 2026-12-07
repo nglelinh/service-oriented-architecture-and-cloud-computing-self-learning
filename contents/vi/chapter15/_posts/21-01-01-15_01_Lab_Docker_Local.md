@@ -3,7 +3,6 @@ layout: post
 title: 15-01 Lab A — Ứng dụng đa tầng local với Docker Compose
 chapter: '15'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter15

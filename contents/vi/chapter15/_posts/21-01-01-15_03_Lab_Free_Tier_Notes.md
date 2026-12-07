@@ -3,7 +3,6 @@ layout: post
 title: 15-03 Lab C — Ghi chú free-tier và vệ sinh đám mây
 chapter: '15'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter15

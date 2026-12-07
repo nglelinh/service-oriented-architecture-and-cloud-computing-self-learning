@@ -3,7 +3,6 @@ layout: post
 title: 01-03 Các mô hình triển khai đám mây
 chapter: '01'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

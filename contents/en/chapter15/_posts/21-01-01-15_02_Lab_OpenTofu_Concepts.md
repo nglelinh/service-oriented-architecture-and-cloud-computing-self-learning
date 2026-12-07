@@ -3,7 +3,6 @@ layout: post
 title: 15-02 Lab B — OpenTofu / Terraform concepts without a surprise bill
 chapter: '15'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter15

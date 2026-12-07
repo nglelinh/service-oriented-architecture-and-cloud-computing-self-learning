@@ -3,7 +3,6 @@ layout: post
 title: 05-01 Apache Spark Fundamentals
 chapter: '05'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter05

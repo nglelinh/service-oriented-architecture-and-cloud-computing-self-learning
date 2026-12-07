@@ -3,7 +3,6 @@ layout: post
 title: 01-04 Benefits and Challenges of Cloud Computing
 chapter: '01'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

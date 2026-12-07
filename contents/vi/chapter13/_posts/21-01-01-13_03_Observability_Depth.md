@@ -3,7 +3,6 @@ layout: post
 title: 13-03 Quan sát sâu — log, metric, trace, OpenTelemetry
 chapter: '13'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter13

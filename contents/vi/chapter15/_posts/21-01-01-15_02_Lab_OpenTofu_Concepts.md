@@ -3,7 +3,6 @@ layout: post
 title: 15-02 Lab B — Khái niệm OpenTofu / Terraform, tránh hóa đơn bất ngờ
 chapter: '15'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter15

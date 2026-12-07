@@ -3,7 +3,6 @@ layout: post
 title: 11-02 Hợp đồng dữ liệu, cổng chất lượng và pipeline AI
 chapter: '11'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter11

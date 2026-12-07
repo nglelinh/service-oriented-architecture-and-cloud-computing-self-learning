@@ -3,7 +3,6 @@ layout: post
 title: 15 Lộ trình triển khai — từ mạng tới đồ án
 chapter: '15'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter15

@@ -3,7 +3,6 @@ layout: post
 title: 13-02 Supply-Chain Security, SLSA, and Production Observability
 chapter: '13'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

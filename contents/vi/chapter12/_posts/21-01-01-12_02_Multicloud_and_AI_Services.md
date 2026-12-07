@@ -3,7 +3,6 @@ layout: post
 title: 12-02 Kiến trúc đa đám mây và dịch vụ AI quản lý (2022–2026)
 chapter: '12'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter12

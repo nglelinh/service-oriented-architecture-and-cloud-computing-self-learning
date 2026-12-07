@@ -3,7 +3,6 @@ layout: post
 title: 12 Introduction to Cloud Providers
 chapter: '12'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter12

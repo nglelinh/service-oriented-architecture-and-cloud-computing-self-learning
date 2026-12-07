@@ -3,7 +3,6 @@ layout: post
 title: 14-02 OpenTofu, Policy as Code, and Platform Engineering
 chapter: '14'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

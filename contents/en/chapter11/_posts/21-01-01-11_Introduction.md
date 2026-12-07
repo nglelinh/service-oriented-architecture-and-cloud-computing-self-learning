@@ -3,7 +3,6 @@ layout: post
 title: Chapter 11 - Data Sourcing and Cleaning
 chapter: '11'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter11

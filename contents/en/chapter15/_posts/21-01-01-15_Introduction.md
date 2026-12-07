@@ -3,7 +3,6 @@ layout: post
 title: 15 Deploy Track — Path from network to capstone
 chapter: '15'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter15

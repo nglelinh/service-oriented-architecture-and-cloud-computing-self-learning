@@ -3,7 +3,6 @@ layout: post
 title: 10-02 Nền tảng lakehouse mở và ứng dụng đa engine (2022–2026)
 chapter: '10'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter10

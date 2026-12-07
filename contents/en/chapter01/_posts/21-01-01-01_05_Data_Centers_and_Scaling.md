@@ -3,7 +3,6 @@ layout: post
 title: 01-05 Data Centers and Scaling
 chapter: '01'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

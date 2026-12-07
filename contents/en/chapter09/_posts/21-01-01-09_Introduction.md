@@ -3,7 +3,6 @@ layout: post
 title: Chapter 09 - Kubernetes and Container Orchestration
 chapter: '09'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

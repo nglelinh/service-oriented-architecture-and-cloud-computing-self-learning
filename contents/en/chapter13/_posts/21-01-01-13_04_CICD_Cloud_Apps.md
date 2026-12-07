@@ -3,7 +3,6 @@ layout: post
 title: 13-04 CI/CD for Cloud Applications
 chapter: '13'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

@@ -3,7 +3,6 @@ layout: post
 title: 12-03 FinOps và đọc hóa đơn đám mây
 chapter: '12'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter12

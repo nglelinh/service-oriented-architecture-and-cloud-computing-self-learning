@@ -3,7 +3,6 @@ layout: post
 title: 01-03 Cloud Deployment Models
 chapter: '01'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

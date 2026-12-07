@@ -3,7 +3,6 @@ layout: post
 title: 01 Introduction to Cloud Computing
 chapter: '01'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

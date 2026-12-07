@@ -3,7 +3,6 @@ layout: post
 title: 03-01 Computing Models and Hadoop YARN
 chapter: '03'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

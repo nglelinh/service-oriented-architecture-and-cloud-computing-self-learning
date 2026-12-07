@@ -3,7 +3,6 @@ layout: post
 title: 01-01 Các đặc trưng cốt yếu của điện toán đám mây
 chapter: '01'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

@@ -3,7 +3,6 @@ layout: post
 title: 11-02 Data Contracts, Quality Gates, and AI Data Pipelines
 chapter: '11'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter11

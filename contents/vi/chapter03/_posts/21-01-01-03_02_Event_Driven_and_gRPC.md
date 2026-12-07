@@ -3,7 +3,6 @@ layout: post
 title: 03-02 Mô hình hướng sự kiện, gRPC và bộ lập lịch cụm (2022–2026)
 chapter: '03'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

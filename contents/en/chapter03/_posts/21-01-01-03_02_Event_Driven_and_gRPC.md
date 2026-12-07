@@ -3,7 +3,6 @@ layout: post
 title: 03-02 Event-Driven Models, gRPC, and Cluster Schedulers (2022–2026)
 chapter: '03'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

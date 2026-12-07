@@ -3,7 +3,6 @@ layout: post
 title: 14 Giới thiệu — bài ứng dụng tùy chọn
 chapter: '14'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter14

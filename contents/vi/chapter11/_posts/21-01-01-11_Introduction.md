@@ -3,7 +3,6 @@ layout: post
 title: 11 Giới thiệu — bài ứng dụng tùy chọn
 chapter: '11'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter11

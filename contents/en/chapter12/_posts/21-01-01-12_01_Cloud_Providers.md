@@ -3,7 +3,6 @@ layout: post
 title: 12-01 Cloud Providers - AWS, Azure, and GCP
 chapter: '12'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter12

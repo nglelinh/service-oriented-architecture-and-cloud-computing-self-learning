@@ -3,7 +3,6 @@ layout: post
 title: 14 Introduction to Infrastructure as Code
 chapter: '14'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

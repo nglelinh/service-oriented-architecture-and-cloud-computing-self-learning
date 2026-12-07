@@ -3,7 +3,6 @@ layout: post
 title: 01-04 Lợi ích và thách thức của điện toán đám mây
 chapter: '01'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

@@ -3,7 +3,6 @@ layout: post
 title: 01-01 Essential Characteristics of Cloud Computing
 chapter: '01'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

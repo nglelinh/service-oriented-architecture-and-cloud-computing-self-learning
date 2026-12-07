@@ -3,7 +3,6 @@ layout: post
 title: 01-02 Cloud Service Models
 chapter: '01'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

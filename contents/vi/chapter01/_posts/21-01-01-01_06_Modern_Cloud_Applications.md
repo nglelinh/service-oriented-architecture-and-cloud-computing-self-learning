@@ -3,7 +3,6 @@ layout: post
 title: 01-06 Ứng dụng đám mây hiện đại (2022–2026)
 chapter: '01'
 order: 7
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

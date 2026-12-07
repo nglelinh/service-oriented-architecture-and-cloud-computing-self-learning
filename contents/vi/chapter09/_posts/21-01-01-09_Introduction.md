@@ -3,7 +3,6 @@ layout: post
 title: 09 Giới thiệu — bài ứng dụng tùy chọn
 chapter: '09'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

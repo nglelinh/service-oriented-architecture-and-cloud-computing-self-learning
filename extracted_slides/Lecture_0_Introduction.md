@@ -8,11 +8,6 @@
 
 ## Slide 2
 
-### Contact info
-
-
-Nguyễn Lê Linh
-083-3399-705
 
 
 ## Slide 3

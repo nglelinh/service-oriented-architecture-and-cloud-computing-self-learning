@@ -3,7 +3,6 @@ layout: post
 title: 01-02 Các mô hình dịch vụ đám mây
 chapter: '01'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

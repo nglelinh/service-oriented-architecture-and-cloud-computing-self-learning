@@ -3,7 +3,6 @@ layout: post
 title: 05-02 Spark Connect, Spark 4.0, and Cloud-Native Applications
 chapter: '05'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter05

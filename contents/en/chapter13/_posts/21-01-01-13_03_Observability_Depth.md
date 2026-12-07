@@ -3,7 +3,6 @@ layout: post
 title: 13-03 Observability Depth — Logs, Metrics, Traces, OpenTelemetry
 chapter: '13'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

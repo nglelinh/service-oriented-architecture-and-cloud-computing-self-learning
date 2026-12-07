@@ -3,7 +3,6 @@ layout: post
 title: 15-03 Lab C — Free-tier notes and cloud hygiene
 chapter: '15'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter15

@@ -3,7 +3,6 @@ layout: post
 title: 03 Introduction to Computing Models and YARN
 chapter: '03'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

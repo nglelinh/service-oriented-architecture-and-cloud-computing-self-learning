@@ -3,7 +3,6 @@ layout: post
 title: 09-04 Service Mesh, Gateway API, and eBPF Networking (2022–2026)
 chapter: '09'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

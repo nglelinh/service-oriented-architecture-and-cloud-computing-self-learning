@@ -3,7 +3,6 @@ layout: post
 title: 01-05 Trung tâm dữ liệu và mở rộng quy mô
 chapter: '01'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

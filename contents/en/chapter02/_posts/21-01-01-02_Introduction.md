@@ -3,7 +3,6 @@ layout: post
 title: 02 Introduction to Distributed Systems
 chapter: '02'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter02
