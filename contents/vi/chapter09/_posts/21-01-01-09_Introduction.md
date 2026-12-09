@@ -46,7 +46,7 @@ Bây giờ giả sử lúc $$t = 0\text{ s}$$, **`Node-1` mất điện đột n
 | $$t = 46\text{ s}$$ | `kube-scheduler` chọn Node còn dư CPU/RAM | Gán `Pod-E → Node-2`, `Pod-F → Node-3` | `kubelet` trên `Node-2` và `Node-3` kéo ảnh (đã cache sẵn) và khởi chạy container |
 | $$t = 50\text{ s}$$ | `readinessProbe` của `Pod-E`, `Pod-F` trả về `200 OK` | Hiện tại `4` $=$ Mong muốn `4` (**Hòa giải xong!**) | `Service api-web` cập nhật 4 IP sống mới; cụm trở lại đủ 100% công suất |
 
-Hiểu đúng vòng lặp hòa giải này giúp bạn giải thích được mọi hành vi kỳ diệu—cũng như nguyên nhân lỗi vòng lặp `CrashLoopBackOff`—khi vận hành Kubernetes thực tế.
+Hiểu đúng vòng lặp hòa giải này giúp bạn giải thích được các hành vi đặc trưng của hệ thống—cũng như nguyên nhân lỗi vòng lặp `CrashLoopBackOff`—khi vận hành Kubernetes thực tế.
 
 > **Lưu ý lộ trình:** Phần lý thuyết bắt buộc của **Chương 09 (Kubernetes)** hiện được trình bày bằng tiếng Anh. Lộ trình tiếng Việt ở chương này bổ sung **một bài ứng dụng tùy chọn**.
 > 
