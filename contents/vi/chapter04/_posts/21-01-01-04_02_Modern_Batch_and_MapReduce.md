@@ -9,7 +9,7 @@ categories:
 lesson_type: optional
 ---
 
-Nhiều sinh viên khi nghe đến "Hadoop MapReduce" thường hỏi: *"Ngày nay còn ai viết lớp `Mapper` và `Reducer` bằng Java nữa đâu, học làm gì cho nặng?"* Câu trả lời thú vị là: cú pháp Java dài dòng của Hadoop 2004 đã lùi vào quá khứ, nhưng **phần chính thuật toán của nó** — chia dữ liệu song song (map), gom nhóm qua mạng (shuffle), tổng hợp cục bộ rồi ghi kết quả chịu lỗi (reduce) — vẫn đang chạy ngầm bên dưới mọi câu lệnh `GROUP BY` của Spark SQL, BigQuery hay Snowflake ngày hôm nay.
+Nhiều sinh viên khi nghe đến "Hadoop MapReduce" thường hỏi: *"Ngày nay còn ai viết lớp `Mapper` và `Reducer` bằng Java nữa đâu, học làm gì cho nặng?"* Câu trả lời thú vị là: cú pháp Java dài dòng của Hadoop 2004 đã lùi vào quá khứ, nhưng **ý tưởng thuật toán chính của nó** — chia dữ liệu song song (map), gom nhóm qua mạng (shuffle), tổng hợp cục bộ rồi ghi kết quả chịu lỗi (reduce) — vẫn đang chạy ngầm bên dưới mọi câu lệnh `GROUP BY` của Spark SQL, BigQuery hay Snowflake ngày hôm nay.
 
 Mô hình tư duy của MapReduce (map, shuffle, reduce và chạy lại khi gặp lỗi) vẫn là nền tảng của **xử lý lô (batch processing)**. Điểm thay đổi trong giai đoạn 2022–2026 nằm ở *vị trí thực hiện bước shuffle* và *engine thực thi*: Spark, Flink ở chế độ batch, BigQuery/Dataflow cùng các định dạng bảng **lakehouse mở** giúp mỗi tác vụ lô chỉ cần đọc trực tiếp từ cùng một kho tệp chung.
 

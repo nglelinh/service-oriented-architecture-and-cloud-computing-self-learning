@@ -10,7 +10,7 @@ categories:
 
 Khi ứng dụng chỉ có vài nghìn người dùng, một máy chủ cơ sở dữ liệu quan hệ duy nhất (PostgreSQL/MySQL) hoạt động gọn gàng và tin cậy. Nhưng khi dữ liệu phình lên hàng chục terabyte trải khắp nhiều trung tâm dữ liệu, một định luật bất khả xâm phạm của hệ phân tán lập tức xuất hiện: **Định lý CAP**. Nếu dây cáp nối giữa hai trung tâm dữ liệu bị đứt, bạn bắt buộc phải chọn một trong hai: hoặc tạm từ chối yêu cầu để giữ dữ liệu thống nhất tuyệt đối (**CP**), hoặc tiếp tục phục vụ mọi người và chấp nhận hai bên tạm thời lệch nhau vài giây (**AP**).
 
-Trong kiến trúc dịch vụ, tầng ứng dụng có thể dễ dàng nhân bản thành 50 container không trạng thái (*stateless*), nhưng **cơ sở dữ liệu (stateful)** mới là nơi quyết định hệ thống đứng vững hay sụp đổ khi lưu lượng tăng vọt! Chương 07 mở rộng tư duy lưu trữ từ CSDL quan hệ đơn nút sang ba công nghệ phần chính của giai đoạn 2022–2026: **CSDL Serverless**, **SQL phân tán** và **CSDL Vector cho ứng dụng AI/RAG**.
+Trong kiến trúc dịch vụ, tầng ứng dụng có thể dễ dàng nhân bản thành 50 container không trạng thái (*stateless*), nhưng **cơ sở dữ liệu (stateful)** mới là nơi quyết định hệ thống đứng vững hay sụp đổ khi lưu lượng tăng vọt! Chương 07 mở rộng tư duy lưu trữ từ CSDL quan hệ đơn nút sang ba công nghệ chính của giai đoạn 2022–2026: **CSDL Serverless**, **SQL phân tán** và **CSDL Vector cho ứng dụng AI/RAG**.
 
 ---
 

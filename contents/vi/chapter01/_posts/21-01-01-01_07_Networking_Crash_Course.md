@@ -15,7 +15,7 @@ Khi ứng dụng chạy trên máy tính cá nhân, `localhost:8080` nối thẳ
 
 Bạn nên đọc bài này sau khi hoàn thành các bài bắt buộc của Chương 01, và xem lại trước khi thực hành [lab Lộ trình triển khai]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_01_Lab_Docker_Local %}).
 
-## Kiến thức cần nhớ: Năm lớp phần chính của mạng đám mây
+## Kiến thức cần nhớ: Năm lớp chính của mạng đám mây
 
 Để không bao giờ nhầm lẫn giữa "không tìm thấy đường đi" và "bị tường lửa chặn", hãy đặt năm khái niệm mạng đám mây vào đúng vị trí của chúng trên đường đi của một gói tin:
 
