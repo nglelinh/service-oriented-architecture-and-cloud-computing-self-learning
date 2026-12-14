@@ -1463,7 +1463,7 @@ enable “feature store”, discovery features used for machine  learning
 
 Hadoop software ecosystem is very useful
 many applications and use cases have been developed
-Hadoop File System (HDFS) is a important subject
+Hadoop File System (HDFS) is an important subject
 Managed Hadoop ecosystem services by cloud  providers
 try to look at Azure HDInsight, Google Dataproc, and Amazon EMR
 High-level distributed query engineering using  Hadoop components (HDFS, Hive)

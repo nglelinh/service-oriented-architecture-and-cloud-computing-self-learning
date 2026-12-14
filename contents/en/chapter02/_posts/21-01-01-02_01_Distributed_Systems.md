@@ -108,7 +108,7 @@ Two physical constraints dominate distributed system performance:
 -   **Bandwidth** is the volume of data that can be transmitted per unit of time. Modern fiber networks offer high bandwidth (Gigabits per second). Interestingly, a "station wagon full of tapes hurtling down the highway" has incredibly high bandwidth (Petabytes per day) despite its terrible latency. This classic tradeoff, famously noted by Andrew Tanenbaum, reminds us that physical transport is still sometimes the fastest way to move massive datasets.
 
 ### 4. Software Structure
-Managing this complexity requires structure. We use **Layers** of abstraction to separate concerns. **Middleware** is a important layer of software that sits between the operating system and the application. It provides standard services—like Remote Procedure Calls (RPC) or Remote Method Invocation (RMI)—that simplify the development of distributed applications by handling the messy details of networking and coordination.
+Managing this complexity requires structure. We use **Layers** of abstraction to separate concerns. **Middleware** is an important layer of software that sits between the operating system and the application. It provides standard services—like Remote Procedure Calls (RPC) or Remote Method Invocation (RMI)—that simplify the development of distributed applications by handling the messy details of networking and coordination.
 
 ## Summary
 
