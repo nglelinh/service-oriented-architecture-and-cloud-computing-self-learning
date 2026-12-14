@@ -31,7 +31,7 @@ Bài học này khám phá bộ đôi công nghệ định hình ngành **Platfo
 
 - Trình bày sự kiện ngày 10/8/2023 và bối cảnh ra đời của OpenTofu 1.6 (tháng 1/2024).
 - Viết quy tắc kiểm tra kiểu OPA/Conftest để ngăn lệnh `apply` vô tình tạo kho lưu trữ công khai.
-- Hiểu vai trò của kho module chuẩn hóa do nhóm nền tảng cung cấp dưới cách nhìn kiến trúc dịch vụ nội bộ.
+- Hiểu vai trò của kho module chuẩn hóa do nhóm nền tảng cung cấp theo cách nhìn kiến trúc dịch vụ nội bộ.
 
 ## 1. Hai công cụ CLI, cùng một nền tảng HCL
 

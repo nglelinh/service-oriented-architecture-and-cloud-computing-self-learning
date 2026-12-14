@@ -58,7 +58,7 @@ Mở rộng ngang ("scale out") là bổ sung thêm nhiều máy chủ vào hệ
 
 Hướng tiếp cận này mang lại nhiều ưu điểm quan trọng. Hệ thống có thể sử dụng **phần cứng phổ thông (commodity hardware)** với giá thành thấp hơn nhiều so với mainframe; chi phí mở rộng tăng gần như tuyến tính theo nhu cầu công suất. Quan trọng hơn, mở rộng ngang mang lại **khả năng chịu lỗi cao**: trong một cụm 1.000 máy chủ, nếu một máy hỏng, 999 máy còn lại vẫn tiếp tục gánh tải mà không gây gián đoạn dịch vụ. Đổi lại, **độ phức tạp phần mềm** tăng lên đáng kể do phải quản lý trạng thái phân tán và tính nhất quán dữ liệu trên hàng nghìn nút.
 
-## Trung tâm dữ liệu dưới cách nhìn một hệ thống máy tính
+## Trung tâm dữ liệu theo cách nhìn một hệ thống máy tính
 
 Trung tâm dữ liệu hiện đại không chỉ là phòng đặt máy chủ mà được thiết kế như một "máy tính quy mô nhà kho" thống nhất, tối ưu đồng thời cho hiệu suất, độ tin cậy và quy mô.
 
