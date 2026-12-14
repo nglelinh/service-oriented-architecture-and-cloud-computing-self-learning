@@ -24,7 +24,7 @@ Bài mở đầu ngắn này định vị vai trò của Chương 05 trong toàn
 
 ---
 
-## Kiến thức cần nhớ: Ba khái niệm phần chính của Chương 05 — Nền tảng Apache Spark
+## Kiến thức cần nhớ: Ba khái niệm chính của Chương 05 — Nền tảng Apache Spark
 
 1. **Kiến trúc Driver – Executor – Cluster Manager**:
    *Driver* là bộ não lập kế hoạch truy vấn và chia nhỏ công việc thành các task; các *Executor* là công nhân chạy song song trên các nút máy chủ để tính toán và giữ cache trong RAM; còn *Cluster Manager* (YARN hoặc Kubernetes) cấp phát CPU/RAM cho cụm.

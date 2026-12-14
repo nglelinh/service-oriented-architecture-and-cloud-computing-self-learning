@@ -17,7 +17,7 @@ Bộ công cụ bắt buộc (Spark SQL, Structured Streaming và phần tùy ch
 
 Một kẻ gian vừa quẹt thẻ tín dụng bị đánh cắp ở hai thành phố cách nhau 1.000 km chỉ trong vòng 3 phút. Nếu hệ thống chống gian lận của bạn chạy bằng job batch tổng hợp lúc nửa đêm, bạn sẽ phát hiện ra kẻ gian rất chính xác... sau khi tiền đã biến mất từ 12 tiếng trước! Để chặn đứng rủi ro ngay khoảnh khắc giao dịch diễn ra, kiến trúc hiện đại kết hợp **xử lý luồng thời gian thực (Structured Streaming)**, **hàng đợi sự kiện (Kafka)** và **kho đặc trưng trực tuyến (Online Feature Store)**.
 
-Bài học này bóc tách các cơ chế phần chính của hệ thống ML hướng sự kiện: phân biệt **event time vs. processing time**, cách **watermark** xử lý sự kiện đến muộn mà không làm tràn RAM, và cách bảo vệ tính nhất quán đặc trưng giữa lúc huấn luyện (offline) và lúc phục vụ (online).
+Bài học này bóc tách các cơ chế chính của hệ thống ML hướng sự kiện: phân biệt **event time vs. processing time**, cách **watermark** xử lý sự kiện đến muộn mà không làm tràn RAM, và cách bảo vệ tính nhất quán đặc trưng giữa lúc huấn luyện (offline) và lúc phục vụ (online).
 
 ---
 

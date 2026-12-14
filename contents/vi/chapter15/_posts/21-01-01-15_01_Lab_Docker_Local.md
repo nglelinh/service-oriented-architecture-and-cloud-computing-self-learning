@@ -17,7 +17,7 @@ Bài thực hành này được biên soạn độc lập, **không** sử dụn
 
 Trước khi đụng tới Kubernetes hay một tài khoản đám mây có tính phí, mọi kỹ sư hệ thống đều cần làm chủ hoàn toàn "phòng thí nghiệm thu nhỏ" ngay trên laptop cá nhân: đóng gói ứng dụng thành ảnh container tinh gọn, nối nhiều dịch vụ qua mạng riêng Docker Compose, kiểm tra sức khỏe bằng `healthcheck`, và bảo toàn dữ liệu bền vững qua Volume.
 
-## Kiến thức cần nhớ: Bốn kỹ năng phần chính của thực hành Container cục bộ
+## Kiến thức cần nhớ: Bốn kỹ năng chính của thực hành Container cục bộ
 
 1. **Multi-Stage Build (Đóng gói đa tầng tối ưu dung lượng & bảo mật)**:
    Giai đoạn biên dịch (build) cần trình biên dịch (`gcc`, `cargo`, `npm`), nhưng giai đoạn chạy thật (runtime) hoàn toàn không cần chúng. **Multi-stage Dockerfile** biên dịch ở tầng `builder` rồi chỉ copy đúng tệp nhị phân/mã chạy sang ảnh nền siêu nhẹ (`slim` hoặc `distroless`), giảm tới $$80\%\text{–}95\%$$ dung lượng và thu nhỏ bề mặt tấn công.

@@ -113,7 +113,7 @@ Chẳng hạn, **gom nhóm tài nguyên** tạo ra phần công suất dự tr�
 
 ## Kết luận
 
-Hiểu rõ năm đặc trưng cốt yếu của NIST là nền tảng để đánh giá các dịch vụ đám mây một cách khách quan. Mỗi đặc trưng đóng góp trực tiếp vào các giá trị phần chính của điện toán đám mây: tính linh hoạt, hiệu quả chi phí và khả năng mở rộng.
+Hiểu rõ năm đặc trưng cốt yếu của NIST là nền tảng để đánh giá các dịch vụ đám mây một cách khách quan. Mỗi đặc trưng đóng góp trực tiếp vào các giá trị chính của điện toán đám mây: tính linh hoạt, hiệu quả chi phí và khả năng mở rộng.
 
 Bài học tiếp theo sẽ phân tích cách các đặc trưng này thể hiện trong ba mô hình dịch vụ phổ biến: Hạ tầng như một dịch vụ (IaaS), Nền tảng như một dịch vụ (PaaS) và Phần mềm như một dịch vụ (SaaS).
 

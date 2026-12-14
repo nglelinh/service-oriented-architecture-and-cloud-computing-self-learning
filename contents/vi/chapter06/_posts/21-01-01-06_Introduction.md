@@ -8,7 +8,7 @@ categories:
 - chapter06
 ---
 
-Ở Chương 05, bạn đã làm quen với động cơ phần chính của Apache Spark. Nhưng sức mạnh thực sự khiến Spark trở thành tiêu chuẩn trong các nền tảng dữ liệu lớn nằm ở **hệ sinh thái thống nhất** xây trên cùng động cơ đó: từ truy vấn bảng bằng **Spark SQL**, xử lý dòng sự kiện vô tận bằng **Structured Streaming**, đến học máy phân tán với **MLlib** — tất cả đều chia sẻ chung mô hình DataFrame và bộ tối ưu Catalyst.
+Ở Chương 05, bạn đã làm quen với động cơ chính của Apache Spark. Nhưng sức mạnh thực sự khiến Spark trở thành tiêu chuẩn trong các nền tảng dữ liệu lớn nằm ở **hệ sinh thái thống nhất** xây trên cùng động cơ đó: từ truy vấn bảng bằng **Spark SQL**, xử lý dòng sự kiện vô tận bằng **Structured Streaming**, đến học máy phân tán với **MLlib** — tất cả đều chia sẻ chung mô hình DataFrame và bộ tối ưu Catalyst.
 
 Dữ liệu tĩnh trong kho giống như một bức ảnh chụp quá khứ; dữ liệu luồng (streaming data) giống như một đoạn phim trực tiếp đang diễn ra từng mili-giây. Chương 06 đưa bạn từ xử lý theo lô (batch) sang **kiến trúc hướng sự kiện và xử lý thời gian thực** — nơi mỗi cú click, giao dịch thanh toán hay cảm biến IoT đều kích hoạt ngay lập tức chuỗi tính toán và suy luận ML ở biên phục vụ (serving edge).
 

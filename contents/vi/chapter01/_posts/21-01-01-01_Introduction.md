@@ -59,7 +59,7 @@ Tạm dịch: *Một mô hình cho phép truy cập mạng thuận tiện, mọi
 
 ## Vì sao điện toán đám mây quan trọng
 
-Điện toán đám mây giải quyết nhiều thách thức phần chính của các tổ chức hiện đại:
+Điện toán đám mây giải quyết nhiều thách thức chính của các tổ chức hiện đại:
 
 ### Hiệu quả kinh tế
 - **Chuyển từ chi phí vốn (CapEx) sang chi phí vận hành (OpEx):** Doanh nghiệp thay thế khoản đầu tư phần cứng lớn ban đầu bằng chi phí định kỳ dễ dự báo hơn.

@@ -10,7 +10,7 @@ categories:
 
 Trên một chiếc máy tính đơn lẻ, chương trình chạy tuần tự rất dễ đoán: nếu máy mất điện, cả hệ thống dừng cùng một lúc; nếu hai hàm gọi nhau, đồng hồ hệ thống luôn cho biết chính xác việc nào xảy ra trước. Nhưng ngay khi bạn tách ứng dụng ra chạy trên **nhiều máy chủ nối mạng với nhau**, mọi giả định êm đềm đó sụp đổ. Leslie Lamport từng đúc kết một câu nổi tiếng: *"Hệ thống phân tán là nơi một máy tính mà bạn thậm chí không biết nó tồn tại có thể khiến chính máy tính của bạn không thể sử dụng được."*
 
-## Kiến thức cần nhớ: Ba đặc trưng phần chính của Hệ thống phân tán
+## Kiến thức cần nhớ: Ba đặc trưng chính của Hệ thống phân tán
 
 Trước khi đi sâu vào các kỹ thuật quan sát và chịu lỗi, hãy nắm vững ba tính chất nền tảng định nghĩa mọi hệ thống phân tán:
 
