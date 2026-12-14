@@ -15,7 +15,7 @@ Trên đám mây, **mọi quyết định kiến trúc đều là một quyết 
 
 ## Kiến thức cần nhớ: Bốn trục tư duy đọc hiểu hóa đơn đám mây (FinOps)
 
-1. **Bốn đơn vị đo lường cốt lõi của Cloud Billing**:
+1. **Bốn đơn vị đo lường phần chính của Cloud Billing**:
    Hóa đơn đám mây quy mọi tài nguyên về bốn nhóm đồng hồ đếm: **Tính toán** (`vCPU-giờ`, `GB-RAM-giờ`, `GB-giây` cho serverless), **Lưu trữ** (`GB-tháng` + số lượng thao tác `IOPS`/`PUT`/`GET`), **Mạng** (`GB` truyền ra ngoài *egress*, truyền xuyên Availability Zone, và phí giữ IP công khai/NAT Gateway theo giờ), và **Dịch vụ quản lý** (Managed DB, Load Balancer, kho log).
 
 2. **Mô hình định giá (On-Demand, Reserved/Savings Plans, Spot, Serverless)**:

@@ -13,7 +13,7 @@ Một hệ thống chạy trên đám mây hiếm khi hỏng theo kiểu "tắt 
 
 **Khả năng quan sát (Observability)**—nâng cấp tư duy từ *monitoring* truyền thống (chỉ biết hệ thống có đang lỗi những gì ta đoán trước hay không) sang năng lực đặt bất kỳ câu hỏi mới nào về trạng thái bên trong hệ thống chỉ từ dữ liệu nó phát ra—là đôi mắt không thể thiếu của mọi hệ phân tán.
 
-## Kiến thức cần nhớ: Bốn trụ cột kỹ thuật của Observability hiện đại
+## Kiến thức cần nhớ: Bốn phần chính kỹ thuật của Observability hiện đại
 
 1. **Ba tín hiệu bổ trợ nhau: Metrics, Logs và Traces**:
    - **Metrics** (số đo chuỗi thời gian như `http_requests_total`, `p99_latency`): cực rẻ để lưu trữ và vẽ biểu đồ xu hướng, cảnh báo nhanh *có chuyện gì đó bất thường*.

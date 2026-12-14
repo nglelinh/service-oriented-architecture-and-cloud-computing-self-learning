@@ -29,7 +29,7 @@ Bài học này khám phá ba làn sóng cơ sở dữ liệu đám mây giai đ
 
 ---
 
-## Kiến thức cần nhớ: Bốn trụ cột của tầng dữ liệu đám mây hiện đại
+## Kiến thức cần nhớ: Bốn phần chính của tầng dữ liệu đám mây hiện đại
 
 1. **Đàn hồi tầng dữ liệu (Serverless Database & Connection Pooling)**:
    Đưa đặc trưng *rapid elasticity* của NIST xuống tận động cơ lưu trữ: tách tầng tính toán (compute) khỏi tầng lưu trữ (storage) để tăng giảm đơn vị năng lực (như ACU) theo tải thực tế, nhưng phải kiểm soát **cold start** và **bão kết nối** bằng connection pooler.
@@ -91,7 +91,7 @@ ORDER BY embedding <-> $1
 LIMIT 8;
 ```
 
-**Nguyên tắc kiến trúc:** Kho vector đóng vai trò là *dịch vụ truy xuất*. Dữ liệu ghi sổ cốt lõi (đơn hàng, điểm số, giao dịch thanh toán) vẫn phải nằm trong hệ quản trị ACID hoặc NoSQL được kiểm soát chặt chẽ. Việc gộp chung dữ liệu nhiều khách hàng vào một chỉ mục vector mà thiếu lớp kiểm tra quyền truy cập là nguyên nhân phổ biến gây rò rỉ dữ liệu giữa các tenant trong hệ thống RAG.
+**Nguyên tắc kiến trúc:** Kho vector đóng vai trò là *dịch vụ truy xuất*. Dữ liệu ghi sổ chính (đơn hàng, điểm số, giao dịch thanh toán) vẫn phải nằm trong hệ quản trị ACID hoặc NoSQL được kiểm soát chặt chẽ. Việc gộp chung dữ liệu nhiều khách hàng vào một chỉ mục vector mà thiếu lớp kiểm tra quyền truy cập là nguyên nhân phổ biến gây rò rỉ dữ liệu giữa các tenant trong hệ thống RAG.
 
 <div class="content-box warning-box">
 <p><strong>Lọc trước khi tìm ANN hay tìm ANN rồi mới lọc?</strong> Điều kiện lọc theo quyền truy cập (tenant, ACL) cần được áp dụng gắn liền với quá trình duyệt chỉ mục; nếu lọc sau, kết quả trả về có thể bị thiếu hụt hoặc tệ hơn là lọt dữ liệu không được phép. Đây là bài toán phân quyền bảo mật, không chỉ là chỉ số chất lượng truy xuất <code>recall@k</code>.</p>
@@ -147,7 +147,7 @@ Giả sử câu hỏi của người dùng có vector chuẩn hóa $$\mathbf{q} 
 - Tài liệu 1 (cùng chủ đề): $$\mathbf{d}_1 = [0{,}8,\; 0{,}6,\; 0{,}0] \implies \cos(\mathbf{q}, \mathbf{d}_1) = 0{,}6(0{,}8) + 0{,}8(0{,}6) + 0 = \mathbf{0{,}96}$$ (rất gần!).
 - Tài liệu 2 (khác chủ đề): $$\mathbf{d}_2 = [0{,}0,\; 0{,}0,\; 1{,}0] \implies \cos(\mathbf{q}, \mathbf{d}_2) = \mathbf{0{,}00}$$ (vuông góc, không liên quan!).
 
-### Giải thích: Bốn nguyên tắc chọn đúng Cơ sở dữ liệu cho hệ thống Cloud/AI
+### Giải thích: Bốn nguyên tắc chọn Cơ sở dữ liệu cho hệ thống Cloud/AI
 
 1. **Đừng dựng ngay một CSDL Vector chuyên biệt nếu dữ liệu còn dưới vài triệu vector:** Nếu bạn đã dùng PostgreSQL, cài thêm mở rộng **`pgvector` (với chỉ mục HNSW)** cho phép lọc siêu dữ liệu SQL (`WHERE tenant_id = 42`) ngay chung một giao dịch ACID với tìm kiếm vector!
 2. **Hiểu cái giá của Scale-to-Zero (Cold Start):** Nút tính toán ngủ đông cần 300 ms–1 giây để đánh thức ở truy vấn đầu tiên — rất tuyệt cho staging và ứng dụng tải theo đợt, nhưng với API thanh toán yêu cầu p99 < 20 ms, hãy đặt mức tối thiểu (`min_capacity > 0`).

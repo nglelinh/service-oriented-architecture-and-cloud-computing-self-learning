@@ -82,7 +82,7 @@ Private clouds are often necessary for highly regulated industries such as **fin
 Hybrid cloud combines public and private clouds, bound together by technology that allows data and applications to be shared between them.
 
 ### Definition and Characteristics
-A hybrid cloud gives you the "best of both worlds" by creating a unified environment. You can keep sensitive data and critical applications in your secure private cloud while leveraging the public cloud's computational power for less sensitive tasks. For this to work, there must be seamless connectivity and orchestration between the two environments, often achieved through VPNs, Direct Connect links, or container orchestration platforms like Kubernetes.
+A hybrid cloud gives you the "best of both worlds" by creating a unified environment. You can keep sensitive data and critical applications in your secure private cloud while leveraging the public cloud's computational power for less sensitive tasks. For this to work, there must be smooth connectivity and orchestration between the two environments, often achieved through VPNs, Direct Connect links, or container orchestration platforms like Kubernetes.
 
 ### Architecture Patterns
 One common pattern is **Cloud Bursting**. An application runs in a private cloud during normal operations but "bursts" into the public cloud during peak demand to handle the overflow traffic. Another pattern is **Data Tiering**, where sensitive customer data is stored on-premises for compliance, while anonymized data is sent to the public cloud for machine learning analysis.

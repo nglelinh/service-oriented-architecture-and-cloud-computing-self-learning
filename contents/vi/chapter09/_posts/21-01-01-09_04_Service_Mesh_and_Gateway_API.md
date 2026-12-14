@@ -15,7 +15,7 @@ Bài học này mở khóa lớp **mạng ứng dụng (application networking)*
 
 ## Kiến thức cần nhớ: Bốn mảnh ghép của lớp mạng dịch vụ trên Kubernetes
 
-Để không bị choáng ngợp bởi hàng chục thuật ngữ như `HTTPRoute`, `Envoy`, `mTLS` hay `ztunnel`, hãy đặt chúng vào bốn trụ cột rõ ràng:
+Để không bị choáng ngợp bởi hàng chục thuật ngữ như `HTTPRoute`, `Envoy`, `mTLS` hay `ztunnel`, hãy đặt chúng vào bốn phần chính rõ ràng:
 
 1. **Mặt phẳng điều khiển (Control Plane) vs. Mặt phẳng dữ liệu (Data Plane)**:
    Trong mọi hệ thống mạng hiện đại, **Control Plane** (như `istiod`) không trực tiếp chạm vào gói tin người dùng; nó chỉ đọc cấu hình YAML, cấp phát chứng chỉ số và đẩy luật định tuyến xuống **Data Plane** (proxy hiệu năng cao như Envoy hoặc ztunnel viết bằng Rust), nơi thực sự chuyển tiếp hàng trăm nghìn request mỗi giây.

@@ -13,7 +13,7 @@ Trong các buổi thuyết trình chiến lược, khẩu hiệu *"Đa đám mâ
 
 Bài học này bóc tách thực tế **đa đám mây** giai đoạn 2022–2026: khi nào doanh nghiệp thực sự cần chạy trên cả AWS, Azure và GCP (ví dụ thuê GPU/LLM chuyên biệt hoặc tuân thủ chủ quyền dữ liệu quốc gia), và làm sao thiết kế biên giới tích hợp thông minh mà không tự đốt ngân sách.
 
-## Kiến thức cần nhớ: Bốn trụ cột quyết định kiến trúc Đa đám mây & Dịch vụ AI
+## Kiến thức cần nhớ: Bốn phần chính quyết định kiến trúc Đa đám mây & Dịch vụ AI
 
 1. **Trọng lực dữ liệu (Data Gravity) & Kinh tế học Egress**:
    Trên các đám mây lớn, đẩy dữ liệu **vào (ingress)** thường miễn phí (`$0/GB`), lưu trữ khá rẻ (`~$0,023/GB/tháng`), nhưng kéo dữ liệu **ra ngoài Internet hoặc sang đám mây khác (egress)** có thể tốn `$0,08–$0,09/GB`. Vì thế, kéo hàng chục TB dữ liệu qua lại giữa hai đám mây mỗi tuần là một cái bẫy tài chính nghiêm trọng.

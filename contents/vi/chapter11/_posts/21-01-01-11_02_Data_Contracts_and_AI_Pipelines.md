@@ -13,7 +13,7 @@ Hãy hình dung kịch bản quen thuộc ở hầu hết các công ty công ng
 
 Sự cố đó không phải do đội dữ liệu yếu kém, mà do thiếu **Hợp đồng dữ liệu (Data Contracts)**—giao diện có phiên bản, được kiểm chứng tự động giữa bên sinh dữ liệu (producer) và bên tiêu thụ dữ liệu (consumer). Và khi doanh nghiệp nạp dữ liệu vào các mô hình **AI/LLM (RAG, fine-tuning)**, yêu cầu làm sạch dữ liệu còn khắt khe gấp bội: dữ liệu trùng lặp, rác HTML hay rò rỉ thông tin cá nhân (PII) sẽ trực tiếp đầu độc câu trả lời của mô hình.
 
-## Kiến thức cần nhớ: Bốn trụ cột của kỹ thuật chất lượng dữ liệu thời đại AI
+## Kiến thức cần nhớ: Bốn phần chính của kỹ thuật chất lượng dữ liệu thời đại AI
 
 1. **Hợp đồng dữ liệu (Data Contracts) & Schema Registry**:
    Hợp đồng dữ liệu quy định rõ bốn cam kết: **lược đồ (schema)** (tên cột, kiểu dữ liệu, bắt buộc/tùy chọn), **ngữ nghĩa (semantics)** (đơn vị tiền tệ, múi giờ), **SLA độ tươi mới** (dữ liệu trễ tối đa bao nhiêu phút) và **quyền sở hữu**. Các công cụ như Avro/Protobuf kết hợp Schema Registry chặn mọi thay đổi phá vỡ tương thích ngược (*breaking changes*) ngay từ bước CI trước khi đẩy lên sản xuất.

@@ -72,7 +72,7 @@ Trong mô hình này, các nhà cung cấp bên thứ ba như AWS, Microsoft Azu
 
 ### Định nghĩa và đặc điểm
 
-Hạ tầng đám mây riêng có thể đặt tại trung tâm dữ liệu nội bộ của tổ chức hoặc do nhà cung cấp bên thứ ba lưu trữ chuyên biệt. Điểm cốt lõi là tài nguyên và dịch vụ được vận hành trên mạng riêng, không chia sẻ với khách hàng khác, nhờ đó mang lại mức độ kiểm soát và bảo mật cao nhất.
+Hạ tầng đám mây riêng có thể đặt tại trung tâm dữ liệu nội bộ của tổ chức hoặc do nhà cung cấp bên thứ ba lưu trữ chuyên biệt. Điểm chính là tài nguyên và dịch vụ được vận hành trên mạng riêng, không chia sẻ với khách hàng khác, nhờ đó mang lại mức độ kiểm soát và bảo mật cao nhất.
 
 ### Các dạng đám mây riêng
 
@@ -152,7 +152,7 @@ Giả sử ứng dụng đặt hàng chạy trên Public Cloud (Singapore) cần
 
 ### Ví dụ làm từng bước 2: Ma trận quyết định nhanh cho 4 hệ thống thực tế
 
-| Hệ thống | Ràng buộc cốt lõi | Mô hình triển khai tối ưu | Lý do |
+| Hệ thống | Ràng buộc chính | Mô hình triển khai tối ưu | Lý do |
 |---|---|---|---|
 | Startup ứng dụng học tiếng Anh | Tốc độ ra mắt nhanh, ngân sách hạn hẹp | **Public Cloud** | Zero CapEx, co giãn tức thời theo lượng học viên |
 | Hệ thống điều khiển nhà máy bán dẫn | Độ trễ < 2 ms tại xưởng, không được lệ thuộc Internet | **Private Cloud (On-prem/Edge)** | Toàn quyền mạng cục bộ, hoạt động khi đứt cáp ngoài |

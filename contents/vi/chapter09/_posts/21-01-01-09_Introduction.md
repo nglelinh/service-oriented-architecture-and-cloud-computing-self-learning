@@ -14,7 +14,7 @@ Chạy 3 container bằng `docker compose up` trên một máy chủ đơn lẻ 
 
 ## Kiến thức cần nhớ: Bốn nguyên lý làm nên bộ máy tự phục hồi của Kubernetes
 
-Để đọc hiểu mọi tài liệu Kubernetes mà không lạc lối giữa hàng chục loại tài nguyên, hãy nắm bốn trục cốt lõi:
+Để đọc hiểu mọi tài liệu Kubernetes mà không lạc lối giữa hàng chục loại tài nguyên, hãy nắm bốn trục chính:
 
 1. **Vòng lặp hòa giải (Reconciliation Loop / Control Loop)**:
    Mọi Controller trong Kubernetes hoạt động hệt như bộ điều nhiệt của máy lạnh: liên tục quan sát **Trạng thái hiện tại (Current State)**, so sánh với **Trạng thái mong muốn (Desired State)** lưu trong kho khóa–giá trị phân tán **etcd**, rồi thực hiện hành động điều chỉnh nếu hai trạng thái lệch nhau.

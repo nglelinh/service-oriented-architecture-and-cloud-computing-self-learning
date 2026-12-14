@@ -15,7 +15,7 @@ Kiến trúc **Open Lakehouse**—với các định dạng bảng mở như **A
 
 ## Kiến thức cần nhớ: Bốn viên gạch công nghệ tạo nên Open Lakehouse
 
-Để hiểu vì sao các định dạng bảng mở lại thay đổi toàn bộ ngành kỹ thuật dữ liệu giai đoạn 2022–2026, hãy nắm bốn trụ cột sau:
+Để hiểu vì sao các định dạng bảng mở lại thay đổi toàn bộ ngành kỹ thuật dữ liệu giai đoạn 2022–2026, hãy nắm bốn phần chính sau:
 
 1. **Lưu trữ dạng cột (Columnar Storage — Apache Parquet)**:
    Thay vì lưu từng dòng liền nhau như CSV/JSON, Parquet gom giá trị của *cùng một cột* vào các khối liên tiếp (row groups). Nhờ đó, câu truy vấn chỉ cần 3 cột trong bảng 100 cột sẽ bỏ qua hoàn toàn 97 cột còn lại, đồng thời nén dữ liệu cùng kiểu hiệu quả hơn gấp $$5\times\text{–}10\times$$.
@@ -59,7 +59,7 @@ graph TB
   I --> WH[Engine kho qua catalog REST]
 ```
 
-Giá trị cốt lõi của mô hình nằm ở tầng ứng dụng phân tích sản phẩm, không phụ thuộc vào một hãng cơ sở dữ liệu cụ thể. Cơ chế quản trị (ai có quyền xóa snapshot, vùng nào lưu dữ liệu định danh cá nhân PII) được kiểm soát tập trung tại catalog và IAM, khớp với nội dung quản trị dữ liệu của phần lý thuyết.
+Giá trị phần chính của mô hình nằm ở tầng ứng dụng phân tích sản phẩm, không phụ thuộc vào một hãng cơ sở dữ liệu cụ thể. Cơ chế quản trị (ai có quyền xóa snapshot, vùng nào lưu dữ liệu định danh cá nhân PII) được kiểm soát tập trung tại catalog và IAM, khớp với nội dung quản trị dữ liệu của phần lý thuyết.
 
 ```sql
 SELECT country, count(*) AS n

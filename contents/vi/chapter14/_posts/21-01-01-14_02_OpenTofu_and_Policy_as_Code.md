@@ -13,7 +13,7 @@ Khi toàn bộ hạ tầng đám mây đã được viết thành mã nguồn HC
 
 Bài học này khám phá bộ đôi công nghệ định hình ngành **Platform Engineering** giai đoạn 2023–2026: **OpenTofu** (nhánh mã nguồn mở dưới quỹ Linux Foundation tương thích HCL với Terraform) và **Policy as Code** (OPA/Rego, Checkov)—biến mọi quy định bảo mật và ngân sách thành các bài kiểm thử tự động chạy ngay trên đầu ra `plan` trước khi một tài nguyên đám mây nào kịp được tạo ra.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Hạ tầng mở (OpenTofu) & Chính sách dưới dạng mã
+## Kiến thức cần nhớ: Bốn phần chính của Hạ tầng mở (OpenTofu) & Chính sách dưới dạng mã
 
 1. **HCL khai báo & Quản trị mã nguồn mở (OpenTofu vs. Terraform)**:
    Sau khi Terraform chuyển sang giấy phép BSL (2023), cộng đồng đã tạo ra **OpenTofu** (thuộc CNCF/Linux Foundation, giấy phép MPL-2.0) giữ nguyên cú pháp HCL, tương thích rộng rãi với hệ sinh thái provider và bổ sung các tính năng bảo mật được mong đợi như **mã hóa state phía client (state encryption)**.
@@ -31,13 +31,13 @@ Bài học này khám phá bộ đôi công nghệ định hình ngành **Platfo
 
 - Trình bày sự kiện ngày 10/8/2023 và bối cảnh ra đời của OpenTofu 1.6 (tháng 1/2024).
 - Viết quy tắc kiểm tra kiểu OPA/Conftest để ngăn lệnh `apply` vô tình tạo kho lưu trữ công khai.
-- Hiểu vai trò của kho module chuẩn hóa do nhóm nền tảng cung cấp dưới góc nhìn kiến trúc dịch vụ nội bộ.
+- Hiểu vai trò của kho module chuẩn hóa do nhóm nền tảng cung cấp dưới cách nhìn kiến trúc dịch vụ nội bộ.
 
 ## 1. Hai công cụ CLI, cùng một nền tảng HCL
 
 Ngày 10/8/2023, HashiCorp chuyển Terraform từ phiên bản 1.6 trở đi sang giấy phép **Business Source License (BSL) 1.1** (không thuộc nhóm giấy phép nguồn mở được OSI phê duyệt). Một liên minh doanh nghiệp và cộng đồng đã tạo nhánh từ phiên bản 1.5.x, công bố tuyên ngôn OpenTF và thành lập dự án **OpenTofu** dưới sự bảo trợ của Linux Foundation (gia nhập tháng 9/2023; phát hành bản **1.6.0 ổn định ngày 10/1/2024**). Trong sử dụng hằng ngày, lệnh `tofu` tương thích phần lớn với cấu hình HCL và các provider sẵn có, đồng thời bổ sung một số tính năng riêng như mã hóa tệp state tích hợp sẵn. Thương vụ IBM mua lại HashiCorp (giai đoạn 2024–2025) cũng là một mốc quan trọng về quản trị hệ sinh thái mà sinh viên cần nắm.
 
-**Định hướng học tập:** Trọng tâm là nắm vững *nguyên lý cốt lõi* (state, plan, provider). Trong bài lab, bạn có thể dùng `terraform` hoặc `tofu` đều phù hợp; còn trong doanh nghiệp, bộ phận pháp chế và nền tảng sẽ quyết định công cụ chính thức.
+**Định hướng học tập:** Trọng tâm là nắm vững *nguyên lý chính* (state, plan, provider). Trong bài lab, bạn có thể dùng `terraform` hoặc `tofu` đều phù hợp; còn trong doanh nghiệp, bộ phận pháp chế và nền tảng sẽ quyết định công cụ chính thức.
 
 ```hcl
 resource "aws_s3_bucket" "raw" {
@@ -81,7 +81,7 @@ graph LR
 ```
 
 <div class="content-box insight-box">
-<p><strong>Quản lý state vẫn là bài toán cốt lõi.</strong> Dù tệp state được OpenTofu mã hóa hay lưu trên HCP Terraform, rủi ro cơ bản trong phần lý thuyết vẫn giữ nguyên: hai tiến trình ghi đồng thời vào cùng một tệp state mà không có cơ chế khóa (state locking) sẽ gây xung đột và sai lệch trạng thái (split-brain).</p>
+<p><strong>Quản lý state vẫn là bài toán chính.</strong> Dù tệp state được OpenTofu mã hóa hay lưu trên HCP Terraform, rủi ro cơ bản trong phần lý thuyết vẫn giữ nguyên: hai tiến trình ghi đồng thời vào cùng một tệp state mà không có cơ chế khóa (state locking) sẽ gây xung đột và sai lệch trạng thái (split-brain).</p>
 </div>
 
 ### Giải thích: Trace một tệp `tfplan.json` đi qua cổng Policy as Code (OPA/Rego)

@@ -8,7 +8,7 @@ categories:
 - chapter04
 ---
 
-This chapter delves into MapReduce, the programming paradigm that popularized big data processing on commodity hardware.
+This chapter looks at MapReduce, the programming paradigm that popularized big data processing on commodity hardware.
 
 ## Learning Objectives
 

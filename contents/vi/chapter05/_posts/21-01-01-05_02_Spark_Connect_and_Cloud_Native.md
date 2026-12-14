@@ -21,9 +21,9 @@ Trước đây, mỗi khi một kỹ sư dữ liệu muốn gọi Apache Spark t
 
 ---
 
-## Kiến thức cần nhớ: Bốn trụ cột của Kiến trúc Dữ liệu Lớn Cloud-Native
+## Kiến thức cần nhớ: Bốn phần chính của Kiến trúc Dữ liệu Lớn Cloud-Native
 
-Để hiểu vì sao Spark Connect thay đổi hoàn toàn cách tích hợp Big Data vào kiến trúc hướng dịch vụ (SOA), hãy nắm bốn trụ cột sau:
+Để hiểu vì sao Spark Connect thay đổi hoàn toàn cách tích hợp Big Data vào kiến trúc hướng dịch vụ (SOA), hãy nắm bốn phần chính sau:
 
 1. **Tách rời Client – Driver (Decoupled Architecture):** Thay vì chạy trực tiếp bên trong tiến trình JVM Driver, client mỏng (`pyspark-client`, Go, Rust) giao tiếp qua giao thức **gRPC + Protobuf**, cho phép nâng cấp cụm Spark độc lập mà không bắt mọi microservice biên dịch lại.
 2. **Kế hoạch logic bất biến (Unresolved Logical Plan):** Client không gửi bytecode hay dữ liệu thô; nó gửi một đồ thị toán tử logic (`Filter -> GroupBy -> Agg`) để bộ tối ưu **Catalyst** trên máy chủ tự đẩy điều kiện lọc xuống tầng lưu trữ (predicate pushdown).
@@ -32,7 +32,7 @@ Trước đây, mỗi khi một kỹ sư dữ liệu muốn gọi Apache Spark t
 
 ---
 
-## Kiến thức cần nhớ: Bốn trụ cột của Spark thế hệ cloud-native
+## Kiến thức cần nhớ: Bốn phần chính của Spark thế hệ cloud-native
 
 1. **Tách rời Client và Driver (Spark Connect trên gRPC)**:
    Thay vì nhúng JVM vào ứng dụng người dùng, client mỏng (~1,5 MB với `pyspark-client`) chỉ biên dịch các lệnh DataFrame thành **Unresolved Logical Plan** rồi gửi qua gRPC tới Spark Connect Server trên cụm.

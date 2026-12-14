@@ -14,7 +14,7 @@ Writing clean microservice code on `localhost` is only half of cloud engineering
 
 ---
 
-## Key ideas: Three Pillars of Cloud Operations & Security
+## Key ideas: Three Main parts of Cloud Operations & Security
 
 1. **Defense in Depth & Least Privilege:** Assume any single layer can fail—combine TLS in transit, short-lived IAM roles, network security groups, and secret managers so no credential lives in Git.
 2. **Observability Over Blind Monitoring:** Instrument RED metrics, structured logs, and distributed traces so unknown failure modes can be diagnosed in minutes.

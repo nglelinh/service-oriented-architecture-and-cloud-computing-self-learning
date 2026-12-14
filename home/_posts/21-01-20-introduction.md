@@ -13,7 +13,7 @@ Khóa học kết hợp chặt chẽ **kiến thức nền tảng về hệ phâ
 
 <div class="content-box insight-box textbook-block" markdown="1">
 
-**Bốn trụ cột của khóa học (16 chương, 43 bài tiếng Việt và 62 bài tiếng Anh):**
+**Bốn phần chính của khóa học (16 chương, 43 bài tiếng Việt và 62 bài tiếng Anh):**
 
 1. **Điện toán Đám mây & Hệ phân tán (Chương 00–02):** Đặc trưng cốt yếu của cloud, mô hình IaaS/PaaS/SaaS, mô hình triển khai, nguyên lý đồng thuận – nhất quán trong hệ phân tán và khả năng quan sát (*observability*).
 2. **Xử lý Dữ liệu lớn & NoSQL (Chương 03–07, 10–11):** Quản lý tài nguyên YARN, lập trình MapReduce, nền tảng và hệ sinh thái **Apache Spark**, cơ sở dữ liệu phân tán NoSQL và thu thập – làm sạch dữ liệu quy mô lớn.
@@ -24,5 +24,5 @@ Khóa học kết hợp chặt chẽ **kiến thức nền tảng về hệ phâ
 
 ## Ngôn ngữ và cách học
 
-- Các bài giảng tiếng Anh đầy đủ cho Chương 01–15; lộ trình tiếng Việt phủ trọn khung **Chương 00–15** (43 bài giảng cốt lõi và bài ứng dụng hiện đại). Dùng nút chuyển ngôn ngữ ở góc trên từng bài để đối chiếu song ngữ Việt – Anh.
+- Các bài giảng tiếng Anh đầy đủ cho Chương 01–15; lộ trình tiếng Việt phủ trọn khung **Chương 00–15** (43 bài giảng chính và bài ứng dụng hiện đại). Dùng nút chuyển ngôn ngữ ở góc trên từng bài để đối chiếu song ngữ Việt – Anh.
 - **Khuyến nghị lộ trình:** Bắt đầu từ [Chương 00]({{ site.baseurl }}/contents/vi/chapter00/) và [Chương 01]({{ site.baseurl }}/contents/vi/chapter01/) cho nền tảng đám mây, tiếp tục tuần tự qua dữ liệu lớn (Chương 03–07) và container/Kubernetes (Chương 08–09), rồi thực hành [Lộ trình triển khai (Deploy Track, Chương 15)]({{ site.baseurl }}/contents/vi/chapter15/).

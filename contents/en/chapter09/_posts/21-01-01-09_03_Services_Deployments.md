@@ -11,7 +11,7 @@ lesson_type: required
 
 While Pods are the fundamental unit in Kubernetes, they are ephemeral and can be replaced at any time. Services provide stable network endpoints, and Deployments manage pod replicas and updates. This lecture covers these essential Kubernetes objects.
 
-In Kubernetes, Pod IP addresses are as temporary as hotel room numbers: the moment a Pod crashes, scales, or gets replaced during an upgrade, a brand-new Pod appears with a completely different IP. Hard-coding Pod IPs into a frontend configuration would break within minutes. **Services** and **Deployments** are the twin pillars that turn ephemeral Pods into stable, zero-downtime production systems: Services give callers a permanent virtual IP and DNS name, while Deployments orchestrate safe, gradual rollouts from version `v1` to `v2`.
+In Kubernetes, Pod IP addresses are as temporary as hotel room numbers: the moment a Pod crashes, scales, or gets replaced during an upgrade, a brand-new Pod appears with a completely different IP. Hard-coding Pod IPs into a frontend configuration would break within minutes. **Services** and **Deployments** are the twin main parts that turn ephemeral Pods into stable, zero-downtime production systems: Services give callers a permanent virtual IP and DNS name, while Deployments orchestrate safe, gradual rollouts from version `v1` to `v2`.
 
 ## Key ideas: Service Discovery, Virtual IPs, and Rolling Updates
 

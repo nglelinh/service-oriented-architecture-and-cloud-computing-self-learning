@@ -10,7 +10,7 @@ categories:
 
 Viết xong tính năng mới trên máy cá nhân mới chỉ đi được nửa chặng đường. Nửa chặng đường còn lại—làm sao đưa mã nguồn đó lên hệ thống đang có hàng nghìn người dùng mà **không làm gián đoạn dịch vụ**, bảo vệ dữ liệu bằng phân quyền tối thiểu và mã hóa, đồng thời phát hiện sự cố trong vài giây trước khi khách hàng kịp gọi điện báo lỗi—mới là thước đo của một kỹ sư hệ thống đám mây thực thụ.
 
-Chương 13 kết nối ba trụ cột quan trọng của vận hành hiện đại: **Bảo mật (IAM, mã hóa, chuỗi cung ứng)**, **Triển khai an toàn (CI/CD, Blue/Green, Canary)** và **Khả năng quan sát (Observability)**.
+Chương 13 kết nối ba phần chính quan trọng của vận hành hiện đại: **Bảo mật (IAM, mã hóa, chuỗi cung ứng)**, **Triển khai an toàn (CI/CD, Blue/Green, Canary)** và **Khả năng quan sát (Observability)**.
 
 ## Kiến thức cần nhớ: Bốn lá chắn của triển khai và bảo mật đám mây
 

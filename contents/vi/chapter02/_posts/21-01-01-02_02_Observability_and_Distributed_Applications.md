@@ -15,9 +15,9 @@ Phần lý thuyết bắt buộc định nghĩa hệ thống phân tán thông q
 
 > Lý thuyết bắt buộc hiện ở bản tiếng Anh. Đây là bài ứng dụng tùy chọn bằng tiếng Việt.
 
-## Kiến thức cần nhớ: Bốn trụ cột của khả năng quan sát hệ phân tán
+## Kiến thức cần nhớ: Bốn phần chính của khả năng quan sát hệ phân tán
 
-Để chuyển từ thói quen "SSH vào từng máy đọc file log" sang tư duy quan sát hệ thống phân tán chuyên nghiệp, hãy nắm vững bốn trụ cột:
+Để chuyển từ thói quen "SSH vào từng máy đọc file log" sang tư duy quan sát hệ thống phân tán chuyên nghiệp, hãy nắm vững bốn phần chính:
 
 1. **Ba tín hiệu bổ trợ (Metrics, Logs, Distributed Traces)**:
    *Metric* (con số tổng hợp theo thời gian) báo cho bạn biết hệ thống đang bất thường ở đâu; *Trace* (cây các span nối bởi `trace_id`) chỉ ra chính xác chặng nào trong chuỗi dịch vụ gây chậm hoặc lỗi; còn *Log* (bản ghi sự kiện chi tiết) giải thích nguyên nhân cụ thể tại đúng dòng mã đó.

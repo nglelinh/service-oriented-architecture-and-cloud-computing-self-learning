@@ -9,13 +9,13 @@ categories:
 lesson_type: optional
 ---
 
-Nhiều sinh viên khi nghe đến "Hadoop MapReduce" thường hỏi: *"Ngày nay còn ai viết lớp `Mapper` và `Reducer` bằng Java nữa đâu, học làm gì cho nặng?"* Câu trả lời thú vị là: cú pháp Java dài dòng của Hadoop 2004 đã lùi vào quá khứ, nhưng **xương sống thuật toán của nó** — chia dữ liệu song song (map), gom nhóm qua mạng (shuffle), tổng hợp cục bộ rồi ghi kết quả chịu lỗi (reduce) — vẫn đang chạy ngầm bên dưới mọi câu lệnh `GROUP BY` của Spark SQL, BigQuery hay Snowflake ngày hôm nay.
+Nhiều sinh viên khi nghe đến "Hadoop MapReduce" thường hỏi: *"Ngày nay còn ai viết lớp `Mapper` và `Reducer` bằng Java nữa đâu, học làm gì cho nặng?"* Câu trả lời thú vị là: cú pháp Java dài dòng của Hadoop 2004 đã lùi vào quá khứ, nhưng **phần chính thuật toán của nó** — chia dữ liệu song song (map), gom nhóm qua mạng (shuffle), tổng hợp cục bộ rồi ghi kết quả chịu lỗi (reduce) — vẫn đang chạy ngầm bên dưới mọi câu lệnh `GROUP BY` của Spark SQL, BigQuery hay Snowflake ngày hôm nay.
 
 Mô hình tư duy của MapReduce (map, shuffle, reduce và chạy lại khi gặp lỗi) vẫn là nền tảng của **xử lý lô (batch processing)**. Điểm thay đổi trong giai đoạn 2022–2026 nằm ở *vị trí thực hiện bước shuffle* và *engine thực thi*: Spark, Flink ở chế độ batch, BigQuery/Dataflow cùng các định dạng bảng **lakehouse mở** giúp mỗi tác vụ lô chỉ cần đọc trực tiếp từ cùng một kho tệp chung.
 
 > Lý thuyết bắt buộc hiện ở bản tiếng Anh. Đây là bài ứng dụng tùy chọn bằng tiếng Việt.
 
-## Kiến thức cần nhớ: Bốn trụ cột của xử lý lô hiện đại
+## Kiến thức cần nhớ: Bốn phần chính của xử lý lô hiện đại
 
 1. **Ba pha kinh điển (Map – Shuffle – Reduce) dưới lớp vỏ SQL**:
    Mọi truy vấn tổng hợp trên dữ liệu terabyte đều phải trải qua bước lọc/biến đổi cục bộ (Map), trao đổi dữ liệu qua mạng theo khóa (Shuffle — pha tốn kém nhất) và cộng gộp kết quả cuối (Reduce).

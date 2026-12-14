@@ -10,14 +10,14 @@ categories:
 
 Nếu từng nghe câu nói kinh điển *"Trên máy em chạy bình thường mà thầy!"*, bạn đã chạm vào nỗi đau lớn nhất từng hành hạ ngành phần mềm suốt hàng thập kỷ. Sự khác biệt nhỏ giữa phiên bản Python, thư viện C (`glibc`), biến môi trường hay cấu hình hệ điều hành giữa máy sinh viên và máy chủ sản xuất có thể đánh sập cả một hệ thống ngay giờ cao điểm. **Ảo hóa (Virtualization)** và đặc biệt là **Container** ra đời để đóng gói trọn vẹn môi trường thực thi thành một đơn vị bất biến, di động từ laptop lên bất kỳ đám mây nào.
 
-## Kiến thức cần nhớ: Ảo hóa và Container đứng trên những trụ cột hệ điều hành nào?
+## Kiến thức cần nhớ: Ảo hóa và Container đứng trên những phần chính hệ điều hành nào?
 
-Để hiểu sâu sự khác biệt giữa máy ảo (VM) và container thay vì chỉ thuộc lòng vài câu lệnh `docker run`, bạn cần nắm bốn trụ cột cốt lõi:
+Để hiểu sâu sự khác biệt giữa máy ảo (VM) và container thay vì chỉ thuộc lòng vài câu lệnh `docker run`, bạn cần nắm bốn phần chính:
 
 1. **Hypervisor & Ảo hóa phần cứng (VM)**:
    Một máy ảo chạy trọn vẹn một **hệ điều hành khách (Guest OS)** cùng nhân (kernel) riêng bên trên lớp Hypervisor (KVM, Xen, VMware ESXi). Ưu điểm là cô lập bảo mật cực mạnh ở mức phần cứng (Intel VT-x / AMD-V), nhưng cái giá phải trả là hàng trăm MB–hàng GB RAM cho mỗi Guest OS và thời gian khởi động tính bằng chục giây.
 
-2. **Linux Namespaces & cgroups (Trái tim của Container)**:
+2. **Linux Namespaces & cgroups (Phần chính của Container)**:
    Container **không** phải là "máy ảo thu nhỏ". Về bản chất, một container chỉ là một tiến trình Linux bình thường được nhân hệ điều hành chủ cô lập tầm nhìn bằng **Namespaces** (`pid`, `net`, `mnt`, `uts`, `user`) và giới hạn tài nguyên phần cứng bằng **cgroups** (CPU quota, giới hạn RAM, băng thông I/O). Nhờ dùng chung nhân Linux của máy chủ, container khởi động chỉ trong vài trăm mili-giây.
 
 3. **Hệ thống tệp phân lớp (OverlayFS) & Chuẩn OCI**:

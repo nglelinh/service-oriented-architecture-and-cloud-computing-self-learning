@@ -61,7 +61,7 @@ Hướng 1 **không** cấu hình provider của AWS, Azure hay GCP.
 Chỉ thực hiện khi lớp đã được cấp tài khoản **và** nhóm đã hoàn thành thiết lập ngân sách trong [Lab C]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_03_Lab_Free_Tier_Notes %}).
 
 - [ ] Cố định ràng buộc phiên bản cho provider.
-- [ ] Chọn đúng vùng địa lý (region) do giảng viên chỉ định.
+- [ ] Chọn vùng địa lý (region) do giảng viên chỉ định.
 - [ ] Khai báo tối thiểu: một mạng ảo, một subnet công khai, một subnet riêng tư và ba security group (`edge`, `api`, `db`). **Không tạo GPU, tránh tạo NAT Gateway và không khởi tạo cụm Kubernetes.**
 - [ ] Cả hai thành viên cùng rà soát kết quả `plan`.
 - [ ] Theo mặc định, **dừng lại sau bước `plan`**; chỉ chạy `apply` khi có xác nhận bằng văn bản của giảng viên.

@@ -13,7 +13,7 @@ On a single laptop, calling a function `chargeCard()` is simple: either it retur
 
 ## Key ideas: What Distributed Systems Theory Studies
 
-Three foundational pillars govern every multi-machine architecture from Hadoop to Kubernetes:
+Three foundational main parts govern every multi-machine architecture from Hadoop to Kubernetes:
 
 1. **Message Passing & Partial Failure:** Networked nodes share no memory and fail independently. Calling a chain of $$k$$ services multiplies failure risk: even highly reliable individual services degrade rapidly in long synchronous call chains.
 2. **Logical Time & Ordering (No Global Clock):** Physical quartz clocks drift by milliseconds across servers, so raw wall-clock timestamps cannot reliably order concurrent events. **Lamport logical clocks** and vector clocks reconstruct causal order (*happens-before*, $$a \to b$$) purely from message exchanges.
@@ -56,7 +56,7 @@ Leslie Lamport, a Turing Award winner and pioneer in the field, offered a more t
 ### Centralized vs. Distributed Architectures
 To appreciate the shift to distributed systems, it is helpful to contrast them with traditional centralized systems.
 
-In a **Centralized System**, all calculations are performed by a single computer (like a mainframe). Resources are shared and accessible to users at all times (as long as the system is up). There is a single process control and, crucially, a **single point of failure**. If the main computer goes down, the entire system stops.
+In a **Centralized System**, all calculations are performed by a single computer (like a mainframe). Resources are shared and accessible to users at all times (as long as the system is up). There is a single process control and, importantly, a **single point of failure**. If the main computer goes down, the entire system stops.
 
 In contrast, a **Distributed System** is composed of multiple autonomous components. Resources may not always be accessible if a network link fails. Processing is concurrent, occurring on different processors simultaneously. Control is decentralized, meaning there are multiple points of control and, consequently, **multiple points of failure**. While this adds complexity, it also adds resilience, as the failure of one node does not necessarily doom the entire system.
 
@@ -108,7 +108,7 @@ Two physical constraints dominate distributed system performance:
 -   **Bandwidth** is the volume of data that can be transmitted per unit of time. Modern fiber networks offer high bandwidth (Gigabits per second). Interestingly, a "station wagon full of tapes hurtling down the highway" has incredibly high bandwidth (Petabytes per day) despite its terrible latency. This classic tradeoff, famously noted by Andrew Tanenbaum, reminds us that physical transport is still sometimes the fastest way to move massive datasets.
 
 ### 4. Software Structure
-Managing this complexity requires structure. We use **Layers** of abstraction to separate concerns. **Middleware** is a crucial layer of software that sits between the operating system and the application. It provides standard services—like Remote Procedure Calls (RPC) or Remote Method Invocation (RMI)—that simplify the development of distributed applications by handling the messy details of networking and coordination.
+Managing this complexity requires structure. We use **Layers** of abstraction to separate concerns. **Middleware** is a important layer of software that sits between the operating system and the application. It provides standard services—like Remote Procedure Calls (RPC) or Remote Method Invocation (RMI)—that simplify the development of distributed applications by handling the messy details of networking and coordination.
 
 ## Summary
 

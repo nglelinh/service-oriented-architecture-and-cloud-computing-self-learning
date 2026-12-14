@@ -59,7 +59,7 @@ Các mô hình dịch vụ có thể được hình dung như một ngăn xếp 
 
 IaaS là tầng nền tảng của điện toán đám mây, cung cấp tài nguyên tính toán ảo hóa qua Internet để doanh nghiệp thuê dùng linh hoạt thay vì phải mua sắm phần cứng.
 
-### Định nghĩa và khái niệm cốt lõi
+### Định nghĩa và khái niệm chính
 
 Ở mức cơ bản nhất, IaaS cung cấp các khối tài nguyên hạ tầng thiết yếu gồm máy ảo (virtual machine — VM), lưu trữ, mạng và hệ điều hành. Thay vì đầu tư máy chủ vật lý đặt tại trung tâm dữ liệu nội bộ (on-premises), tổ chức cấp phát tài nguyên theo mô hình trả tiền theo mức sử dụng từ nhà cung cấp đám mây. IaaS mang lại mức độ linh hoạt và quyền kiểm soát quản trị cao nhất, tương tự vận hành một trung tâm dữ liệu truyền thống nhưng trong môi trường ảo hóa.
 
@@ -83,7 +83,7 @@ IaaS phù hợp khi tổ chức cần quyền kiểm soát sâu ở cấp hệ t
 
 PaaS giảm bớt gánh nặng vận hành hạ tầng bên dưới để đội ngũ phát triển tập trung vào thiết kế và xây dựng ứng dụng.
 
-### Định nghĩa và khái niệm cốt lõi
+### Định nghĩa và khái niệm chính
 
 PaaS cung cấp môi trường phát triển và triển khai hoàn chỉnh trên đám mây. Bên cạnh hạ tầng tính toán, lưu trữ và mạng, PaaS tích hợp sẵn middleware, công cụ phát triển, dịch vụ phân tích dữ liệu và hệ quản trị cơ sở dữ liệu. Mô hình này được thiết kế để hỗ trợ trọn vẹn vòng đời ứng dụng: xây dựng, kiểm thử, triển khai, vận hành và cập nhật.
 
@@ -107,7 +107,7 @@ Lợi thế lớn nhất của PaaS là **tốc độ phát triển và triển 
 
 SaaS là mô hình gần gũi nhất với người dùng cuối, cung cấp trực tiếp các ứng dụng hoàn chỉnh qua Internet.
 
-### Định nghĩa và khái niệm cốt lõi
+### Định nghĩa và khái niệm chính
 
 SaaS cho phép người dùng kết nối và sử dụng phần mềm chạy trên đám mây thông qua trình duyệt web hoặc ứng dụng khách nhẹ, thường theo mô hình thuê bao (subscription). Các ví dụ quen thuộc gồm thư điện tử, lịch làm việc và bộ công cụ văn phòng trực tuyến. Toàn bộ ngăn xếp công nghệ — từ máy chủ vật lý đến mã nguồn ứng dụng — đều do nhà cung cấp vận hành.
 
@@ -157,7 +157,7 @@ Cùng với sự phát triển của hệ sinh thái đám mây, ranh giới gi�
 
 ## Kết luận
 
-Nắm vững ba mô hình dịch vụ cốt lõi — IaaS, PaaS và SaaS — giúp tổ chức đưa ra quyết định kiến trúc có cơ sở. Mỗi mô hình có sự đánh đổi riêng giữa quyền kiểm soát, độ linh hoạt và chi phí vận hành, tùy thuộc vào năng lực kỹ thuật và mục tiêu kinh doanh cụ thể.
+Nắm vững ba mô hình dịch vụ chính — IaaS, PaaS và SaaS — giúp tổ chức đưa ra quyết định kiến trúc có cơ sở. Mỗi mô hình có sự đánh đổi riêng giữa quyền kiểm soát, độ linh hoạt và chi phí vận hành, tùy thuộc vào năng lực kỹ thuật và mục tiêu kinh doanh cụ thể.
 
 Bài tiếp theo sẽ trình bày các mô hình triển khai đám mây và cách kết hợp chúng với các mô hình dịch vụ để hoàn thiện kiến trúc tổng thể.
 
@@ -186,7 +186,7 @@ Xét lỗ hổng thực thi mã từ xa trong thư viện OpenSSL của hệ đi
 - **Khách hàng dùng PaaS (Cloud Run / Heroku):** Nhà cung cấp tự động cập nhật image hệ điều hành nền; bạn chỉ cần kiểm tra thư viện cấp ứng dụng (như `package.json` / `requirements.txt`).
 - **Khách hàng dùng SaaS (Gmail / Salesforce):** Nhà cung cấp vá toàn bộ từ hạ tầng tới ứng dụng; bạn chỉ quản lý phân quyền tài khoản (MFA, RBAC).
 
-### Giải thích: Quy tắc 4 bước chọn đúng mô hình dịch vụ cho dự án
+### Giải thích: Quy tắc 4 bước chọn mô hình dịch vụ cho dự án
 
 #### Bước 1: Nếu nghiệp vụ không phải lợi thế cạnh tranh lõi → mua SaaS ngay
 Đừng bao giờ tự dựng máy chủ email, CRM, quản lý nhân sự hay công cụ chat nội bộ. SaaS luôn thắng về tốc độ và chi phí cho các bài toán chuẩn hóa.

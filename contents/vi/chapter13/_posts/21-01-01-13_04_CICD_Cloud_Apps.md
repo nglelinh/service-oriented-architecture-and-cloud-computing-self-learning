@@ -25,7 +25,7 @@ Hãy thử hỏi bất kỳ đội phần mềm nào từng triển khai thủ c
    Lưu `AWS_ACCESS_KEY_ID` hay JSON Service Account vĩnh viễn trong GitHub Secrets giống như dán chìa khóa nhà dưới thảm chùi chân—lộ một lần là mất kiểm soát cho đến khi ai đó phát hiện. Với **OIDC (OpenID Connect)**, GitHub Actions cấp một mã thông báo JWT ngắn hạn cho đúng một lượt chạy workflow; đám mây xác minh chữ ký JWT đó và đổi lấy **phiên truy cập tạm thời chỉ sống 15 phút**, không có bất kỳ khóa dài hạn nào để bị đánh cắp!
 
 4. **Phân tách môi trường & Kiểm thử khói tự động (Smoke Test + Rollback)**:
-   Sau khi triển khai bản mới, pipeline tự động gọi endpoint `/healthz` và một luồng đọc/ghi cốt lõi (smoke test). Nếu không trả về `200 OK` trong thời hạn quy định, CD lập tức giữ nguyên hoặc quay lui về digest ổn định trước đó.
+   Sau khi triển khai bản mới, pipeline tự động gọi endpoint `/healthz` và một luồng đọc/ghi chính (smoke test). Nếu không trả về `200 OK` trong thời hạn quy định, CD lập tức giữ nguyên hoặc quay lui về digest ổn định trước đó.
 
 ## Mục tiêu học tập
 

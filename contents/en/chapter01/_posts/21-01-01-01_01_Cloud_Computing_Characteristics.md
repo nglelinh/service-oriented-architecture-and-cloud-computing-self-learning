@@ -11,7 +11,7 @@ lesson_type: required
 
 Picture a ticketing startup preparing for a concert flash sale: for 22 hours of the day, two modest servers sit quietly at 15% CPU, yet for two explosive evening hours traffic surges fivefold. In the pre-cloud era, you bought ten physical servers upfront and watched eight of them burn electricity doing nothing 90% of the month. The NIST five essential characteristics aren't bureaucratic trivia—they are the exact engineering contract that turns idle hardware into elastic, metered utility computing.
 
-## Key ideas: The Five NIST Pillars as an Engineering Contract
+## Key ideas: The Five NIST Main parts as an Engineering Contract
 
 For a computer-science graduate, NIST's five characteristics translate directly into concrete systems primitives:
 
@@ -58,10 +58,10 @@ The shift from weeks to minutes for resource provisioning dramatically accelerat
 
 Cloud capabilities are available over the network and accessed through standard mechanisms that promote use by heterogeneous client platforms. This means that cloud services are not bound to a specific physical location or a specialized device; they are accessible from anywhere with an internet connection, whether on mobile phones, tablets, laptops, or enterprise workstations.
 
-By relying on standard internet protocols like HTTP, HTTPS, and REST APIs, cloud services ensure pervasive access. This ubiquity supports modern work patterns, allowing remote teams to collaborate seamlessly and providing developers with the flexibility to build applications that serve users globally, regardless of their device or underlying operating system.
+By relying on standard internet protocols like HTTP, HTTPS, and REST APIs, cloud services ensure pervasive access. This ubiquity supports modern work patterns, allowing remote teams to collaborate smoothly and providing developers with the flexibility to build applications that serve users globally, regardless of their device or underlying operating system.
 
 ### Practical Implications
-This accessibility unifies the experience across different interfaces. A user might upload a file via a web browser, a mobile app might read that file, and a backend server might process it via an API call—all interacting with the same cloud storage service seamlessly over the internet.
+This accessibility unifies the experience across different interfaces. A user might upload a file via a web browser, a mobile app might read that file, and a backend server might process it via an API call—all interacting with the same cloud storage service smoothly over the internet.
 
 ## 3. Resource Pooling
 

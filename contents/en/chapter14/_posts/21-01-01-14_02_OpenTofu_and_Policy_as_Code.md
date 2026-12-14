@@ -107,7 +107,7 @@ Policy Rule: deny if resource.type == "aws_s3_bucket_acl" AND resource.values.ac
 | 2. `tofu plan` | Diffs against cloud state | $$6\text{ s}$$ | Pass (`+ 1 to add`) |
 | 3. **OPA / Checkov Policy Gate** | Evaluates `plan.json` against security rules | $$2\text{ s}$$ | **BLOCKED! (Public ACL forbidden!)** |
 
-Notice the key insight: `tofu validate` and `tofu plan` both *succeeded* because a public bucket is syntactically legal—**Policy as Code** is the automated security gate that stops it before it ever touches AWS!
+Notice the main idea: `tofu validate` and `tofu plan` both *succeeded* because a public bucket is syntactically legal—**Policy as Code** is the automated security gate that stops it before it ever touches AWS!
 
 ### Explanation: Four Principles of Policy-as-Code & Platform Engineering
 

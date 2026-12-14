@@ -18,7 +18,7 @@ Khi điện toán đám mây mới phổ biến, nhiều doanh nghiệp vội v�
 ## Kiến thức cần nhớ: Kinh tế học, Bảo mật & Rủi ro của Đám mây
 
 ### 1. Kinh tế học CapEx vs. OpEx & Bẫy hóa đơn đám mây
-Đám mây xóa bỏ chi phí đầu tư ban đầu (**CapEx**) và đổi sang chi phí theo mức dùng (**OpEx**). Tuy nhiên, OpEx chỉ rẻ hơn CapEx khi bạn **tận dụng độ đàn hồi** (tắt máy ngoài giờ, chọn đúng kích thước instance, tránh phí truyền dữ liệu egress và máy chủ nhàn rỗi).
+Đám mây xóa bỏ chi phí đầu tư ban đầu (**CapEx**) và đổi sang chi phí theo mức dùng (**OpEx**). Tuy nhiên, OpEx chỉ rẻ hơn CapEx khi bạn **tận dụng độ đàn hồi** (tắt máy ngoài giờ, chọn kích thước instance, tránh phí truyền dữ liệu egress và máy chủ nhàn rỗi).
 - **Câu hỏi lớn:** Điểm hòa vốn (break-even) giữa thuê đám mây 24/7 ở tải phẳng và tự đầu tư phần cứng nằm ở đâu?
 - **Ứng dụng thực tế:** FinOps, đặt ngưỡng cảnh báo ngân sách (Budget Alerts), chọn Spot/Reserved Instance.
 

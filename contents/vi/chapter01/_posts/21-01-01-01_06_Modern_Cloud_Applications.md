@@ -13,7 +13,7 @@ Nếu 5 bài trước là tấm bản đồ kinh điển của điện toán đ�
 
 ---
 
-## Kiến thức cần nhớ: Bốn trụ cột của Đám mây Hiện đại (2022–2026)
+## Kiến thức cần nhớ: Bốn phần chính của Đám mây Hiện đại (2022–2026)
 
 ### 1. Kiến trúc Đa đám mây & Mặt phẳng Điều khiển Thống nhất
 Doanh nghiệp hiện đại hiếm khi ở 100% một nhà cung cấp: họ có thể chạy sản phẩm web trên AWS, kho dữ liệu phân tích trên Google BigQuery và dịch vụ AI trên Azure OpenAI. Thách thức lớn nhất không phải mở tài khoản thứ hai, mà là **kiểm soát phí truyền dữ liệu liên đám mây (egress)** và thống nhất bảo mật danh tính.
@@ -32,7 +32,7 @@ Khác với ứng dụng web bị nghẽn ở CPU/I/O, phục vụ mô hình ng�
 
 ---
 
-Bài tùy chọn này **không** thay thế các đặc trưng NIST, mô hình dịch vụ hay mô hình triển khai trong phần bắt buộc, mà minh họa cách các nguyên lý đó vận hành trong các hệ thống thực tế giai đoạn 2022–2026: kiến trúc đa đám mây, quản trị chi phí FinOps dưới góc nhìn *measured service*, ràng buộc về chủ quyền dữ liệu và việc phục vụ mô hình AI như một khối lượng công việc đám mây chủ lực.
+Bài tùy chọn này **không** thay thế các đặc trưng NIST, mô hình dịch vụ hay mô hình triển khai trong phần bắt buộc, mà minh họa cách các nguyên lý đó vận hành trong các hệ thống thực tế giai đoạn 2022–2026: kiến trúc đa đám mây, quản trị chi phí FinOps dưới cách nhìn *measured service*, ràng buộc về chủ quyền dữ liệu và việc phục vụ mô hình AI như một khối lượng công việc đám mây chủ lực.
 
 ## Mục tiêu học tập
 
@@ -92,7 +92,7 @@ AI tạo sinh không tạo ra đặc trưng NIST mới, mà đặt áp lực cao
 | Engine (ví dụ vLLM) | Giải mã (decode) trên GPU theo lô | IaaS + máy chủ GPU |
 | Điều phối (KServe, Ray Serve) | Mở rộng quy mô, triển khai canary, giao thức | Kubernetes / PaaS |
 
-KServe (dự án CNCF ở giai đoạn incubating từ cuối năm 2025) xem `InferenceService` như một tài nguyên Kubernetes có hỗ trợ `scale-to-zero` và chia lưu lượng canary. Ray Serve cho phép ghép nối các đồ thị xử lý Python (truy xuất → xếp hạng lại → sinh văn bản) trên KubeRay. Cả hai thường bọc **vLLM** để cung cấp giao diện HTTP tương thích chuẩn OpenAI. Dưới góc nhìn SOA, *mô hình AI* lúc này được vận hành như một dịch vụ có phiên bản và cam kết SLA rõ ràng, không còn là tệp mã thử nghiệm trong notebook.
+KServe (dự án CNCF ở giai đoạn incubating từ cuối năm 2025) xem `InferenceService` như một tài nguyên Kubernetes có hỗ trợ `scale-to-zero` và chia lưu lượng canary. Ray Serve cho phép ghép nối các đồ thị xử lý Python (truy xuất → xếp hạng lại → sinh văn bản) trên KubeRay. Cả hai thường bọc **vLLM** để cung cấp giao diện HTTP tương thích chuẩn OpenAI. Dưới cách nhìn SOA, *mô hình AI* lúc này được vận hành như một dịch vụ có phiên bản và cam kết SLA rõ ràng, không còn là tệp mã thử nghiệm trong notebook.
 
 <div class="content-box warning-box">
 <p><strong>Cold start và chi phí GPU.</strong> Cơ chế <code>scale-to-zero</code> hấp dẫn về mặt tiết kiệm chi phí trên lý thuyết, nhưng lại gây độ trễ đuôi (tail latency) rất lớn đối với LLM khi phải nạp lại trọng số mô hình. Các hệ thống sản xuất thường đặt <code>minReplicas: 1</code> và mở rộng đàn hồi theo số lượng bản sao (replica) thay vì giảm về 0.</p>

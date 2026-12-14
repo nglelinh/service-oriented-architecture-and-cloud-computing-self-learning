@@ -17,7 +17,7 @@ Chương 12 giúp bạn xây dựng "từ điển ánh xạ" giữa AWS, Azure v
 1. **Vùng địa lý (Region) & Vùng sẵn sàng (Availability Zone — AZ)**:
    Một **Region** (ví dụ Singapore `ap-southeast-1`) là một khu vực địa lý chứa từ 3 **Availability Zone (AZ)** trở lên. Mỗi AZ là một hoặc nhiều trung tâm dữ liệu vật lý độc lập hoàn toàn về nguồn điện, hệ thống làm mát và đường cáp quang, nối với nhau bằng mạng sợi quang tốc độ cao độ trễ $$< 2\text{ ms}$$ để nhân bản dữ liệu đồng bộ.
 
-2. **Bản đồ tương đương dịch vụ cốt lõi (AWS ↔ Azure ↔ GCP)**:
+2. **Bản đồ tương đương dịch vụ chính (AWS ↔ Azure ↔ GCP)**:
    - Máy ảo (Compute): `EC2` ↔ `Azure VMs` ↔ `Compute Engine`.
    - Lưu trữ đối tượng (Object Storage): `S3` ↔ `Blob Storage` ↔ `Cloud Storage (GCS)`.
    - Kubernetes quản lý: `EKS` ↔ `AKS` ↔ `GKE`.

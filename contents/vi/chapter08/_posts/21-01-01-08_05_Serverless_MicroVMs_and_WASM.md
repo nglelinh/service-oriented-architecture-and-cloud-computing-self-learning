@@ -23,7 +23,7 @@ Câu trả lời của ngành điện toán đám mây giai đoạn 2022–2026 
 
 ## Kiến thức cần nhớ: Bốn tầng Cách ly và Mật độ Điện toán Đám mây
 
-Để chọn đúng hạ tầng thực thi cho từng loại tải công việc (workload), hãy nhìn qua bốn nấc thang đánh đổi giữa **độ cách ly bảo mật** và **tốc độ khởi động / mật độ**:
+Để chọn hạ tầng thực thi cho từng loại tải công việc (workload), hãy nhìn qua bốn nấc thang đánh đổi giữa **độ cách ly bảo mật** và **tốc độ khởi động / mật độ**:
 
 1. **Máy ảo truyền thống (VM — KVM/QEMU):** Mô phỏng đầy đủ phần cứng ảo (BIOS, PCI, USB) + hệ điều hành đầy đủ $$\implies$$ cách ly mạnh nhưng chậm (10–30 s) và nặng RAM.
 2. **Container (Docker / Linux Namespaces & cgroups):** Tách không gian tiến trình trên *cùng một nhân Linux* $$\implies$$ nhẹ và phổ biến cho microservice nội bộ, nhưng ranh giới cách ly yếu hơn cho mã đa khách thuê (*multi-tenant untrusted code*).
@@ -32,7 +32,7 @@ Câu trả lời của ngành điện toán đám mây giai đoạn 2022–2026 
 
 ---
 
-## Kiến thức cần nhớ: Bốn trụ cột của công nghệ cô lập và Serverless hiện đại
+## Kiến thức cần nhớ: Bốn phần chính của công nghệ cô lập và Serverless hiện đại
 
 1. **Quang phổ Cô lập (VM → microVM → Container → WebAssembly)**:
    Đặt bốn công nghệ trên cùng một trục đánh đổi giữa *ranh giới bảo mật* và *thời gian khởi động / tiêu tốn RAM*: microVM (Firecracker) cắt bỏ toàn bộ thiết bị ảo thừa (USB, BIOS cũ) để giữ cô lập phần cứng KVM nhưng boot chỉ ~125 ms; còn WASM bỏ luôn cả nhân Linux khách để khởi chạy trong vài mili-giây.
@@ -80,7 +80,7 @@ Khảo sát CNCF 2024 (công bố năm 2025) cho thấy mức độ sử dụng 
 | Tải GPU chạy liên tục | Không ưu tiên FaaS | Phục vụ vLLM trên Kubernetes |
 
 <div class="content-box insight-box">
-<p><strong>Góc nhìn SOA.</strong> Serverless là một lựa chọn về <em>cách đóng gói và tính phí</em>. Các hợp đồng dịch vụ cốt lõi như timeout, tính lũy đẳng (idempotency) và xác thực vẫn phải được thiết kế nghiêm ngặt tương tự microservice đóng gói trong container.</p>
+<p><strong>Cách nhìn SOA.</strong> Serverless là một lựa chọn về <em>cách đóng gói và tính phí</em>. Các hợp đồng dịch vụ chính như timeout, tính lũy đẳng (idempotency) và xác thực vẫn phải được thiết kế nghiêm ngặt tương tự microservice đóng gói trong container.</p>
 </div>
 
 ## 4. Kiến trúc kết hợp: hướng sự kiện ở biên và gRPC ở lõi

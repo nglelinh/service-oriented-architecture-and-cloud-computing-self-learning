@@ -10,18 +10,18 @@ categories:
 
 Cách đây hơn một thế kỷ, mỗi nhà máy dệt hay xưởng cơ khí muốn có điện đều phải tự mua máy phát, tự trữ than và thuê đội thợ máy túc trực ngày đêm. Mãi đến khi lưới điện công cộng ra đời, doanh nghiệp mới chỉ cần cắm phích vào ổ điện và trả tiền theo số kilowatt-giờ thực dùng. Điện toán đám mây (cloud computing) tạo ra đúng bước ngoặt lịch sử đó cho ngành công nghệ thông tin: biến năng lực tính toán từ tài sản phần cứng phải tự mua sắm và bảo trì thành một dịch vụ tiện ích cấp phát theo nhu cầu.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Chương 01 — Nền tảng điện toán đám mây
+## Kiến thức cần nhớ: Bốn phần chính của Chương 01 — Nền tảng điện toán đám mây
 
-Để không bị lạc giữa hàng trăm tên dịch vụ thương mại, hãy nhìn toàn bộ Chương 01 qua bốn trụ cột kiến thức nền gắn kết chặt chẽ với nhau:
+Để không bị lạc giữa hàng trăm tên dịch vụ thương mại, hãy nhìn toàn bộ Chương 01 qua bốn phần chính kiến thức nền gắn kết chặt chẽ với nhau:
 
 1. **Định nghĩa & Đặc trưng cốt yếu (Chuẩn NIST SP 800-145)**:
    Trả lời câu hỏi "thế nào mới thực sự là đám mây?" qua 5 đặc trưng kỹ thuật (tự phục vụ, truy cập mạng rộng, gom nhóm tài nguyên, đàn hồi nhanh, đo lường được), giúp phân biệt đám mây thật với việc chỉ thuê máy chủ đặt tủ rack truyền thống.
 2. **Mô hình dịch vụ & Phân chia trách nhiệm (IaaS, PaaS, SaaS)**:
-   Xác định ranh giới giữa những gì nhà cung cấp quản lý và những gì kỹ sư ứng dụng phải tự lo (hệ điều hành, bản vá bảo mật, runtime, dữ liệu). Chọn đúng tầng trừu tượng giúp cân bằng giữa tốc độ phát triển và mức độ kiểm soát.
+   Xác định ranh giới giữa những gì nhà cung cấp quản lý và những gì kỹ sư ứng dụng phải tự lo (hệ điều hành, bản vá bảo mật, runtime, dữ liệu). Chọn tầng trừu tượng giúp cân bằng giữa tốc độ phát triển và mức độ kiểm soát.
 3. **Mô hình triển khai & Hạ tầng vật lý (Public, Private, Hybrid, Data Center)**:
    Giải thích cách tài nguyên đám mây vận hành ngoài đời thực bên trong các trung tâm dữ liệu theo vùng (Region) và vùng sẵn sàng (AZ), cũng như cách cân bằng giữa bảo mật tuân thủ pháp lý với khả năng mở rộng ngang.
 4. **Kinh tế đám mây & Mạng nền tảng (CapEx vs. OpEx, FinOps, VPC/DNS/TLS)**:
-   Cung cấp tư duy định lượng về chi phí vận hành và năm khái niệm mạng cốt lõi để chuẩn bị trực tiếp cho các chương về hệ phân tán, container và Kubernetes phía sau.
+   Cung cấp tư duy định lượng về chi phí vận hành và năm khái niệm mạng chính để chuẩn bị trực tiếp cho các chương về hệ phân tán, container và Kubernetes phía sau.
 
 ## Điện toán đám mây là gì?
 
@@ -59,7 +59,7 @@ Tạm dịch: *Một mô hình cho phép truy cập mạng thuận tiện, mọi
 
 ## Vì sao điện toán đám mây quan trọng
 
-Điện toán đám mây giải quyết nhiều thách thức cốt lõi của các tổ chức hiện đại:
+Điện toán đám mây giải quyết nhiều thách thức phần chính của các tổ chức hiện đại:
 
 ### Hiệu quả kinh tế
 - **Chuyển từ chi phí vốn (CapEx) sang chi phí vận hành (OpEx):** Doanh nghiệp thay thế khoản đầu tư phần cứng lớn ban đầu bằng chi phí định kỳ dễ dự báo hơn.
@@ -69,7 +69,7 @@ Tạm dịch: *Một mô hình cho phép truy cập mạng thuận tiện, mọi
 ### Lợi thế công nghệ
 - **Triển khai nhanh:** Ứng dụng và môi trường chạy có thể được thiết lập trong vài phút thay vì vài tháng mua sắm phần cứng.
 - **Phạm vi toàn cầu:** Dịch vụ có thể mở rộng phục vụ người dùng ở nhiều khu vực địa lý với công sức vận hành thấp hơn.
-- **Tập trung vào nghiệp vụ cốt lõi:** Đội ngũ kỹ thuật dành thời gian phát triển sản phẩm thay vì bảo trì hạ tầng vật lý.
+- **Tập trung vào nghiệp vụ chính:** Đội ngũ kỹ thuật dành thời gian phát triển sản phẩm thay vì bảo trì hạ tầng vật lý.
 
 ### Tính linh hoạt trong kinh doanh (business agility)
 - **Khả năng mở rộng (scalability):** Tăng hoặc giảm tài nguyên linh hoạt theo biến động tải.
@@ -87,7 +87,7 @@ Giả sử một trường đại học cần vận hành **Cổng đăng ký h�
 | **Tổng chi phí 1 năm** | $$20 \times (1.000 + 200) = \mathbf{24.000\text{ USD/năm}}$$ | $$(2 \times 365 + 18 \times 10) \times 2{,}40 = (730 + 180) \times 2{,}40 = \mathbf{2.184\text{ USD/năm}}$$ |
 | Hiệu suất sử dụng trung bình | $$\frac{2 \times 355 + 20 \times 10}{20 \times 365} = \frac{910}{7.300} \approx \mathbf{12{,}5\%}$$ (lãng phí 87,5%!) | Gần **100%** khớp theo đường cong nhu cầu |
 
-**Góc nhìn phản biện quan trọng:** Nếu ngược lại, bạn chạy một cụm tính toán ổn định **20 máy chủ chạy 100% tải suốt 365 ngày/năm** mà vẫn trả giá on-demand của đám mây ($$20 \times 365 \times 2{,}40 = 17.520\text{ USD/năm}$$), chênh lệch với tự đầu tư không còn lớn — lúc đó doanh nghiệp mới cần đến gói cam kết dài hạn (Reserved/Savings Plans) hoặc hạ tầng lai. Con số luôn trả lời trung thực hơn khẩu hiệu!
+**Cách nhìn phản biện quan trọng:** Nếu ngược lại, bạn chạy một cụm tính toán ổn định **20 máy chủ chạy 100% tải suốt 365 ngày/năm** mà vẫn trả giá on-demand của đám mây ($$20 \times 365 \times 2{,}40 = 17.520\text{ USD/năm}$$), chênh lệch với tự đầu tư không còn lớn — lúc đó doanh nghiệp mới cần đến gói cam kết dài hạn (Reserved/Savings Plans) hoặc hạ tầng lai. Con số luôn trả lời trung thực hơn khẩu hiệu!
 
 ## Tác động trong thực tiễn
 

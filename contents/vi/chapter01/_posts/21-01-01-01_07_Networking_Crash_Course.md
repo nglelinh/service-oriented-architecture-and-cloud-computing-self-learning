@@ -11,11 +11,11 @@ lesson_type: optional
 
 Khi ứng dụng chạy trên máy tính cá nhân, `localhost:8080` nối thẳng tới `localhost:5432` dễ đến mức ta gần như quên mất mạng máy tính tồn tại. Nhưng ngay phút đầu tiên đưa ứng dụng lên đám mây công cộng, mọi thứ đổi khác: đột nhiên trình duyệt báo lỗi chứng chỉ đỏ lòm, dịch vụ API không kết nối được tới PostgreSQL dù cả hai đều đang chạy, hoặc tệ hơn — một cổng cơ sở dữ liệu mở nhầm `0.0.0.0/0` bị bot quét toàn cầu phát hiện chỉ sau vài phút.
 
-Đặc trưng *truy cập mạng rộng* của NIST dễ bị hiểu một cách chung chung cho đến khi bạn phải thiết kế để một gói tin đi tới đúng container — và *chỉ* container đó. Bài tùy chọn này tổng hợp ngắn gọn năm khái niệm mạng cốt lõi bạn sẽ gặp xuyên suốt từ Chương 08 trở đi: **VPC, subnet, security group, DNS và TLS**. Thay vì hướng dẫn thao tác từng nút bấm trên giao diện web, bài học tập trung xây dựng hệ thuật ngữ chung để khi làm việc với Docker, Kubernetes và Terraform, các khái niệm mạng trở nên rõ ràng và liên kết với nhau.
+Đặc trưng *truy cập mạng rộng* của NIST dễ bị hiểu một cách chung chung cho đến khi bạn phải thiết kế để một gói tin đi tới đúng container — và *chỉ* container đó. Bài tùy chọn này tổng hợp ngắn gọn năm khái niệm mạng chính bạn sẽ gặp xuyên suốt từ Chương 08 trở đi: **VPC, subnet, security group, DNS và TLS**. Thay vì hướng dẫn thao tác từng nút bấm trên giao diện web, bài học tập trung xây dựng hệ thuật ngữ chung để khi làm việc với Docker, Kubernetes và Terraform, các khái niệm mạng trở nên rõ ràng và liên kết với nhau.
 
 Bạn nên đọc bài này sau khi hoàn thành các bài bắt buộc của Chương 01, và xem lại trước khi thực hành [lab Lộ trình triển khai]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_01_Lab_Docker_Local %}).
 
-## Kiến thức cần nhớ: Năm lớp trụ cột của mạng đám mây
+## Kiến thức cần nhớ: Năm lớp phần chính của mạng đám mây
 
 Để không bao giờ nhầm lẫn giữa "không tìm thấy đường đi" và "bị tường lửa chặn", hãy đặt năm khái niệm mạng đám mây vào đúng vị trí của chúng trên đường đi của một gói tin:
 
@@ -37,7 +37,7 @@ Bạn nên đọc bài này sau khi hoàn thành các bài bắt buộc của Ch
 - Giải thích vì sao **DNS** và **TLS** là một phần trong hợp đồng giao tiếp ở tầng ứng dụng.
 - Ánh xạ cùng một thiết kế mạng sang hệ thuật ngữ tương ứng của AWS, Azure và GCP.
 
-## 1. Vì sao mạng là thành phần hạ tầng cốt lõi trên đám mây
+## 1. Vì sao mạng là thành phần hạ tầng chính trên đám mây
 
 Trên máy tính cá nhân, `localhost` che giấu hầu hết chi tiết về đánh địa chỉ, định tuyến và phân giải tên miền. Trên đám mây công cộng, mọi tài nguyên đều nằm trong một **VPC (Virtual Private Cloud)**: mạng ảo định nghĩa bằng phần mềm với dải địa chỉ CIDR do bạn chọn (ví dụ $$10.0.0.0/16$$). Khách hàng khác không thể nhìn thấy dải IP riêng của bạn; dù vẫn chia sẻ hạ tầng mạng vật lý của nhà cung cấp (*resource pooling*), toàn bộ chính sách định tuyến và tường lửa trong VPC thuộc quyền kiểm soát của bạn.
 

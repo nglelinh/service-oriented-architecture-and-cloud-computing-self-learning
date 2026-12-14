@@ -12,7 +12,7 @@ Hãy tưởng tượng bạn vừa mất ba ngày bấm chuột miệt mài trê
 
 **Hạ tầng dưới dạng mã (Infrastructure as Code — IaC)** chấm dứt hoàn toàn kỷ nguyên ClickOps. Toàn bộ máy chủ, mạng ảo, tường lửa và quyền truy cập được mô tả bằng các tệp mã nguồn văn bản có kiểm soát phiên bản (Git), duyệt qua Pull Request, kiểm thử tự động và tái tạo chính xác 100% chỉ bằng một câu lệnh.
 
-## Kiến thức cần nhớ: Bốn nguyên lý cốt lõi của Infrastructure as Code
+## Kiến thức cần nhớ: Bốn nguyên lý phần chính của Infrastructure as Code
 
 1. **Khai báo (Declarative) vs. Mệnh lệnh (Imperative)**:
    Script Bash/Python kiểu **mệnh lệnh** mô tả *từng bước làm* (`tạo VM → gắn IP → mở cổng 80`); chạy lại lần 2 thường báo lỗi "đã tồn tại". Công cụ **khai báo** (OpenTofu/Terraform) chỉ mô tả *trạng thái đích mong muốn*; công cụ tự so sánh với thực tế và tính ra danh sách thay đổi tối thiểu cần thiết.

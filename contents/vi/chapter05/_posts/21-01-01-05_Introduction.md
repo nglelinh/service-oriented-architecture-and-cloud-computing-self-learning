@@ -16,7 +16,7 @@ Bài mở đầu ngắn này định vị vai trò của Chương 05 trong toàn
 
 ---
 
-## Kiến thức cần nhớ: Ba trụ cột kết nối Big Data với Điện toán Đám mây
+## Kiến thức cần nhớ: Ba phần chính kết nối Big Data với Điện toán Đám mây
 
 1. **Đẩy tính toán về phía dữ liệu (Compute–Storage Co-design):** Đọc định dạng cột (Parquet) kèm cắt tỉa phân vùng (*partition pruning*) và đẩy điều kiện lọc (*predicate pushdown*) giúp giảm lưu lượng mạng hàng trăm lần.
 2. **Tách rời lớp điều khiển khỏi lớp thực thi:** Spark Connect biến cụm xử lý dữ liệu lớn thành một **dịch vụ chuẩn gRPC** có thể gọi từ bất kỳ microservice hay sổ tay phân tích nào.
@@ -24,7 +24,7 @@ Bài mở đầu ngắn này định vị vai trò của Chương 05 trong toàn
 
 ---
 
-## Kiến thức cần nhớ: Ba khái niệm cốt lõi của Chương 05 — Nền tảng Apache Spark
+## Kiến thức cần nhớ: Ba khái niệm phần chính của Chương 05 — Nền tảng Apache Spark
 
 1. **Kiến trúc Driver – Executor – Cluster Manager**:
    *Driver* là bộ não lập kế hoạch truy vấn và chia nhỏ công việc thành các task; các *Executor* là công nhân chạy song song trên các nút máy chủ để tính toán và giữ cache trong RAM; còn *Cluster Manager* (YARN hoặc Kubernetes) cấp phát CPU/RAM cho cụm.

@@ -17,7 +17,7 @@ This lecture maps the complete cloud CI/CD pipeline: artifact immutability (buil
 
 ---
 
-## Key ideas: Four Pillars of Cloud-Native CI/CD
+## Key ideas: Four Main parts of Cloud-Native CI/CD
 
 1. **Continuous Integration (Fast Quality Gates):** Every commit runs linting, unit tests, static security scans (SAST/dependency audit), and builds a signed immutable container image tagged by Git SHA—catching defects in minutes rather than weeks.
 2. **Build Once, Promote Across Environments:** Never rebuild a fresh Docker image for production! Promote the *exact* digest (`sha256:...`) verified in staging, changing only runtime configuration/secrets via environment injection.

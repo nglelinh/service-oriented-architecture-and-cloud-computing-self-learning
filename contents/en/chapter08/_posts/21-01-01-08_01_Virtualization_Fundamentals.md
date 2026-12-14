@@ -30,7 +30,7 @@ Suppose a company operates **10 legacy physical servers**, each with **16 GB RAM
 ### Explanation: Why VMs Remain the Bedrock of Multi-Tenant Cloud Security
 
 1. **Strong kernel-level isolation:** because every VM runs its own guest kernel behind hardware-enforced VT-x/EPT memory tables, a kernel panic or root exploit inside Tenant A's VM cannot trivially jump into Tenant B's memory.
-2. **Live migration without downtime:** by copying dirty RAM pages iteratively over the network and pausing the VM for milliseconds, Type-1 hypervisors move running workloads off failing hosts seamlessly.
+2. **Live migration without downtime:** by copying dirty RAM pages iteratively over the network and pausing the VM for milliseconds, Type-1 hypervisors move running workloads off failing hosts smoothly.
 3. **Understand the VM tax:** each VM duplicates a full guest OS kernel (hundreds of MB to 2 GB of RAM) and boots in 15–60 seconds—which is the exact overhead **containers** eliminate in Lecture `08-02`!
 4. **Notice how modern clouds combine both:** AWS Firecracker and GCP gVisor run *containers inside ultra-lightweight microVMs*—combining VM-grade security boundaries with container-grade boot speed!
 
@@ -346,7 +346,7 @@ All major cloud providers use virtualization:
 
 ## Summary
 
-Virtualization is a cornerstone technology that:
+Virtualization is a basis technology that:
 
 ✓ **Enables multiple VMs** on a single physical machine  
 ✓ **Provides isolation** for security and fault tolerance  

@@ -15,9 +15,9 @@ Phần lý thuyết bắt buộc so sánh các mô hình client–server, ngang 
 
 > Lý thuyết bắt buộc hiện ở bản tiếng Anh. Đây là bài ứng dụng tùy chọn bằng tiếng Việt.
 
-## Kiến thức cần nhớ: Ba trụ cột của giao tiếp dịch vụ và lập lịch cụm hiện đại
+## Kiến thức cần nhớ: Ba phần chính của giao tiếp dịch vụ và lập lịch cụm hiện đại
 
-Để đặt đúng gRPC, CloudEvents và Kubernetes vào bức tranh lớn của hệ phân tán, hãy nắm ba trụ cột sau:
+Để đặt đúng gRPC, CloudEvents và Kubernetes vào tổng quan của hệ phân tán, hãy nắm ba phần chính sau:
 
 1. **Giao tiếp đồng bộ nhị phân (gRPC trên HTTP/2 + Protocol Buffers)**:
    Khác với REST/JSON dạng văn bản tự do, gRPC dùng hợp đồng chặt (`.proto`), mã hóa nhị phân gọn nhẹ và tận dụng ghép kênh (multiplexing) của HTTP/2 để gửi nhiều lời gọi đồng thời trên cùng một kết nối TCP, hỗ trợ sẵn hạn chót (*deadline*) và truyền luồng (*streaming*).
@@ -76,7 +76,7 @@ event = {
 | Điều phối từng ứng dụng | ApplicationMaster | Operator / Job / Spark Driver |
 | Hỗ trợ đa framework | MapReduce, Spark, Flink trên cùng cụm HDFS | Mọi ứng dụng container hóa trên một API thống nhất |
 
-YARN vẫn được duy trì trong nhiều nền tảng dữ liệu lớn hiện có. Tuy nhiên, theo khảo sát CNCF 2024 (công bố năm 2025), **80%** tổ chức đã chạy Kubernetes trên môi trường sản xuất. Nguyên lý cốt lõi đã học — tách bạch **điều phối tài nguyên** khỏi **logic ứng dụng** — vẫn giữ nguyên và được chuyển sang control plane của Kubernetes.
+YARN vẫn được duy trì trong nhiều nền tảng dữ liệu lớn hiện có. Tuy nhiên, theo khảo sát CNCF 2024 (công bố năm 2025), **80%** tổ chức đã chạy Kubernetes trên môi trường sản xuất. Nguyên lý chính đã học — tách bạch **điều phối tài nguyên** khỏi **logic ứng dụng** — vẫn giữ nguyên và được chuyển sang control plane của Kubernetes.
 
 **Spark Connect** (ra mắt từ Apache Spark 3.4 và củng cố ở **Spark 4.0.0**, ngày 23/5/2025) hiện thực hóa triệt để sự tách bạch này: tiến trình người dùng chỉ là một client gRPC gọn nhẹ, còn toàn bộ Spark session chạy tập trung trên cụm.
 

@@ -153,7 +153,7 @@ The cloud computing market is dominated by three major providers:
 
 ## Feature Parity
 
-> **Key Insight**: All clouds try to compete on features, so they all end up having extremely similar feature sets.
+> **Main idea**: All clouds try to compete on features, so they all end up having extremely similar feature sets.
 
 | Service Type | AWS | Azure | GCP |
 |--------------|-----|-------|-----|

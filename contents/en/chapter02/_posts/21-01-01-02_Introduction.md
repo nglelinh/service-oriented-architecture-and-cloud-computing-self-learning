@@ -14,7 +14,7 @@ This chapter introduces the fundamental concepts of Distributed Systems, which f
 ## Learning Objectives
 
 In this chapter, we will:
-- Define what a Distributed System is and, crucially, what it isn't.
+- Define what a Distributed System is and, importantly, what it isn't.
 - Understand the key characteristics that make them unique: concurrency, the lack of a global clock, and independent failures.
 - Compare centralized vs. distributed architectures to see why we moved away from mainframes.
 - Explore basic design issues including Naming, Communication, and Reliability.
@@ -22,7 +22,7 @@ In this chapter, we will:
 
 Every time you tap "Place Order" on a shopping app, your phone triggers an invisible orchestra of dozens of independent machines across multiple data centers—any one of which can stall, reboot, or drop a packet mid-flight. Chapter 02 strips away the illusion of a single giant computer and introduces the exact laws of **Distributed Systems** and **Modern Observability** that keep global services alive despite constant partial failures.
 
-## Key ideas: Core Pillars of Distributed Systems
+## Key ideas: Main parts of Distributed Systems
 
 1. **Concurrency & Independent Failures:** Unlike a single server where components live or die together, distributed nodes fail independently—making timeouts, retries, idempotency, and circuit breakers mandatory architectural building blocks.
 2. **Time, Ordering, and Consistency (CAP / PACELC):** Without a shared hardware clock, systems rely on logical clocks and consensus protocols, continuously balancing *strong consistency* against *low-latency availability* across network partitions.

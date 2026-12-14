@@ -12,7 +12,7 @@ Khi cơ sở dữ liệu PostgreSQL của bạn có 5 triệu dòng, một câu 
 
 **Nền tảng dữ liệu lớn (Big Data Platforms)** ra đời từ một tư duy đảo ngược: *thay vì kéo dữ liệu khổng lồ về nơi có CPU, hãy gửi mã tính toán đến thẳng các máy đang chứa dữ liệu*, chia nhỏ công việc lên hàng chục hoặc hàng trăm máy phổ thông chạy song song và chịu được việc một vài máy hỏng giữa chừng.
 
-## Kiến thức cần nhớ: Bốn trụ cột tư duy của hệ thống dữ liệu lớn phân tán
+## Kiến thức cần nhớ: Bốn phần chính tư duy của hệ thống dữ liệu lớn phân tán
 
 Trước khi đi sâu vào Spark, Kafka hay kiến trúc Lakehouse, bạn cần nắm vững bốn khái niệm nền tảng:
 
@@ -41,7 +41,7 @@ So sánh hai cách chạy cùng một câu lệnh đếm:
 | **Thời gian truyền mạng thuần túy** | $$\frac{10\text{ GB/máy}}{125\text{ MB/s}} \approx \mathbf{80\text{ giây}}$$ (chưa kể nén/ghi đĩa tạm) | $$\frac{20\text{ KB}}{125\text{ MB/s}} < \mathbf{0{,}001\text{ giây}}$$ (tức thì!) |
 | **Stage 2 (Reduce cuối)** | Mỗi reducer phải gộp hàng chục triệu bản ghi lẻ | Mỗi reducer chỉ cộng đúng **10 con số** từ 10 máy! |
 
-Bài toán nhỏ này cho thấy quy tắc vàng của mọi kỹ sư Big Data: **luôn lọc sớm (`filter`), chọn đúng cột cần dùng và gộp cục bộ trước khi Shuffle**—sự khác biệt giữa một câu truy vấn chạy 2 giây và một tác vụ treo cả tiếng đồng hồ nằm ở chính lưu lượng Shuffle này.
+Bài toán nhỏ này cho thấy quy tắc vàng của mọi kỹ sư Big Data: **luôn lọc sớm (`filter`), chọn cột cần dùng và gộp cục bộ trước khi Shuffle**—sự khác biệt giữa một câu truy vấn chạy 2 giây và một tác vụ treo cả tiếng đồng hồ nằm ở chính lưu lượng Shuffle này.
 
 > **Lưu ý lộ trình:** Phần lý thuyết bắt buộc của **Chương 10 (Nền tảng dữ liệu lớn)** hiện được trình bày bằng tiếng Anh. Lộ trình tiếng Việt ở chương này bổ sung **một bài ứng dụng tùy chọn**.
 > 

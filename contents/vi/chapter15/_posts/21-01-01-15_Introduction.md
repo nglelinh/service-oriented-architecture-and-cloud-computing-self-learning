@@ -73,11 +73,11 @@ Các phần bổ sung liên kết nằm *ngay trong* bài bắt buộc bản ti�
 | Chi phí và đạo đức vận hành | 01-06, **[12-03]({{ site.baseurl }}{% multilang_post_url contents/chapter12/21-01-01-12_03_FinOps_Billing_Literacy %})** và Lab C |
 | Đồ án triển khai | **[15-04]({{ site.baseurl }}{% multilang_post_url contents/chapter15/21-01-01-15_04_Capstone %})** (nhóm 2 sinh viên) |
 
-Nếu CS 40 là môn học chuyên biệt về *triển khai*, thì môn học này vẫn giữ trọng tâm *nền tảng đám mây và dữ liệu* kết hợp nhánh thực hành tùy chọn này. Bạn vẫn có thể nắm phần lý thuyết cốt lõi mà không cần Chương 15, nhưng để thực sự tự tin triển khai một dịch vụ hoàn chỉnh thì không thể chỉ dựa vào slide bài giảng.
+Nếu CS 40 là môn học chuyên biệt về *triển khai*, thì môn học này vẫn giữ trọng tâm *nền tảng đám mây và dữ liệu* kết hợp nhánh thực hành tùy chọn này. Bạn vẫn có thể nắm phần lý thuyết chính mà không cần Chương 15, nhưng để thực sự tự tin triển khai một dịch vụ hoàn chỉnh thì không thể chỉ dựa vào slide bài giảng.
 
 ### Giải thích: Lộ trình 4 chặng thực hành và ma trận Thời gian – Rủi ro chi phí
 
-Trước khi bắt tay vào Lab 15-01, hãy nhìn toàn cảnh 4 chặng của Chương 15 như một dây chuyền tích lũy kỹ năng—mỗi bài lab phía trước tạo trực tiếp nền móng (và mã nguồn tái sử dụng được!) cho đồ án Capstone 15-04:
+Trước khi bắt tay vào Lab 15-01, hãy nhìn toàn cảnh 4 chặng của Chương 15 như một dây chuyền tích lũy kỹ năng—mỗi bài lab phía trước tạo trực tiếp cơ sở (và mã nguồn tái sử dụng được!) cho đồ án Capstone 15-04:
 
 | Chặng | Bài thực hành | Sản phẩm kỹ thuật giữ lại cho Capstone | Thời lượng dự kiến | Chi phí tối đa (nếu tuân thủ quy tắc) |
 | :---: | :--- | :--- | :---: | :---: |

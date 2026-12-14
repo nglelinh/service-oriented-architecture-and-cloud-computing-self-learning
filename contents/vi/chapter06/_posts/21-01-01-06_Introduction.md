@@ -8,7 +8,7 @@ categories:
 - chapter06
 ---
 
-Ở Chương 05, bạn đã làm quen với động cơ cốt lõi của Apache Spark. Nhưng sức mạnh thực sự khiến Spark trở thành tiêu chuẩn trong các nền tảng dữ liệu lớn nằm ở **hệ sinh thái thống nhất** xây trên cùng động cơ đó: từ truy vấn bảng bằng **Spark SQL**, xử lý dòng sự kiện vô tận bằng **Structured Streaming**, đến học máy phân tán với **MLlib** — tất cả đều chia sẻ chung mô hình DataFrame và bộ tối ưu Catalyst.
+Ở Chương 05, bạn đã làm quen với động cơ phần chính của Apache Spark. Nhưng sức mạnh thực sự khiến Spark trở thành tiêu chuẩn trong các nền tảng dữ liệu lớn nằm ở **hệ sinh thái thống nhất** xây trên cùng động cơ đó: từ truy vấn bảng bằng **Spark SQL**, xử lý dòng sự kiện vô tận bằng **Structured Streaming**, đến học máy phân tán với **MLlib** — tất cả đều chia sẻ chung mô hình DataFrame và bộ tối ưu Catalyst.
 
 Dữ liệu tĩnh trong kho giống như một bức ảnh chụp quá khứ; dữ liệu luồng (streaming data) giống như một đoạn phim trực tiếp đang diễn ra từng mili-giây. Chương 06 đưa bạn từ xử lý theo lô (batch) sang **kiến trúc hướng sự kiện và xử lý thời gian thực** — nơi mỗi cú click, giao dịch thanh toán hay cảm biến IoT đều kích hoạt ngay lập tức chuỗi tính toán và suy luận ML ở biên phục vụ (serving edge).
 
@@ -22,7 +22,7 @@ Dữ liệu tĩnh trong kho giống như một bức ảnh chụp quá khứ; d�
 
 ---
 
-## Kiến thức cần nhớ: Ba trụ cột của Hệ sinh thái Spark (Chương 06)
+## Kiến thức cần nhớ: Ba phần chính của Hệ sinh thái Spark (Chương 06)
 
 1. **Spark SQL & DataFrame**:
    Đưa truy vấn SQL quen thuộc lên dữ liệu phân tán hàng terabyte, tự động tối ưu thứ tự lọc, chiếu và nối bảng nhờ bộ tối ưu Catalyst thay vì bắt lập trình viên tự viết tay từng bước RDD.
@@ -51,7 +51,7 @@ Tách đúng hai nhánh này giúp hệ thống vừa phản ứng nhanh với h
 
 ### Ví dụ thực tế làm từng bước: Chọn nhịp độ xử lý cho 3 bài toán nghiệp vụ khác nhau
 
-| Bài toán thực tế | Ngân sách độ trễ | Kiến trúc phù hợp | Lý do cốt lõi |
+| Bài toán thực tế | Ngân sách độ trễ | Kiến trúc phù hợp | Lý do chính |
 | :--- | :--- | :--- | :--- |
 | **Chặn thẻ tín dụng gian lận** | $$< 100\text{ ms}$$ | Event-driven + Online Feature Store | Chậm 5 giây là giao dịch đã hoàn tất! |
 | **Cập nhật bảng xếp hạng xu hướng** | $$5\text{–}30\text{ giây}$$ | Micro-batch (Spark Structured Streaming) | Cân bằng giữa độ tươi và chi phí cụm |

@@ -705,7 +705,7 @@ Relation is partitioned into several fragments
 
 Some information is replicated across the database nodes
 
-Data administrators play a crucial role to choose the right combination to ensure data integrity and security
+Data administrators are important to choose the right combination to ensure data integrity and security
 
 
 ## Slide 28

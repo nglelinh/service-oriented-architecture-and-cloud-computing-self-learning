@@ -17,11 +17,11 @@ Bộ công cụ bắt buộc (Spark SQL, Structured Streaming và phần tùy ch
 
 Một kẻ gian vừa quẹt thẻ tín dụng bị đánh cắp ở hai thành phố cách nhau 1.000 km chỉ trong vòng 3 phút. Nếu hệ thống chống gian lận của bạn chạy bằng job batch tổng hợp lúc nửa đêm, bạn sẽ phát hiện ra kẻ gian rất chính xác... sau khi tiền đã biến mất từ 12 tiếng trước! Để chặn đứng rủi ro ngay khoảnh khắc giao dịch diễn ra, kiến trúc hiện đại kết hợp **xử lý luồng thời gian thực (Structured Streaming)**, **hàng đợi sự kiện (Kafka)** và **kho đặc trưng trực tuyến (Online Feature Store)**.
 
-Bài học này bóc tách các cơ chế cốt lõi của hệ thống ML hướng sự kiện: phân biệt **event time vs. processing time**, cách **watermark** xử lý sự kiện đến muộn mà không làm tràn RAM, và cách bảo vệ tính nhất quán đặc trưng giữa lúc huấn luyện (offline) và lúc phục vụ (online).
+Bài học này bóc tách các cơ chế phần chính của hệ thống ML hướng sự kiện: phân biệt **event time vs. processing time**, cách **watermark** xử lý sự kiện đến muộn mà không làm tràn RAM, và cách bảo vệ tính nhất quán đặc trưng giữa lúc huấn luyện (offline) và lúc phục vụ (online).
 
 ---
 
-## Kiến thức cần nhớ: Bốn trụ cột của Kiến trúc ML Hướng Sự Kiện (Event-Driven ML)
+## Kiến thức cần nhớ: Bốn phần chính của Kiến trúc ML Hướng Sự Kiện (Event-Driven ML)
 
 1. **Event Time vs. Processing Time:** Sự kiện sinh ra trên điện thoại người dùng lúc `10:00:05` (*event time*) nhưng vì mất sóng 4G có thể đến máy chủ lúc `10:00:18` (*processing time*). Cửa sổ thời gian đúng nghiệp vụ luôn phải nhóm theo *event time*.
 2. **Watermark & Quản lý trạng thái hữu hạn:** Nếu cứ giữ mở mãi mọi cửa sổ cũ chờ sự kiện đến trễ, bộ nhớ RAM của hệ thống streaming sẽ phình to đến khi sập! **Watermark** đặt một ngưỡng trễ tối đa (ví dụ 10 giây): sự kiện trễ trong ngưỡng được cập nhật bình thường; quá ngưỡng sẽ bị loại bỏ gọn gàng để giải phóng trạng thái.

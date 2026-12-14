@@ -58,7 +58,7 @@ Mở rộng ngang ("scale out") là bổ sung thêm nhiều máy chủ vào hệ
 
 Hướng tiếp cận này mang lại nhiều ưu điểm quan trọng. Hệ thống có thể sử dụng **phần cứng phổ thông (commodity hardware)** với giá thành thấp hơn nhiều so với mainframe; chi phí mở rộng tăng gần như tuyến tính theo nhu cầu công suất. Quan trọng hơn, mở rộng ngang mang lại **khả năng chịu lỗi cao**: trong một cụm 1.000 máy chủ, nếu một máy hỏng, 999 máy còn lại vẫn tiếp tục gánh tải mà không gây gián đoạn dịch vụ. Đổi lại, **độ phức tạp phần mềm** tăng lên đáng kể do phải quản lý trạng thái phân tán và tính nhất quán dữ liệu trên hàng nghìn nút.
 
-## Trung tâm dữ liệu dưới góc nhìn một hệ thống máy tính
+## Trung tâm dữ liệu dưới cách nhìn một hệ thống máy tính
 
 Trung tâm dữ liệu hiện đại không chỉ là phòng đặt máy chủ mà được thiết kế như một "máy tính quy mô nhà kho" thống nhất, tối ưu đồng thời cho hiệu suất, độ tin cậy và quy mô.
 
@@ -66,7 +66,7 @@ Trung tâm dữ liệu hiện đại không chỉ là phòng đặt máy chủ m
 
 Đơn vị cơ bản của trung tâm dữ liệu là **máy chủ (server)**. Hàng chục máy chủ được lắp vào một khung tiêu chuẩn gọi là **tủ rack** (ví dụ khoảng 40 máy chủ mỗi rack). Mỗi rack có một bộ chuyển mạch **Top of Rack (ToR) switch** kết nối các máy chủ bên trong vào mạng chung. Hàng trăm đến hàng nghìn tủ rack được ghép nối thành các **cụm (cluster)** vận hành như một thực thể tính toán lớn.
 
-### Các đặc điểm hạ tầng then chốt
+### Các đặc điểm hạ tầng quan trọng
 
 Để vận hành ổn định ở quy mô lớn, trung tâm dữ liệu đòi hỏi **hạ tầng mạng băng thông cao, độ trễ thấp** (network fabric) liên kết toàn bộ các nút. **Cơ chế dự phòng (redundancy)** được thiết kế ở mọi tầng — từ bộ lưu điện (UPS), máy phát điện diesel, hệ thống làm mát dự phòng đến nhiều tuyến mạng độc lập — nhằm đảm bảo hoạt động liên tục. Bên cạnh đó là **an ninh vật lý nhiều lớp** như kiểm soát ra vào nghiêm ngặt, xác thực sinh trắc học và cửa ngăn hai lớp (man trap).
 
