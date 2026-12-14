@@ -346,7 +346,7 @@ All major cloud providers use virtualization:
 
 ## Summary
 
-Virtualization is a basis technology that:
+Virtualization is a foundational technology that:
 
 ✓ **Enables multiple VMs** on a single physical machine  
 ✓ **Provides isolation** for security and fault tolerance  

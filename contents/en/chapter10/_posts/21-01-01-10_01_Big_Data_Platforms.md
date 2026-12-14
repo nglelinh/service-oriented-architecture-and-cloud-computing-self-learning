@@ -9,7 +9,7 @@ categories:
 lesson_type: required
 ---
 
-Big Data has become a basis of modern computing, enabling organizations to extract insights from massive datasets that were previously impossible to process. This lecture covers the fundamentals of big data and the platforms that make big data processing possible.
+Big Data has become a central part of modern computing, enabling organizations to extract insights from massive datasets that were previously impossible to process. This lecture covers the fundamentals of big data and the platforms that make big data processing possible.
 
 When your dataset is 500 MB, a single laptop with Python and SQLite finishes an aggregation before your coffee cools. When your dataset hits **50 terabytes** of clickstreams, IoT telemetry, or financial transactions, the bottleneck is no longer CPU clock speed—it is the physical speed of moving bytes off disk and across a network cable. **Big Data platforms** (Hadoop/HDFS, MapReduce, Apache Spark, and distributed streaming engines) were invented around one revolutionary inversion: *stop moving massive data to the compute server; instead, ship tiny compute code directly to the machines already holding the data blocks*.
 
