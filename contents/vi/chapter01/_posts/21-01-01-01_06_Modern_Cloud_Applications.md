@@ -152,7 +152,7 @@ Việc tách dữ liệu người dùng theo vùng địa lý (EU, VN, US) cực
 
 ## Bài tập
 
-1. Lấy một ví dụ từ phần bắt buộc (chẳng hạn kịch bản tăng tải đột biến trong thương mại điện tử) và bổ sung nhà cung cấp đám mây thứ hai *chỉ* cho lưu trữ đối tượng (object storage). Liệt kê các chi phí phát sinh về quản lý định danh, độ trễ và phí truyền dữ liệu ra ngoài (egress).
+1. Lấy một ví dụ từ phần bắt buộc (chẳng hạn trường hợp tăng tải đột biến trong thương mại điện tử) và bổ sung nhà cung cấp đám mây thứ hai *chỉ* cho lưu trữ đối tượng (object storage). Liệt kê các chi phí phát sinh về quản lý định danh, độ trễ và phí truyền dữ liệu ra ngoài (egress).
 2. Dựa vào bảng giá công khai, ước lượng chi phí hằng tháng cho 10 triệu lượt gọi LLM ngắn trên API được quản lý so với thuê một GPU theo gói đặt trước (reserved), kèm nêu rõ các giả định tính toán.
 3. Soạn một chính sách lưu trữ dữ liệu theo vùng (data residency) gồm sáu dòng, quy định rõ loại dữ liệu nào (log, embedding, prompt) được phép hoặc không được phép rời khỏi lãnh thổ Việt Nam / EU.
 

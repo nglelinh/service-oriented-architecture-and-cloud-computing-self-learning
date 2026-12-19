@@ -68,7 +68,7 @@ Nhà cung cấp gom các tài nguyên tính toán thành một kho chung để p
 
 Năng lực tính toán có thể được cấp phát mở rộng hoặc thu hồi linh hoạt — thường là tự động — để thích ứng kịp thời với sự thay đổi của nhu cầu. Theo cách nhìn của người dùng, nguồn tài nguyên sẵn có gần như đáp ứng được mọi mức quy mô cần thiết tại thời điểm phát sinh.
 
-Tính đàn hồi cho phép hệ thống thích nghi với biến động tải theo thời gian thực. Chẳng hạn, một trang thương mại điện tử có thể tự động mở rộng ngang (`scale out`, bổ sung máy chủ web) trong đợt khuyến mãi lớn như Black Friday để xử lý lượng truy cập tăng vọt; khi sự kiện kết thúc, hệ thống tự động thu hẹp (`scale in`, giải phóng máy chủ dư thừa). Cơ chế này vừa giữ hiệu năng ổn định vào giờ cao điểm, vừa tránh lãng phí chi phí đầu tư sẵn cho kịch bản tải cực đại.
+Tính đàn hồi cho phép hệ thống thích nghi với biến động tải theo thời gian thực. Chẳng hạn, một trang thương mại điện tử có thể tự động mở rộng ngang (`scale out`, bổ sung máy chủ web) trong đợt khuyến mãi lớn như Black Friday để xử lý lượng truy cập tăng vọt; khi sự kiện kết thúc, hệ thống tự động thu hẹp (`scale in`, giải phóng máy chủ dư thừa). Cơ chế này vừa giữ hiệu năng ổn định vào giờ cao điểm, vừa tránh lãng phí chi phí đầu tư sẵn cho trường hợp tải cực đại.
 
 ## 5. Dịch vụ đo lường được (Measured Service)
 

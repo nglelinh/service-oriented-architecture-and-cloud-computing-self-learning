@@ -97,19 +97,19 @@ Hãy theo dõi từng bước điều gì xảy ra khi kẻ tấn công chiếm 
 | **Chữ ký Cosign (OIDC từ GitHub Actions)** | Hợp lệ (khớp repo `course-team/board`, nhánh `main`) | **Không có chữ ký** (hoặc ký bằng khóa lạ) |
 | **Tệp SBOM đính kèm** | 42 gói sạch, 0 CVE Critical | Thiếu SBOM hoặc chứa binary lạ `xmrig` |
 
-#### Bước 2: Trace 2 kịch bản khi `kubectl apply` chạy vào cụm Production
+#### Bước 2: Trace 2 trường hợp khi `kubectl apply` chạy vào cụm Production
 
-- **Kịch bản thiếu bảo vệ (dùng `image: board:latest`, không có Admission Controller)**:
+- **Trường hợp thiếu bảo vệ (dùng `image: board:latest`, không có Admission Controller)**:
   1. `kubelet` thấy `imagePullPolicy: Always` → kéo `board:latest` (`sha256:ff12...00e8`).
   2. Pod khởi chạy thành công với mã độc bên trong, bắt đầu quét mạng nội bộ và đốt 100% CPU cụm.
 
-- **Kịch bản Zero Trust (ghim digest + Kyverno kiểm chữ ký Cosign)**:
+- **Trường hợp Zero Trust (ghim digest + Kyverno kiểm chữ ký Cosign)**:
   1. Manifest Deployment khai báo cứng `image: registry.example.edu/board@sha256:4a7e...91c0` → kẻ tấn công sửa tag `:latest` **hoàn toàn vô tác dụng** vì digest cũ không hề thay đổi!
   2. Ngay cả khi kẻ tấn công sửa được file manifest sang `sha256:ff12...00e8`, yêu cầu `CREATE Pod` gửi tới `kube-apiserver` bị webhook **Kyverno** chặn lại ở bước Admission.
   3. Kyverno gọi xác minh chữ ký Cosign trên nhật ký minh bạch Rekor → **Thất bại (`no matching signatures`)**.
   4. `kube-apiserver` trả mã HTTP `403 Forbidden`, **từ chối tạo Pod** và bắn ngay cảnh báo bảo mật lên kênh vận hành.
 
-Chỉ cần hai thói quen—**ghim digest SHA-256** và **ký kiểm chứng tại cổng Admission**—toàn bộ kịch bản tráo ảnh phổ biến nhất bị vô hiệu hóa hoàn toàn.
+Chỉ cần hai thói quen—**ghim digest SHA-256** và **ký kiểm chứng tại cổng Admission**—toàn bộ trường hợp tráo ảnh phổ biến nhất bị vô hiệu hóa hoàn toàn.
 
 ## Thách thức
 

@@ -9,7 +9,7 @@ categories:
 lesson_type: optional
 ---
 
-Hãy hình dung kịch bản quen thuộc ở hầu hết các công ty công nghệ: chiều thứ Sáu, đội Backend đổi tên cột `price` thành `unit_price_vnd` và đổi định dạng ngày từ chuỗi ISO sang timestamp số nguyên để tối ưu ứng dụng di động. Dịch vụ đặt hàng vẫn chạy xanh rì—nhưng sáng thứ Hai, bảng điều khiển doanh thu của giám đốc trống trơn và hệ thống gợi ý AI trả về kết quả vô nghĩa vì toàn bộ pipeline dữ liệu phía sau âm thầm vỡ nát.
+Hãy hình dung trường hợp quen thuộc ở hầu hết các công ty công nghệ: chiều thứ Sáu, đội Backend đổi tên cột `price` thành `unit_price_vnd` và đổi định dạng ngày từ chuỗi ISO sang timestamp số nguyên để tối ưu ứng dụng di động. Dịch vụ đặt hàng vẫn chạy xanh rì—nhưng sáng thứ Hai, bảng điều khiển doanh thu của giám đốc trống trơn và hệ thống gợi ý AI trả về kết quả vô nghĩa vì toàn bộ pipeline dữ liệu phía sau âm thầm vỡ nát.
 
 Sự cố đó không phải do đội dữ liệu yếu kém, mà do thiếu **Hợp đồng dữ liệu (Data Contracts)**—giao diện có phiên bản, được kiểm chứng tự động giữa bên sinh dữ liệu (producer) và bên tiêu thụ dữ liệu (consumer). Và khi doanh nghiệp nạp dữ liệu vào các mô hình **AI/LLM (RAG, fine-tuning)**, yêu cầu làm sạch dữ liệu còn khắt khe gấp bội: dữ liệu trùng lặp, rác HTML hay rò rỉ thông tin cá nhân (PII) sẽ trực tiếp đầu độc câu trả lời của mô hình.
 

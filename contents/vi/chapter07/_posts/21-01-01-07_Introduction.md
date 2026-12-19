@@ -50,9 +50,9 @@ Chỉ một bất đẳng thức đơn giản $$R + W > N$$ đã cho bạn thấ
 
 ---
 
-### Ví dụ thực tế làm từng bước: Bản đồ quyết định nhanh cho 3 kịch bản lưu trữ
+### Ví dụ thực tế làm từng bước: Bản đồ quyết định nhanh cho 3 trường hợp lưu trữ
 
-| Kịch bản hệ thống | Nhu cầu chính | Lựa chọn CSDL tối ưu |
+| Trường hợp hệ thống | Nhu cầu chính | Lựa chọn CSDL tối ưu |
 | :--- | :--- | :--- |
 | **Hệ thống chuyển khoản đa vùng** | Tuyệt đối không mất tiền, giao dịch ACID | Distributed SQL (CockroachDB / Spanner) |
 | **Web app khởi nghiệp tải thất thường** | Tiết kiệm chi phí lúc vắng khách, cần SQL | Serverless PostgreSQL (Neon / Aurora Serverless) |

@@ -123,7 +123,7 @@ Khi sinh viên chạy `docker compose up` với 2 dịch vụ `api` và `db`:
 
 ## Minh chứng gợi ý cho giảng viên
 
-Bộ minh chứng gồm tệp `NOTES.md`, tệp `docker-compose.yml` và ảnh chụp hoặc log khi hệ thống trả về mã 503 trong kịch bản tắt cơ sở dữ liệu.
+Bộ minh chứng gồm tệp `NOTES.md`, tệp `docker-compose.yml` và ảnh chụp hoặc log khi hệ thống trả về mã 503 trong trường hợp tắt cơ sở dữ liệu.
 
 ## Video tham khảo
 

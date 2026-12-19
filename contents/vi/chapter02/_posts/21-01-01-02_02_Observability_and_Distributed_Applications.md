@@ -138,7 +138,7 @@ Tức là dù từng dịch vụ riêng lẻ chỉ có 1% chậm, gần **1 trê
 
 1. Vẽ biểu đồ tuần tự (sequence diagram) gồm ba dịch vụ và đánh dấu rõ các điểm cần sao chép header `traceparent`.
 2. Giải thích trong khoảng bốn câu vì sao biểu đồ độ trễ trung bình có thể che khuất nhóm 1% yêu cầu bị timeout.
-3. Đề xuất một kịch bản kiểm thử hỗn loạn mô phỏng "lỗi độc lập" ở tầng bộ nhớ đệm (cache) mà không làm tắt toàn bộ máy ảo.
+3. Đề xuất một trường hợp kiểm thử hỗn loạn mô phỏng "lỗi độc lập" ở tầng bộ nhớ đệm (cache) mà không làm tắt toàn bộ máy ảo.
 
 ## Tài liệu tham khảo
 

@@ -97,10 +97,10 @@ Không nên đặt trực tiếp tác vụ sinh nội dung LLM kéo dài 30 giâ
 
 Giả sử bạn có một API xử lý webhook cần **512 MB RAM** (0,5 GB) và mất trung bình **100 ms** (`0,1 giây`) cho mỗi yêu cầu. Hãy so sánh chi phí tháng giữa **AWS Lambda** (đơn giá minh họa: `0,20 USD / 1 triệu request` + `0,00001667 USD / GB-giây`) và **1 Container nhỏ chạy 24/7** (`0,5 vCPU, 512 MB RAM`, chi phí cố định khoảng **15 USD/tháng**):
 
-| Kịch bản lưu lượng (1 tháng = 30 ngày) | Tổng số request/tháng | Chi phí AWS Lambda ước tính | Chi phí 1 Container 24/7 | Lựa chọn kinh tế hơn |
+| Trường hợp lưu lượng (1 tháng = 30 ngày) | Tổng số request/tháng | Chi phí AWS Lambda ước tính | Chi phí 1 Container 24/7 | Lựa chọn kinh tế hơn |
 | :--- | :---: | :---: | :---: | :---: |
-| **Kịch bản A (Đột biến / ít dùng):** trung bình `0,5 RPS` | $$1{,}3\text{ triệu}$$ | $$0{,}26 + (1{,}3\times 10^6 \times 0{,}1 \times 0{,}5 \times 1{,}667\times 10^{-5}) \approx \mathbf{1{,}34\text{ USD}}$$ | **15,00 USD** | **Lambda rẻ hơn $$11\times$$!** |
-| **Kịch bản B (Tải ổn định cao):** đều đặn `20 RPS` | $$51{,}8\text{ triệu}$$ | $$10{,}36 + (51{,}8\times 10^6 \times 0{,}1 \times 0{,}5 \times 1{,}667\times 10^{-5}) \approx \mathbf{53{,}5\text{ USD}}$$ | **15,00 USD** (hoặc 30 USD cho 2 bản sao HA) | **Container rẻ hơn ~$$2\text{–}3{,}5\times$$!** |
+| **Trường hợp A (Đột biến / ít dùng):** trung bình `0,5 RPS` | $$1{,}3\text{ triệu}$$ | $$0{,}26 + (1{,}3\times 10^6 \times 0{,}1 \times 0{,}5 \times 1{,}667\times 10^{-5}) \approx \mathbf{1{,}34\text{ USD}}$$ | **15,00 USD** | **Lambda rẻ hơn $$11\times$$!** |
+| **Trường hợp B (Tải ổn định cao):** đều đặn `20 RPS` | $$51{,}8\text{ triệu}$$ | $$10{,}36 + (51{,}8\times 10^6 \times 0{,}1 \times 0{,}5 \times 1{,}667\times 10^{-5}) \approx \mathbf{53{,}5\text{ USD}}$$ | **15,00 USD** (hoặc 30 USD cho 2 bản sao HA) | **Container rẻ hơn ~$$2\text{–}3{,}5\times$$!** |
 
 Bảng tính tay này giải thích hoàn toàn xu hướng **phân hóa serverless** trong khảo sát CNCF 2024: serverless cực kỳ lợi hại cho webhook thưa thớt, cron job và các điểm biên đột biến; nhưng khi lưu lượng ổn định ở mức hàng chục RPS trở lên, container chạy thường trực lại thắng cả về hóa đơn lẫn độ trễ p99 ổn định.
 
@@ -145,7 +145,7 @@ Hãy nhìn cột Cold Start kết hợp với mật độ: với **microVM**, nh
 
 1. Liệt kê ba loại đối tượng được khởi tạo lúc init cần phải làm mới lại sau khi khôi phục từ snapshot SnapStart.
 2. So sánh (có thể định tính) giữa chạy AWS Lambda cấu hình 128 MB và chạy một container 1 replica thường trực cho một API tốn CPU ở mức ổn định 20 yêu cầu/giây (RPS).
-3. Phác thảo kịch bản nên dùng WASM tại tầng biên (edge) so với dùng microVM Firecracker trong vùng đám mây (region).
+3. Phác thảo trường hợp nên dùng WASM tại tầng biên (edge) so với dùng microVM Firecracker trong vùng đám mây (region).
 
 ## Tài liệu tham khảo
 
