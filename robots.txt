@@ -1,4 +1,8 @@
+---
+layout: null
+---
 User-agent: *
 Allow: /
+Disallow: /login/
 
-Sitemap: https://service-oriented-architecture-cloud-computing-selflearning.pages.dev/sitemap.xml
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
